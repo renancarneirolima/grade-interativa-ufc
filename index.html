@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Planejador curricular interativo da UFC. Explore as grades de Engenharia de Computação, Engenharia de Produção, Engenharia Mecânica, Engenharia Elétrica e Engenharia de Alimentos."
+      content="Explore as matrizes dos cursos da UFC, planeje disciplinas e acompanhe suas horas e pré-requisitos."
     />
     <title>Grade Interativa · UFC</title>
     <link
@@ -13,110 +13,160 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2447'/%3E%3Cpath d='M18 18h28v28H18z' fill='none' stroke='%236de0c5' stroke-width='4'/%3E%3Cpath d='M25 25h14v14H25z' fill='%236de0c5'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="css/styles.css?v=danca-licenciatura-1" />
+    <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/themes.css?v=1" />
+    <link rel="stylesheet" href="css/styles.css?v=redesign-1" />
   </head>
   <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="chevron-icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="bookmark-icon" viewBox="0 0 24 24"><path d="M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5Z"/></symbol>
+    </svg>
     <section id="course-home" hidden aria-labelledby="home-title">
       <header class="home-banner">
-        <p class="eyebrow">Universidade Federal do Ceará</p>
-        <h1 id="home-title">Grade Interativa UFC</h1>
+        <div class="directory-width">
+          <p class="eyebrow">
+            <svg class="icon" viewBox="0 0 32 28" aria-hidden="true">
+              <path d="m1 10 15-7 15 7-15 7zM7 13v7q9 7 18 0v-7M30 11v9"/>
+            </svg>
+            Universidade Federal do Ceará
+          </p>
+          <h1 id="home-title">Grade Interativa <span>UFC</span></h1>
+        </div>
       </header>
-      <div class="course-picker">
+      <div class="course-picker directory-width" role="main">
         <section id="current-course" hidden aria-labelledby="current-title">
-          <h2 id="current-title">Seu curso</h2>
+          <h2 id="current-title"><svg class="icon" aria-hidden="true"><use href="#bookmark-icon"/></svg>Seu curso</h2>
           <div id="current-card" class="course-choices"></div>
         </section>
         <section aria-labelledby="explore-title">
           <div class="explore-heading">
-            <h2 id="explore-title">Explore mais cursos</h2>
-            <button type="button" id="course-search-toggle" class="course-search-toggle" aria-expanded="false" aria-controls="course-search">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-              <span>Pesquisar curso</span>
-            </button>
-          </div>
-          <div id="course-search" class="course-search" role="search" aria-label="Busca de cursos" hidden>
-            <div class="course-search-box">
-              <span class="course-search-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 3 9 3 12 0v-5m4-2v6"/></svg>
-              </span>
-              <div class="course-search-field">
-                <label for="course-search-input">Nome do curso</label>
-                <input id="course-search-input" type="search" placeholder="Ex.: Engenharia Mecânica" autocomplete="off" spellcheck="false" aria-controls="explore-cards" />
-              </div>
-              <button type="button" id="course-search-clear" class="course-search-clear" aria-label="Limpar busca" hidden>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
-              </button>
+            <div class="catalog-title">
+              <h2 id="explore-title">Explore mais cursos</h2>
+              <span id="course-count" aria-hidden="true"></span>
             </div>
-            <p id="course-search-status" role="status"></p>
+            <div class="directory-tools">
+              <div class="course-search" role="search" aria-label="Busca de cursos">
+                <button type="button" id="course-search-toggle" aria-expanded="false" aria-controls="course-search" aria-keyshortcuts="/">
+                  <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
+                  <span>Pesquisar curso</span><kbd aria-hidden="true">/</kbd>
+                </button>
+                <div id="course-search" hidden>
+                  <input id="course-search-input" aria-label="Nome do curso" type="search" placeholder="Pesquisar curso" autocomplete="off" spellcheck="false" aria-controls="explore-cards" />
+                  <button id="course-search-clear" aria-label="Limpar busca" hidden>Limpar</button>
+                </div>
+              </div>
+              <div class="views" role="group" aria-label="Visualização dos cursos">
+                <button aria-label="Ver em grade" title="Ver em grade" aria-pressed="true" data-view="grid">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </button>
+                <button aria-label="Ver em lista" title="Ver em lista" aria-pressed="false" data-view="list">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>
+                </button>
+              </div>
+            </div>
           </div>
+          <p id="course-search-status" role="status"></p>
           <div id="explore-cards" class="course-choices"></div>
         </section>
       </div>
     </section>
     <div id="planner" hidden>
-    <header id="planner-banner" class="planner-banner">
-      <nav class="course-nav" aria-label="Navegação de cursos">
-        <a href="index.html">‹ Todos os cursos</a>
-        <button id="pin-course" type="button">Definir como meu curso</button>
-        <span id="pinned-label" hidden>Seu curso</span>
-      </nav>
-      <p class="eyebrow" id="planner-eyebrow">UFC</p>
-      <h1 id="planner-title"></h1>
-    </header>
-    <section class="toolbar">
-      <div class="metrics">
-        <div class="metric">
-          <label>Disciplinas</label
-          ><strong id="completed">0 <em>/ 0</em></strong>
-        </div>
-        <div class="metric">
-          <label>Horas concluídas</label><strong id="hours">0 h</strong>
-        </div>
-        <div class="metric">
-          <label>progresso em horas</label><strong id="percent">0%</strong>
-          <div class="bar" aria-hidden="true"><i id="fill"></i></div>
-        </div>
-        <div class="metric">
-          <label>Liberadas</label><strong id="available">0</strong>
-        </div>
-      </div>
-      <p id="storage-status" class="storage-status" role="status"></p>
-      <p id="track-status" class="track-status" hidden></p>
-      <div class="toolbar-actions">
-        <button id="reset">Recomeçar</button
-        ><button id="optatives" class="optatives-button">Optativas</button>
-        <div class="semester-actions">
-          <button id="add-semester">+ Semestre</button
-          ><button id="remove-semester">− Semestre</button>
-        </div>
-      </div>
-    </section>
-    <main>
-      <div class="help">
-        <span id="plan-warning"></span>
-        <span id="semester-limit-warning" role="status"></span>
-        <details class="grid-help">
-          <summary>Ajuda e legenda</summary>
-          <p>Deslize para ver mais semestres. Para mover uma disciplina, arraste o cartão ou abra a ficha.</p>
-          <div class="legend">
-            <span><i class="dot dot-available"></i>Disponível</span>
-            <span><i class="dot" style="background: #aebbd0"></i>Bloqueada</span>
-            <span><i class="dot" style="background: #22a974"></i>Concluída</span>
-            <span><i class="dot" style="background: #f3ca8a"></i>Dependente bloqueada</span>
+      <header id="planner-banner" class="planner-banner">
+        <div class="planner-width">
+          <nav class="course-nav" aria-label="Navegação de cursos">
+            <a href="index.html"><svg class="icon reverse" aria-hidden="true"><use href="#arrow-icon"/></svg>Todos os cursos</a>
+            <button id="pin-course"><svg class="icon" aria-hidden="true"><use href="#bookmark-icon"/></svg>Definir como meu curso</button>
+            <span id="pinned-label" hidden><svg class="icon" aria-hidden="true"><use href="#bookmark-icon"/></svg>Seu curso</span>
+          </nav>
+          <div class="course-heading">
+            <h1 id="planner-title"></h1>
+            <p id="planner-eyebrow"><span class="eyebrow">UFC</span></p>
           </div>
-        </details>
-      </div>
-      <div class="grid" id="grid"></div>
-      <p class="foot"></p>
-    </main>
-    <aside class="panel" id="panel" aria-label="Detalhes do planejador">
-      <button class="close" aria-label="Fechar detalhes" id="close">×</button>
-      <div id="detail"></div>
-    </aside>
+        </div>
+      </header>
+      <section class="toolbar" aria-label="Progresso do curso">
+        <div class="metrics planner-width">
+          <div class="metric overall">
+            <span id="progress-label">Progresso em horas</span>
+            <strong id="percent">0%</strong>
+            <div class="bar" role="progressbar" aria-labelledby="progress-label" aria-valuenow="0"><i id="fill"></i></div>
+          </div>
+          <div class="metric"><span>Disciplinas</span><strong id="completed"></strong></div>
+          <div class="metric"><span>Horas concluídas</span><strong id="hours"></strong></div>
+          <div class="metric"><span>Liberadas</span><strong id="available"></strong></div>
+        </div>
+      </section>
+      <main class="planner-width">
+        <div class="notices">
+          <p id="storage-status" role="status"></p>
+          <p id="track-status" hidden></p>
+          <p id="plan-warning"></p>
+          <p id="semester-limit-warning" role="status"></p>
+        </div>
+        <div class="toolbar-actions">
+          <div class="grid-heading">
+            <h2>Grade curricular</h2>
+            <details class="grid-help">
+              <summary aria-label="Ajuda e legenda" title="Ajuda e legenda">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2c-1.2 1-2 1-2 3m0 3v.1"/></svg>
+              </summary>
+              <div class="help">
+                <strong>Ajuda e legenda</strong>
+                <p>Deslize para ver mais semestres. Para mover uma disciplina, arraste o cartão ou abra a ficha.</p>
+                <div class="legend">
+                  <span><i class="dot dot-available"></i>Disponível</span>
+                  <span><i class="dot dot-locked"></i>Bloqueada</span>
+                  <span><i class="dot dot-done"></i>Concluída</span>
+                  <span><i class="dot dot-pending"></i>Pré-requisito pendente</span>
+                  <span><i class="dot dot-dependent"></i>Dependente bloqueada</span>
+                </div>
+              </div>
+            </details>
+          </div>
+          <div class="plan-buttons">
+            <button id="optatives"></button>
+            <div class="semester-actions">
+              <button id="add-semester" aria-label="Adicionar semestre">+ Semestre</button>
+              <button id="remove-semester" aria-label="Remover semestre">− Semestre</button>
+            </div>
+            <button id="reset">Recomeçar</button>
+          </div>
+          <div class="grid-nav" role="group" aria-label="Navegar pela grade">
+            <button id="find-subject" aria-label="Buscar disciplina" aria-expanded="false" aria-keyshortcuts="/" aria-controls="subject-search" title="Buscar disciplina (/)">
+              <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
+            </button>
+            <button id="prev-term" aria-label="Semestre anterior" aria-controls="grid">
+              <svg class="icon reverse" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            </button>
+            <button id="next-term" aria-label="Próximo semestre" aria-controls="grid">
+              <svg class="icon" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="subject-search" role="search" aria-label="Busca na grade" hidden>
+          <input type="search" id="subject-query" placeholder="Nome ou código" aria-label="Nome ou código da disciplina" autocomplete="off" />
+          <span id="match-count" role="status"></span>
+          <button id="prev-match" aria-label="Resultado anterior"><svg class="icon reverse" aria-hidden="true"><use href="#chevron-icon"/></svg></button>
+          <button id="next-match" aria-label="Próximo resultado"><svg class="icon" aria-hidden="true"><use href="#chevron-icon"/></svg></button>
+          <button id="close-search" aria-label="Fechar busca"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button>
+        </div>
+        <div class="grid" id="grid" role="region" tabindex="0" aria-label="Disciplinas por semestre"></div>
+        <p class="foot"></p>
+      </main>
+      <aside class="panel" id="panel" aria-label="Detalhes do planejador">
+        <button class="close" aria-label="Fechar detalhes" id="close"><svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg></button>
+        <div id="detail"></div>
+      </aside>
     </div>
-    <dialog id="course-prompt" aria-labelledby="course-prompt-title">
+    <dialog id="course-prompt" aria-labelledby="course-prompt-title" aria-describedby="prompt-description">
       <form method="dialog">
+        <div class="prompt-art" aria-hidden="true"></div>
         <h2 id="course-prompt-title"></h2>
+        <p id="prompt-description">Seu curso fica em destaque na página inicial.</p>
         <div class="course-prompt-actions">
           <button type="submit" value="no" autofocus>Não</button>
           <button type="submit" value="yes">Sim</button>
@@ -128,7 +178,7 @@
     <script src="js/cargas-horarias.js?v=catalog-1" defer></script>
     <script src="js/mecanica.js?v=mecanica-audit-1" defer></script>
     <script src="js/eletrica.js?v=eletrica-audit-1" defer></script>
-    <script src="js/app.js?v=educacao-fisica-abi-1" defer></script>
+    <script src="js/app.js?v=redesign-1" defer></script>
     <script src="js/alimentos.js?v=2" defer></script>
     <script src="js/ambiental.js?v=1" defer></script>
     <script src="js/civil.js?v=1" defer></script>
@@ -199,6 +249,6 @@
     <script src="js/smd-diurno.js?v=2" defer></script>
     <script src="js/smd-noturno.js?v=1" defer></script>
     <script src="js/danca-licenciatura.js?v=1" defer></script>
-    <script src="js/courses.js?v=danca-licenciatura-1" defer></script>
+    <script src="js/courses.js?v=redesign-1" defer></script>
   </body>
 </html>

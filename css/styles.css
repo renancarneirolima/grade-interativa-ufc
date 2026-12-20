@@ -1,3509 +1,938 @@
+@font-face {
+  font-family: Manrope;
+  src: url("../assets/fonts/manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root {
-  --ink: #18213a;
+  --ink: #12243c;
+  --muted: #506078;
+  --paper: #f5f7fa;
+  --line: #dce3eb;
   --ui-accent: #1746b1;
   --ui-title: #1c397d;
-  --ui-muted-accent: #506b9a;
   --ui-soft: #eaf1fe;
   --ui-hover: #f0f5ff;
   --ui-border: #cbd9ef;
   --ui-outline: #78a1da;
-  --ui-glow: #dbeeff;
-  --ui-shadow: #0b1d4930;
-  --indigo: #101b43;
-  --paper: #f7f8fc;
-  --line: #dbe2ef;
-  --muted: #66708a;
-  --locked: #eff2f7;
-  --done: #dff8ea;
-  --warn: #fff6df;
-  --orange: #f58b22;
-  --prereq-bg: #fee2e2;
-  --prereq-border: #e68181;
-  --prereq-text: #7f1d1d;
-  --prereq-tag-bg: #fecaca;
+  --gutter: clamp(16px, 5vw, 72px);
+  --ease: cubic-bezier(.25, 1, .5, 1);
+  --radius: 8px;
+  --green: #106446;
+  --amber: #7a460d;
+  --red: #982f34;
 }
-/* Theme the active grade without tinting the course directory or semantic states. */
-body[data-course-theme="producao"] {
-  --ui-accent: #175ab3;
-  --ui-title: #154079;
-  --ui-muted-accent: #48688b;
-  --ui-soft: #e6f1fc;
-  --ui-hover: #f1f7fd;
-  --ui-border: #c4d8ee;
-  --ui-outline: #6696cd;
-  --ui-glow: #d8efff;
-  --ui-shadow: #143b612a;
-  --paper: #f5f9fd;
-  --line: #d7e3f0;
-}
-body[data-course-theme="mecanica"] {
-  --ui-accent: #42586a;
-  --ui-title: #304453;
-  --ui-muted-accent: #516471;
-  --ui-soft: #e9eef1;
-  --ui-hover: #f1f5f7;
-  --ui-border: #c9d3da;
-  --ui-outline: #7f94a3;
-  --ui-glow: #dce5eb;
-  --ui-shadow: #24374624;
-  --paper: #f4f7f8;
-  --line: #d9e0e4;
-  --ink: #242f38;
-  --indigo: #26343f;
-}
-body[data-course-theme="eletrica"] {
-  --ui-accent: #805010;
-  --ui-title: #493b28;
-  --ui-muted-accent: #6d583a;
-  --ui-soft: #f5ecd9;
-  --ui-hover: #fbf6ea;
-  --ui-border: #e5d8ba;
-  --ui-outline: #b19360;
-  --ui-glow: #f5e8c9;
-  --ui-shadow: #4136232a;
-  --paper: #faf8f3;
-  --line: #e6dfd0;
-}
-body[data-course-theme="alimentos"] {
-  --ui-accent: #8f3a2a;
-  --ui-title: #6b2f24;
-  --ui-muted-accent: #745447;
-  --ui-soft: #f5e9df;
-  --ui-hover: #fcf5ee;
-  --ui-border: #e8d2c5;
-  --ui-outline: #bd826e;
-  --ui-glow: #f6e7d3;
-  --ui-shadow: #5a2b2226;
-  --paper: #fdf9f3;
-  --line: #eaddd0;
-  --ink: #342621;
-  --indigo: #512d24;
-  --muted: #665348;
-}
-body[data-course-theme="ambiental"] {
-  --ui-accent: #216553;
-  --ui-title: #1b4d40;
-  --ui-muted-accent: #496e61;
-  --ui-soft: #e6f2eb;
-  --ui-hover: #f1f7f3;
-  --ui-border: #c6dfd1;
-  --ui-outline: #68a591;
-  --ui-glow: #d9eee3;
-  --ui-shadow: #183c3327;
-  --paper: #f5faf7;
-  --line: #d7e7de;
-}
-body[data-course-theme="civil"] {
-  --ui-accent: #80522d;
-  --ui-title: #684224;
-  --ui-muted-accent: #735c49;
-  --ui-soft: #f5ebdc;
-  --ui-hover: #fcf6ed;
-  --ui-border: #e4d4bf;
-  --ui-outline: #ad825e;
-  --ui-glow: #f4e8d8;
-  --ui-shadow: #53382026;
-  --paper: #fbf8f2;
-  --line: #e9ded0;
-}
-body[data-course-theme="metalurgica"] {
-  --ui-accent: #904b32;
-  --ui-title: #683521;
-  --ui-muted-accent: #795547;
-  --ui-soft: #f4e7df;
-  --ui-hover: #fdf7f3;
-  --ui-border: #e9cfc0;
-  --ui-outline: #b0795d;
-  --ui-glow: #f4e0d3;
-  --ui-shadow: #66433229;
-  --paper: #fcf8f4;
-  --line: #edddd4;
-}
-body[data-course-theme="telecom"] {
-  --ui-accent: #843d59;
-  --ui-title: #652b46;
-  --ui-muted-accent: #725161;
-  --ui-soft: #f3e6eb;
-  --ui-hover: #fcf4f7;
-  --ui-border: #e8cbd6;
-  --ui-outline: #ad728b;
-  --ui-glow: #f4e0e9;
-  --ui-shadow: #65354828;
-  --paper: #fdf8fa;
-  --line: #f1dee6;
-}
-body[data-course-theme="renovaveis"] {
-  --ui-accent: #57457e;
-  --ui-title: #453263;
-  --ui-muted-accent: #655674;
-  --ui-soft: #eee8f6;
-  --ui-hover: #f7f3fc;
-  --ui-border: #d9cdea;
-  --ui-outline: #9480b2;
-  --ui-glow: #ece2f6;
-  --ui-shadow: #4a345527;
-  --paper: #faf7fc;
-  --line: #e7ddef;
-}
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+[hidden], .symbols { display: none !important; }
 body {
+  --control-edge: color-mix(in srgb, var(--ui-outline) 35%, var(--ui-accent));
   margin: 0;
-  background: radial-gradient(circle at 20% -10%, var(--ui-glow) 0, transparent 34%),
-    var(--paper);
   color: var(--ink);
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    sans-serif;
-  font-size: 16px;
-  line-height: 1.45;
+  background: var(--paper);
+  font: 500 1rem/1.5 Manrope, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-header {
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3 { line-height: 1.16; text-wrap: balance; }
+h2 { font-size: 1.36rem; letter-spacing: -.035em; font-weight: 780; }
+a { color: var(--ui-accent); text-underline-offset: .2em; }
+button, select, input { font: inherit; color: inherit; }
+button, summary, select { cursor: pointer; }
+button, select, input:not([type=checkbox]) {
+  min-width: 0;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  background: white;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+button:where(:hover:enabled) { background-color: var(--ui-hover); border-color: var(--ui-outline); }
+button:where(:active:enabled) { background-color: var(--ui-soft); }
+button:disabled { cursor: default; opacity: .48; }
+input[type=checkbox] { width: 18px; height: 18px; vertical-align: middle; accent-color: var(--ui-accent); }
+:focus-visible { outline: 3px solid var(--ui-accent); outline-offset: 3px; }
+.icon {
+  display: block;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.reverse { transform: rotate(180deg); }
+.directory-width, .planner-width {
+  width: min(100% - 2 * var(--gutter), 1200px);
+  margin-inline: auto;
+}
+.planner-width { width: min(100% - 2 * var(--gutter), 1730px); }
+.home-banner, .planner-banner, .course-choice {
   color: #fff;
-  padding: 34px clamp(20px, 5vw, 74px) 68px;
-  background: linear-gradient(118deg, #0b1737 0%, #14337b 63%, #145a9c 100%);
   position: relative;
+  isolation: isolate;
+}
+#home-title, #planner-title, .course-choice strong {
+  color: white;
+  -webkit-text-stroke: 1px black;
+  paint-order: stroke fill;
+}
+.home-banner {
+  display: grid;
+  align-items: center;
+  min-height: clamp(168px, 14vw, 212px);
+  background: #0b2445;
   overflow: hidden;
 }
-header:after {
+.home-banner::before {
   content: "";
   position: absolute;
-  right: -100px;
-  top: -180px;
-  width: 420px;
-  height: 420px;
-  border: 1px solid #ffffff38;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 42px #ffffff0c,
-    0 0 0 84px #ffffff08;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/campus.svg") calc(50% + min(26vw, 350px)) bottom / auto 100% no-repeat;
 }
-.eyebrow {
-  margin: 0 0 6px;
-  color: #8fd6ff;
-  font-weight: 800;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+.home-banner .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #d3e3f4;
+  font-weight: 700;
+  font-size: .755rem;
+  letter-spacing: .15em;
   text-transform: uppercase;
 }
-h1 {
-  margin: 0;
-  font-size: clamp(1.7rem, 3.6vw, 2.75rem);
-  letter-spacing: -0.05em;
+.home-banner .eyebrow .icon { width: 28px; height: 26px; color: #ffcb65; }
+#home-title { font-size: clamp(2.25rem, 3.8vw, 3.65rem); font-weight: 760; letter-spacing: -.052em; }
+#home-title span { color: #ffcb65; margin-left: .045em; }
+
+/* Catálogo */
+.course-picker { padding-bottom: 60px; }
+#current-course { padding-top: 26px; }
+#current-title { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 1.125rem; }
+#current-title .icon { fill: var(--ui-accent); color: var(--ui-accent); }
+.explore-heading, .catalog-title, .directory-tools, .views, .course-search, #course-search {
+  display: flex;
+  align-items: center;
 }
-header p {
-  margin: 8px 0 0;
-  color: #d9e8ff;
-  max-width: 680px;
-  position: relative;
-  z-index: 1;
-}
-.toolbar {
-  max-width: 1160px;
-  margin: -40px auto 0;
-  position: relative;
+.explore-heading {
+  position: sticky;
+  top: 0;
   z-index: 2;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--paper);
+  padding: 26px 0 20px;
+}
+.catalog-title { gap: 12px; }
+.catalog-title h2 { font-size: clamp(1.25rem, 2vw, 1.56rem); }
+#course-count {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.8;
+  font-weight: 700;
+  background: #e6ecf3;
+  border-radius: 6px;
+  padding-inline: 9px;
+}
+.directory-tools { gap: 12px; }
+.views, .course-search {
+  height: 44px;
+  background: white;
+  border-radius: 9px;
+  border: 1px solid #d1dbe7;
+}
+.views { padding: 3px; gap: 2px; }
+.views button {
+  width: 39px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: #526580;
+}
+.views button[aria-pressed=true] { background-color: #e4edfc; color: var(--ui-accent); }
+.views button[aria-pressed=true] rect { fill: currentColor; stroke-width: 1.2; }
+.course-search { width: clamp(240px, 24vw, 330px); min-width: 0; }
+.course-search:focus-within {
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 3px #1746b116;
+}
+.course-search button {
+  background: transparent;
+  color: var(--ui-accent);
+  border: 0;
+  height: 100%;
+  padding: 0 12px;
+}
+#course-search-toggle { width: 100%; gap: 10px; font-weight: 550; justify-content: flex-start; }
+#course-search-toggle[aria-expanded=true] { width: 44px; order: 1; }
+#course-search-toggle[aria-expanded=true] span, #course-search-toggle[aria-expanded=true] kbd { display: none; }
+#course-search-toggle span { color: #56667d; }
+kbd {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: #56667d;
+  padding: 0 7px;
+  font: 500 .8rem/1.6 Manrope, sans-serif;
+}
+#course-search { flex: 1; min-width: 0; }
+#course-search-input { padding-right: 0; width: 100%; outline: none; border: 0; background: transparent; }
+#course-search-input::-webkit-search-cancel-button { appearance: none; }
+#course-search-clear { color: var(--muted); font-size: .8rem; text-decoration: underline; }
+#course-search-status { color: var(--muted); font-size: .9rem; }
+#course-search-status:not(:empty) { margin-bottom: 16px; }
+#course-search-status.no-results {
+  text-align: center;
+  padding-block: 56px;
+}
+
+.course-choices {
   display: grid;
-  grid-template-columns: repeat(4, 1fr) auto;
-  gap: 10px;
-  padding: 14px;
-  background: #fff;
-  border: 1px solid var(--ui-border);
-  border-radius: 16px;
-  box-shadow: 0 12px 30px var(--ui-shadow);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  container-type: inline-size;
+}
+.course-choice, .planner-banner, .prompt-art {
+  background:
+    linear-gradient(90deg, var(--cover) var(--shade, 22%), transparent var(--clear, 72%)),
+    var(--banner-image) var(--art-x, right) var(--art-y, center) / auto var(--art-size, 100%) no-repeat,
+    var(--banner-color);
+}
+.course-choice {
+  --footer: 46px;
+  --shade: 38%;
+  --clear: 78%;
+  --height: clamp(112px, 10.5cqw, 130px);
+  --art-size: var(--height);
+  --art-y: top;
+  --pad: clamp(16px, 2cqw, 24px);
+  min-height: calc(var(--height) + var(--footer));
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  border-radius: 10.4px;
+  overflow: hidden;
+  scroll-margin-top: 110px;
+  outline-offset: 4px;
+  transition: transform .2s var(--ease), box-shadow .2s;
+}
+.course-choice strong {
+  display: block;
+  max-width: 59%;
+  padding: 12px 0 12px var(--pad);
+  margin-block: auto;
+  line-height: 1.22;
+  font-size: clamp(1rem, 1.91cqw, 1.405rem);
+  font-weight: 740;
+  letter-spacing: -.027em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.course-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 0 calc(var(--pad) - 1px);
+  min-height: var(--footer);
+  border: solid var(--line);
+  border-width: 0 1px 1px;
+  background: white;
+  color: #475b74;
+  font-size: .835rem;
+  letter-spacing: .008em;
+  word-spacing: .09em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.course-arrow { color: #203958; transition: transform .22s var(--ease); }
+.course-arrow .icon { width: 21px; height: 21px; }
+@media (hover:hover) {
+  .course-choice:hover { transform: translateY(-2px); box-shadow: 0 6px 16px #132e5012; }
+  .course-choice:hover .course-arrow { transform: translateX(4px); color: var(--ui-accent); }
+}
+.course-choice:is([data-theme=computacao], [data-theme=producao], [data-theme=mecanica]) {
+  --art-size: calc(var(--height) * 1.32);
+  --art-y: calc(var(--height) * -.16);
+  --clear: 68%;
+}
+.course-choice[data-theme=mecanica] { --art-size: calc(var(--height) * 1.21); --art-y: calc(var(--height) * -.11); }
+.course-choice[data-theme=eletrica] { --art-size: calc(var(--height) * 1.08); --art-y: -5px; }
+.course-choice[data-theme=ambiental], .course-choice[data-theme=renovaveis] { --shade: 39%; --clear: 81%; --art-x: calc(100% + 16px); }
+.course-choice[data-theme=alimentos] { --art-size: calc(var(--height) * 1.17); --art-y: -10px; }
+.course-choice[data-theme=telecom] { --art-x: calc(100% + 12px); }
+.course-choice[data-theme=quimica] { --art-x: calc(100% + 18px); }
+.course-choice[data-theme=metalurgica] { --art-size: calc(var(--height) * 1.14); --art-y: -8px; }
+.course-choice[data-theme=civil] { --art-x: calc(100% + 8px); }
+.course-choice:is([data-theme=ambiental], [data-theme=renovaveis], [data-theme=telecom]) strong { max-width: 68%; }
+.course-choice:is([data-theme=letras-portugues-ingles], [data-theme=letras-portugues-espanhol],
+  [data-theme=musica], [data-theme=teatro], [data-theme=biblioteconomia],
+  [data-theme=ciencias-contabeis], [data-theme=ciencias-economicas]) {
+  --art-x: calc(100% + 12px);
+  --shade: 44%;
+  --clear: 77%;
+}
+.course-choice small { padding: 10px 0 0 var(--pad); }
+#current-card { grid-template-columns: 1fr; }
+#current-card .course-choice {
+  --height: 120px;
+  --shade: max(10%, 100% - 290px);
+  --clear: max(70%, 100% - 120px);
+  min-height: var(--height);
+  padding: 22px var(--pad);
+  justify-content: center;
+  align-items: flex-start;
+  gap: 7px;
+}
+#current-card strong { padding: 0; margin: 0; }
+#current-card .course-info {
+  min-height: 0;
+  padding: 0;
+  color: var(--course-accent);
+  border: 0;
+  background: transparent;
+}
+#current-card .course-arrow { color: inherit; }
+
+.course-choices.list { grid-template-columns: 1fr; gap: 0; }
+.list .course-choice {
+  min-height: 82px;
+  padding-block: 12px;
+  display: grid;
+  grid-template-columns: 108px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+}
+.list .course-choice::before {
+  content: "";
+  border-radius: 6px;
+  align-self: stretch;
+  background: var(--banner-image) right center / auto 125% no-repeat, var(--banner-color);
+}
+.list .course-choice:hover { box-shadow: none; transform: none; background-color: #edf2f9; }
+.list .course-choice strong {
+  color: var(--ink);
+  -webkit-text-stroke: 0;
+  max-width: none;
+  padding: 0;
+  font-size: 1.04rem;
+}
+#explore-cards.list .course-choice strong { max-width: none; }
+.list br { display: none; }
+.list .course-info { background: none; border: none; padding: 0 5px 0 0; gap: 32px; }
+@media (max-width: 1000px) {
+  .home-banner::before { background-position-x: calc(50% + 32vw); }
+  .course-choices { gap: 14px; }
+  .course-choice { --art-size: 95px; --art-y: 4px; --height: 103px; --footer: 42px; --clear: 83%; }
+  .course-info { font-size: .78rem; }
+  .course-choice strong { max-width: 62%; }
+  #explore-cards .course-choice { --art-x: calc(100% + 14px); --shade: 40%; --clear: 84%; }
+  #explore-cards .course-choice[data-theme=alimentos] { --art-x: calc(100% + 9px); }
+  #explore-cards .course-choice:is([data-theme=telecom], [data-theme=ciencias-contabeis],
+    [data-theme=letras-portugues-ingles], [data-theme=biblioteconomia], [data-theme=musica]) {
+    --art-x: calc(100% + 24px);
+  }
+  #explore-cards .course-choice[data-theme=renovaveis] { --art-x: right; }
+  #explore-cards .course-choice[data-theme=telecom] strong { max-width: 74%; }
+}
+@media (max-width: 800px) {
+  .home-banner { min-height: 148px; }
+  .home-banner::before { background-position-x: calc(50% + 39vw); }
+  .course-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .explore-heading { flex-direction: column; align-items: stretch; padding: 20px 0 15px; }
+  .directory-tools { gap: 8px; }
+  .course-search { flex: 1; }
+  .course-choice { --height: 108px; --art-size: var(--height); --art-y: top; scroll-margin-top: 130px; }
+  .course-choice strong { font-size: 1.1rem; max-width: 60%; }
+
+  kbd { display: none; }
+  .list .course-choice { grid-template-columns: 88px 1fr; gap: 5px 14px; }
+  .list .course-choice::before { grid-row: 1/3; }
+  .list .course-choice strong { margin: auto 0 0; font-size: .95rem; }
+  .list .course-info { min-height: auto; align-self: start; gap: 8px; }
+  .list .course-arrow .icon { width: 17px; height: 17px; }
+}
+@media (max-width: 680px) {
+  .course-choices { grid-template-columns: 1fr; }
+  #explore-cards .course-choice { --art-x: right; }
+  .home-banner { min-height: 132px; }
+  .home-banner::before {
+    background-size: auto 69%;
+    background-position: calc(50% + 32vw) bottom;
+    opacity: .8;
+    mask-image: linear-gradient(90deg, transparent 31%, #0003 65%, black 91%);
+  }
+  #home-title { font-size: clamp(1.54rem, 7.25vw, 2.4rem); }
+  .home-banner .eyebrow { font-size: clamp(.58rem, 2.45vw, .69rem); letter-spacing: .11em; gap: 7px; margin-bottom: 6px; }
+  .home-banner .eyebrow .icon { width: 22px; }
+  .course-choice { --pad: 18px; --height: 103px; --footer: 40px; }
+  .course-choice strong { font-size: clamp(1.055rem, 5vw, 1.225rem); }
+  #current-card .course-choice { --height: 118px; --shade: 30%; --clear: 84%; }
+  #current-card strong { max-width: 68%; }
+  .list .course-choice { grid-template-columns: 70px 1fr; gap: 5px 12px; }
+  .list .course-info { font-size: .73rem; }
+  .list .course-choice::before { background-position-x: 86%; background-size: auto 100%, cover; }
+}
+
+/* Grade */
+.planner-banner {
+  --shade: max(12%, 100% - 600px);
+  --clear: max(67%, 100% - 240px);
+  padding: 14px 0 23px;
+}
+/* A prancha se estende até o centro apenas quando há espaço à direita do título. */
+@media (min-width: 960px) {
+  .planner-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0 225px 0 auto;
+    width: min(49%, 540px);
+    z-index: -1;
+    background: var(--drawing, none) center right / 100% 100% no-repeat;
+    opacity: .42;
+    mask-image: linear-gradient(90deg, transparent, black 54%, #000c 75%, transparent);
+  }
+}
+.planner-banner:is([data-theme=computacao], [data-theme=producao]) {
+  --art-size: 152%;
+  --art-y: 36%;
+}
+.planner-banner[data-theme=mecanica] { --art-size: 135%; --art-y: 55%; }
+.planner-banner[data-theme=eletrica] { --art-size: 116%; }
+.planner-banner[data-theme=alimentos] { --art-size: 126%; --art-x: calc(100% - 3vw); }
+.planner-banner[data-theme=civil] { --art-size: 120%; }
+.planner-banner[data-theme=ambiental] { --art-size: 126%; }
+.planner-banner[data-theme=renovaveis] { --art-size: 112%; --art-y: 74%; }
+.planner-banner[data-theme=metalurgica] { --art-size: 121%; --art-y: 63%; }
+.planner-banner[data-theme=telecom] { --art-size: 116%; }
+.planner-banner[data-theme=quimica] { --art-size: 108%; --art-x: calc(100% - 1vw); }
+.planner-banner[data-theme=pesca] { --art-size: 114%; }
+.course-nav, .course-nav > * { display: flex; align-items: center; }
+.course-nav { gap: 22px; margin-bottom: 11px; }
+.course-nav > * {
+  min-height: 38px;
+  gap: 7px;
+  font-weight: 650;
+  font-size: .84rem;
+  color: white;
+  text-decoration: none;
+}
+.course-nav a:hover { text-decoration: underline; }
+.course-nav button {
+  border: 1px solid #ffffff66;
+  background: #08132542;
+  padding: 6px 11px;
+}
+.course-nav button:hover:enabled { background: #ffffff20; border-color: #fff; }
+.course-nav .icon { width: 17px; height: 17px; }
+#pinned-label { color: var(--course-accent); }
+#pinned-label .icon { fill: currentColor; }
+.course-nav > :focus-visible { outline-color: var(--course-accent); }
+#planner-title {
+  font-size: clamp(1.75rem, 2.55vw, 2.5rem);
+  letter-spacing: -.04em;
+  max-width: 64%;
+  font-weight: 740;
+  line-height: 1.09;
+  overflow-wrap: anywhere;
+}
+#planner-eyebrow { font-size: .88rem; color: var(--course-accent); margin-top: 10px; font-weight: 620; word-spacing: .17em; }
+.toolbar { background: #fff; border-bottom: 1px solid var(--line); }
+.metrics {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr .8fr;
+  padding-block: 18px;
+  font-variant-numeric: tabular-nums;
 }
 .metric {
-  padding: 4px 13px;
-  border-right: 1px solid var(--line);
+  display: grid;
+  align-content: center;
+  gap: 1px;
+  padding-inline: clamp(15px, 3vw, 60px);
+  border-left: 1px solid var(--line);
 }
-.metric:last-of-type {
-  border: 0;
-}
-.metric label {
-  display: block;
-  color: var(--muted);
-  font-size: 0.69rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.metric strong {
-  display: block;
-  color: var(--indigo);
-  font-size: 1.25rem;
-  line-height: 1.25;
-}
-.metric em {
-  font-style: normal;
-  color: var(--ui-accent);
-}
-.bar {
-  height: 6px;
-  width: 100%;
-  background: var(--ui-soft);
-  border-radius: 99px;
-  overflow: hidden;
-  margin-top: 5px;
-}
+.metric > span { font-size: .825rem; font-weight: 600; color: var(--muted); }
+.metric strong { line-height: 1.25; font-size: 1.42rem; letter-spacing: -.025em; font-weight: 760; }
+.metric em { color: var(--muted); font-weight: 600; font-style: normal; font-size: .88rem; }
+.overall { grid-template-columns: 1fr auto; align-items: baseline; border: 0; padding-left: 0; gap: 8px; }
+.overall strong { color: var(--ui-accent); }
+.bar { grid-column: 1/-1; display: block; height: 7px; border-radius: 4px; background: var(--ui-soft); overflow: hidden; }
 .bar i {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #25b58c, #39c6dd);
-  width: 0%;
-  transition: 0.2s;
+  background: var(--ui-accent);
+  border-radius: inherit;
+  transition: transform .32s var(--ease);
 }
-button {
-  border: 1px solid var(--ui-border);
-  background: #fff;
-  border-radius: 9px;
-  padding: 9px 12px;
-  font: inherit;
-  color: var(--ui-accent);
-  font-weight: 750;
-  cursor: pointer;
-}
-button:hover {
-  background: var(--ui-hover);
-}
-#reset {
-  align-self: center;
-  color: #a54334;
-  border-color: #efc4bd;
-}
-main {
-  padding: 25px clamp(20px, 5vw, 74px) 52px;
-}
-.help {
+main { padding-bottom: 52px; }
+.notices { font-size: .875rem; font-weight: 650; color: var(--amber); }
+.notices p:not(:empty) { margin-top: 12px; }
+#track-status { color: var(--ui-title); }
+#storage-status { color: var(--red); }
+.toolbar-actions, .grid-heading, .plan-buttons, .semester-actions, .grid-nav, #subject-search {
   display: flex;
-  justify-content: space-between;
-  gap: 20px;
   align-items: center;
-  flex-wrap: wrap;
-  margin: 0 auto 20px;
-  max-width: 1730px;
-  padding: 0;
-  color: var(--muted);
-  font-size: 0.86rem;
+  gap: 8px;
 }
-.help > span:empty { display: none; }
-.grid-help { width: 100%; }
+.toolbar-actions { position: relative; gap: 14px; padding: 20px 0 15px; }
+.grid-heading { margin-right: auto; gap: 2px; }
+.grid-heading h2 { font-size: clamp(1.04rem, 1.8vw, 1.36rem); }
 .grid-help summary {
-  display: list-item;
-  width: fit-content;
-  min-height: 32px;
-  align-content: center;
-  color: var(--ui-accent);
-  font-weight: 700;
-  cursor: pointer;
-}
-.grid-help summary:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 3px; }
-.grid-help p { margin: 4px 0 8px; }
-.legend {
-  display: flex;
-  gap: 13px;
-  flex-wrap: wrap;
-}
-.dot-available { background: var(--ui-accent); }
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-  margin-right: 4px;
-}
-.grid {
-  display: flex;
-  gap: 13px;
-  align-items: flex-start;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 2px 2px 22px;
-  margin: 0 auto;
-  max-width: 1730px;
-  scrollbar-color: var(--ui-outline) transparent;
-}
-.term {
-  min-width: 190px;
-  flex: 1;
-}
-.term-title {
-  background: var(--ui-soft);
-  border: 1px solid var(--ui-border);
-  border-radius: 11px;
-  padding: 10px 11px;
-  margin: 0 0 9px;
-}
-.term-title h2 {
-  font-size: 0.87rem;
-  margin: 0;
-  color: var(--ui-title);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-.term-title span {
-  color: var(--ui-muted-accent);
-  font-size: 0.75rem;
-}
-.course {
-  width: 100%;
-  min-height: 95px;
-  text-align: left;
-  border: 1px solid var(--ui-border);
-  border-top: 4px solid var(--ui-accent);
-  border-radius: 10px;
-  background: #fff;
-  margin: 0 0 9px;
-  padding: 11px;
-  box-shadow: 0 2px 7px #17315b0d;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.15s,
-    border-color 0.15s ease,
-    border-top-color 0.15s ease,
-    background 0.15s ease,
-    color 0.15s ease;
-}
-.course:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px #17315b20;
-}
-.course.dependent-preview {
-  background: #fff8e7;
-}
-.course.done {
-  background: var(--done);
-  border-top-color: #22a974;
-}
-.course.locked {
-  background: var(--locked);
-  border-top-color: #aebbd0;
-  color: #657188;
-}
-.course.attention {
-  background: var(--warn);
-  border-top-color: var(--orange);
-}
-.code {
-  font-size: 0.66rem;
-  letter-spacing: 0.07em;
+  display: grid;
+  place-items: center;
+  list-style: none;
+  width: 36px;
+  height: 38px;
   color: var(--muted);
-  font-weight: 800;
-  transition: color 0.15s ease;
+  border-radius: 6px;
 }
-.name {
-  display: block;
-  font-size: 0.88rem;
-  line-height: 1.26;
-  margin: 5px 0 9px;
-  font-weight: 780;
-  transition: color 0.15s ease;
-}
-.meta {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 0.74rem;
-  transition: color 0.15s ease;
-}
-.tag {
-  font-size: 0.67rem;
-  border-radius: 99px;
-  padding: 2px 6px;
-  background: var(--ui-soft);
-  color: var(--ui-accent);
-  font-weight: 800;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
-}
-.done .tag {
-  background: #c4efd8;
-  color: #167550;
-}
-.locked .tag {
-  background: #dfe5ed;
-  color: #68758a;
-}
-.attention .tag {
-  background: #ffe9b4;
-  color: #9c6510;
-}
-.panel {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  width: min(420px, calc(100vw - 36px));
-  max-height: 70vh;
-  overflow: auto;
+.grid-help summary::-webkit-details-marker { display: none; }
+.grid-help summary:hover, .grid-help[open] summary { color: var(--ui-accent); background: var(--ui-soft); }
+.help {
+  position: absolute;
+  left: 0;
+  top: 62px;
+  width: min(355px, 100%);
+  z-index: 3;
   background: white;
   border: 1px solid var(--line);
-  box-shadow: 0 18px 45px var(--ui-shadow);
-  border-radius: 14px;
-  padding: 20px;
-  z-index: 5;
-  display: none;
+  box-shadow: 0 8px 30px #1326421c;
+  padding: 16px 18px;
+  border-radius: 10px;
+  font-size: .875rem;
 }
-.panel.open {
-  display: block;
+.help p { margin: 7px 0 12px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 5px 14px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-available { background: var(--ui-accent); }
+.dot-done { background: #22a974; }
+.dot-locked { background: #aebbd0; }
+.dot-pending { background: #e68181; }
+.dot-dependent { background: #e5ac4f; }
+.grid-nav, #subject-search { gap: 6px; }
+.grid-nav button, #subject-search button { width: 40px; flex: none; padding: 0; }
+.grid-nav .icon, #subject-search .icon { width: 17px; }
+#find-subject[aria-expanded=true], #optatives, #toggle {
+  background-color: var(--ui-soft);
+  border-color: var(--ui-border);
+  color: var(--ui-accent);
 }
-.panel h3 {
-  margin: 0 32px 6px 0;
-  font-size: 1.2rem;
+#optatives:hover, #toggle:hover { border-color: var(--ui-accent); }
+#reset { color: var(--muted); border-color: transparent; background: transparent; padding-inline: 8px; }
+#reset:is(:hover, [data-confirming]) { color: var(--red); background-color: #fff1f1; border-color: #f2c9c9; }
+#subject-search {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 6px 0 12px;
+  background: var(--paper);
+  justify-content: flex-end;
 }
-.panel p {
-  color: var(--muted);
-  margin: 7px 0;
-}
-.panel ul {
-  margin: 8px 0;
-  padding-left: 20px;
-}
-.close {
-  position: absolute;
-  right: 12px;
-  top: 10px;
-  border: none;
-  font-size: 1.2rem;
-  padding: 4px 9px;
-}
-.foot {
-  max-width: 1730px;
-  margin: 6px auto 0;
-  color: var(--muted);
-  font-size: 0.78rem;
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-}
-@media (max-width: 800px) {
-  header {
-    padding-bottom: 54px;
-  }
-  .toolbar {
-    margin: 8px 16px 0;
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .metric:nth-of-type(2) {
-    border: 0;
-  }
-  .metric {
-    padding: 4px 7px;
-  }
-  .term {
-    min-width: 225px;
-  }
-  .help {
-    align-items: flex-start;
-  }
-  #reset {
-    grid-column: 1/-1;
-  }
-}
-.parallel {
-  max-width: 1730px;
-  margin: 6px auto 24px;
-  padding: 19px 20px;
-  background: var(--ui-hover);
-  border: 1px solid var(--ui-border);
-  border-radius: 14px;
+#subject-query { width: min(380px, 100%); border-color: var(--control-edge); }
+#match-count { flex: none; color: var(--muted); font-size: .82rem; padding-inline: 8px; }
+#match-count:empty { display: none; }
+
+/* Rolagem nativa preserva o arraste entre semestres no mouse e no toque. */
+.grid {
+  --gap: 12px;
   display: flex;
-  gap: 28px;
+  align-items: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-outline) var(--ui-soft);
+  gap: var(--gap);
+  margin-inline: -4px;
+  padding: 4px 4px 14px;
+}
+.term { min-width: 0; flex: 1 0 calc((100% - 6 * var(--gap)) / 7); }
+.term-title {
+  display: flex;
   align-items: center;
-}
-.parallel h2 {
-  margin: 0;
-  color: var(--ui-title);
-  font-size: 1.1rem;
-}
-.parallel p {
-  margin: 3px 0;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-.parallel .eyebrow {
-  color: var(--ui-accent);
-  margin-bottom: 2px;
-}
-.parallel-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(205px, 1fr));
-  gap: 10px;
-  flex: 1;
-}
-.parallel .course {
-  margin: 0;
-  min-height: 100px;
-}
-.panel .locked-action {
-  background: #e5e7eb;
-  border-color: #d1d5db;
-  color: #6b7280;
-}
-.course.needs-attention {
-  animation: prereq-alert 2106ms ease-in-out 1;
-  box-shadow: none !important;
-}
-.course.needs-attention .name,
-.course.needs-attention .meta,
-.course.needs-attention .code {
-  animation: prereq-text 2106ms ease-in-out 1;
-}
-.course.needs-attention .tag {
-  animation: prereq-tag 2106ms ease-in-out 1;
-}
-.course.needs-attention.was-locked {
-  animation-name: prereq-alert-locked;
-}
-.course.needs-attention.was-locked .name,
-.course.needs-attention.was-locked .meta,
-.course.needs-attention.was-locked .code {
-  animation-name: prereq-text-locked;
-}
-.course.needs-attention.was-locked .tag {
-  animation-name: prereq-tag-locked;
-}
-.course.available .tag,
-.course.locked .tag {
-  font-size: 0.583rem;
-}
-@keyframes prereq-alert {
-  0% {
-    transform: translateX(0);
-    background: #fff;
-    border-top-color: var(--ui-accent);
-  }
-  14.25% {
-    background: var(--prereq-bg);
-    border-top-color: var(--prereq-border);
-  }
-  18.3% {
-    transform: translateX(-1.78px);
-  }
-  27.5% {
-    transform: translateX(1.78px);
-  }
-  36.7% {
-    transform: translateX(-0.89px);
-  }
-  45.9% {
-    transform: translateX(1.78px);
-  }
-  55.1% {
-    transform: translateX(-1.78px);
-  }
-  64.3% {
-    transform: translateX(1.78px);
-  }
-  73.5% {
-    transform: translateX(-0.89px);
-  }
-  81.6% {
-    transform: translateX(1.78px);
-  }
-  85.75% {
-    transform: translateX(0);
-    background: var(--prereq-bg);
-    border-top-color: var(--prereq-border);
-  }
-  100% {
-    transform: translateX(0);
-    background: #fff;
-    border-top-color: var(--ui-accent);
-  }
-}
-@keyframes prereq-alert-locked {
-  0% {
-    transform: translateX(0);
-    background: #eff2f7;
-    border-top-color: #aebbd0;
-  }
-  14.25% {
-    background: var(--prereq-bg);
-    border-top-color: var(--prereq-border);
-  }
-  18.3% {
-    transform: translateX(-1.78px);
-  }
-  27.5% {
-    transform: translateX(1.78px);
-  }
-  36.7% {
-    transform: translateX(-0.89px);
-  }
-  45.9% {
-    transform: translateX(1.78px);
-  }
-  55.1% {
-    transform: translateX(-1.78px);
-  }
-  64.3% {
-    transform: translateX(1.78px);
-  }
-  73.5% {
-    transform: translateX(-0.89px);
-  }
-  81.6% {
-    transform: translateX(1.78px);
-  }
-  85.75% {
-    transform: translateX(0);
-    background: var(--prereq-bg);
-    border-top-color: var(--prereq-border);
-  }
-  100% {
-    transform: translateX(0);
-    background: #eff2f7;
-    border-top-color: #aebbd0;
-  }
-}
-@keyframes prereq-text {
-  0%,
-  100% {
-    color: #18213a;
-  }
-  14.25%,
-  85.75% {
-    color: var(--prereq-text);
-  }
-}
-@keyframes prereq-text-locked {
-  0%,
-  100% {
-    color: #657188;
-  }
-  14.25%,
-  85.75% {
-    color: var(--prereq-text);
-  }
-}
-@keyframes prereq-tag {
-  0%,
-  100% {
-    background: var(--ui-soft);
-    color: var(--ui-accent);
-  }
-  14.25%,
-  85.75% {
-    background: var(--prereq-tag-bg);
-    color: var(--prereq-text);
-  }
-}
-@keyframes prereq-tag-locked {
-  0%,
-  100% {
-    background: #dfe5ed;
-    color: #68758a;
-  }
-  14.25%,
-  85.75% {
-    background: var(--prereq-tag-bg);
-    color: var(--prereq-text);
-  }
-}
-@media (max-width: 800px) {
-  .parallel {
-    display: block;
-  }
-  .parallel-cards {
-    margin-top: 14px;
-    grid-template-columns: 1fr;
-  }
-}
-.course.continuous .name {
-  color: var(--ui-accent);
-}
-.hour-entry {
-  display: grid;
-  gap: 8px;
-  margin: 14px 0;
-}
-.hour-entry label {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--muted);
-}
-.hour-entry input {
-  width: 100%;
+  justify-content: space-between;
+  gap: 6px;
   padding: 10px;
-  border: 1px solid var(--ui-border);
-  border-radius: 8px;
-  font: inherit;
+  min-height: 43px;
+  margin-bottom: 10px;
+  background: var(--ui-soft);
+  color: var(--ui-title);
+  border-radius: 6px;
+}
+.term-title h2 { font-size: .88rem; letter-spacing: -.019em; font-weight: 770; }
+.term-title span { font-size: .74rem; font-weight: 600; white-space: nowrap; }
+.course {
+  --state: var(--ui-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 88px;
+  padding: 11px 12px 10px;
+  margin-bottom: 9px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  border-color: var(--line);
+  border-top: 2px solid var(--state);
   color: var(--ink);
+  background: white;
+  scroll-margin-top: 76px;
+  scroll-margin-inline: 4px;
+  transition: box-shadow .15s, border-color .15s, background-color .15s;
 }
-.course.dependent-preview,
-.course.locked.dependent-preview,
-.course.done.dependent-preview {
-  background: var(--ui-hover);
-  border-top-color: var(--ui-outline);
+.course[draggable=true] { cursor: grab; -webkit-user-select: none; user-select: none; }
+.name { text-wrap: balance; font-size: .875rem; font-weight: 710; line-height: 1.3; letter-spacing: -.012em; }
+.meta { display: flex; justify-content: space-between; gap: 5px; font-size: .735rem; font-weight: 600; color: var(--muted); }
+.meta > :first-child { white-space: nowrap; }
+.tag { color: var(--state); font-weight: 650; text-align: right; }
+.course:not(.continuous) .tag::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 5px 1px 0;
+  border-radius: 50%;
+  background: currentColor;
 }
-.course.dependent-preview .name,
-.course.dependent-preview .code,
-.course.dependent-preview .meta {
-  color: var(--ui-muted-accent);
+.course.locked {
+  --state: #566579;
+  background-color: #edf1f5;
+  border-color: #dfe6ed;
+  color: #455568;
 }
-.course.dependent-preview.preview-locked,
-.course.locked.dependent-preview.preview-locked {
-  background: #fff8e7;
-  border-top-color: #f3ca8a;
+.course.done { --state: var(--green); background-color: #e3f7ed; color: var(--green); border-color: #badfcd; border-top-color: #22a974; }
+.course.done .meta, .course.pending-prereq .meta, .course.preview-locked .meta { color: inherit; }
+.course.done:not(.continuous) .tag::before {
+  width: 8px;
+  height: 4px;
+  margin-bottom: 3px;
+  border: solid currentColor;
+  border-width: 0 0 1.5px 1.5px;
+  border-radius: 0;
+  transform: rotate(-45deg);
+  background: none;
 }
-.course.dependent-preview.preview-locked .name,
-.course.dependent-preview.preview-locked .code,
-.course.dependent-preview.preview-locked .meta {
-  color: #bd8133;
+.course.dependent-preview { background-color: var(--ui-soft); border-color: var(--ui-outline); }
+.course.preview-locked, .course.inconsistent, .course.invalid-plan {
+  --state: var(--amber);
+  color: var(--amber);
+  border-color: #e7bb77;
+  background-color: #fff5dd;
 }
-.course.locked.dependent-preview.preview-locked .tag {
-  background: #fff1d9;
-  color: #bd8133;
+.order-warning { font-size: .73rem; }
+.course.pending-prereq, .course.needs-attention {
+  --state: #7f1d1d;
+  background-color: #fee2e2;
+  color: var(--state);
+  border-color: #e68181;
 }
-.course.done .name,
-.course.done .code,
-.course.done .meta {
-  color: #167550;
-}
-.course.dependent-preview.fade-to-blue {
-  animation: dependent-to-blue 0.27s ease both;
-}
-.course.dependent-preview.fade-to-blue .name,
-.course.dependent-preview.fade-to-blue .code,
-.course.dependent-preview.fade-to-blue .meta {
-  animation: dependent-text-to-blue 0.27s ease both;
-}
-.course.dependent-preview.fade-to-blue .tag {
-  animation: dependent-tag-to-blue 0.27s ease both;
-}
-@keyframes dependent-to-blue {
-  from {
-    background: #fff8e7;
-    border-top-color: #f3ca8a;
-  }
-  to {
-    background: var(--ui-hover);
-    border-top-color: var(--ui-outline);
-  }
-}
-@keyframes dependent-text-to-blue {
-  from {
-    color: #bd8133;
-  }
-  to {
-    color: var(--ui-muted-accent);
-  }
-}
-@keyframes dependent-tag-to-blue {
-  from {
-    background: #fff1d9;
-    color: #bd8133;
-  }
-  to {
-    background: var(--ui-soft);
-    color: var(--ui-accent);
-  }
-}
-.course[draggable="true"] {
-  cursor: grab;
-}
-@media (max-width: 800px) {
-  .course[draggable="true"] {
-    touch-action: auto;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-}
-.course.dragging {
-  opacity: 0.45;
-}
+.course.match { outline: 2px solid var(--control-edge); outline-offset: 0; }
+.course.match-active, .course:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.course:hover:enabled { border-color: var(--state); box-shadow: 0 2px 6px #1024420c; }
+.course.dragging { opacity: .45; }
 .course.touch-moving {
   position: fixed;
-  top: 0;
-  left: 0;
   z-index: 20;
-  margin: 0 !important;
+  margin: 0;
   pointer-events: none;
   opacity: 1;
-  box-shadow: 0 14px 28px #17315b38;
+  box-shadow: 0 12px 20px #10244226;
   will-change: transform;
   transition: none;
 }
-.course-drag-placeholder {
-  width: 100%;
-  border: 1px dashed var(--ui-outline);
-  border-radius: 10px;
-  background: var(--ui-hover);
-}
-.course.drop-before {
-  box-shadow: inset 0 4px 0 var(--ui-accent);
-}
-.term.drag-over .term-title {
-  background: var(--ui-soft);
-  border-color: var(--ui-outline);
-}
-.term.drag-over {
-  outline: 2px dashed var(--ui-outline);
-  outline-offset: 4px;
-  border-radius: 12px;
-}
-.course.invalid-plan {
-  background: #fffaf1;
-  border-top-color: #e6ae57;
-}
-.course.invalid-plan .meta {
-  color: #b77b25;
-}
-.course[data-course-id].pending-prereq {
-  background: var(--prereq-bg);
-  border-top-color: var(--prereq-border);
-}
-.course[data-course-id].pending-prereq .name,
-.course[data-course-id].pending-prereq .meta,
-.course[data-course-id].pending-prereq .tag {
-  color: var(--prereq-text);
-}
-.course[data-course-id].pending-prereq .tag {
-  background: var(--prereq-tag-bg);
-}
-.meta {
-  justify-content: flex-start;
-  gap: 6px;
-}
-#plan-warning {
-  color: #b77b25;
-  font-weight: 750;
-  font-size: 0.82rem;
-}
-.toolbar {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.metrics {
+.course-drag-placeholder, .term.drag-over { border: 1px dashed var(--ui-outline); background: var(--ui-hover); border-radius: 8px; }
+.course.drop-before { box-shadow: inset 0 4px var(--ui-accent); }
+.parallel { margin-block: 28px; }
+.parallel:not(:has(.course)) { display: none; }
+.parallel h2 { font-size: 1.125rem; margin-bottom: 14px; }
+.parallel-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; }
+.continuous {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  width: 100%;
-}
-.toolbar-actions {
-  display: flex;
-  justify-content: center;
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
   align-items: center;
-  gap: 10px;
-}
-.semester-actions {
-  display: flex;
-  gap: 8px;
-}
-.semester-actions button {
-  width: 122px;
-}
-.toolbar-actions #reset {
-  align-self: auto;
-}
-@media (max-width: 800px) {
-  .metrics {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .toolbar-actions {
-    flex-wrap: wrap;
-  }
-  .semester-actions button {
-    width: 118px;
-  }
-
-  /* Cartões regulares: mais 15% de compactação, sem afetar os componentes contínuos. */
-  .course:not(.continuous) {
-    min-height: 66px;
-    margin-bottom: 6px;
-    padding: 8px;
-  }
-
-  .course:not(.continuous) .name {
-    margin: 3px 0 6px;
-  }
-}
-.toolbar-actions {
-  justify-content: flex-start;
-}
-.meta {
-  justify-content: space-between;
-  gap: 0;
-}
-.order-warning {
-  display: block;
-  color: #b77b25;
-  font-size: 0.72rem;
-  font-weight: 750;
-  line-height: 1.25;
-  margin: -2px 0 6px;
-}
-.optatives-button {
-  background: var(--ui-soft);
-  border-color: var(--ui-outline);
-  color: var(--ui-accent);
-}
-.optatives-button:hover { background: var(--ui-hover); }
-#add-semester:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-}
-.optative-list {
-  display: grid;
-  gap: 7px;
-  margin-top: 10px;
-}
-.optative-list div {
-  display: flex;
-  justify-content: space-between;
+  min-height: 78px;
   gap: 12px;
-  padding: 9px 0;
-  border-bottom: 1px solid #edf0f5;
-  font-size: 0.84rem;
-  line-height: 1.3;
+  margin: 0;
+  padding: 16px;
+  border-top-width: 1px;
+  border-color: var(--line);
 }
-.optative-list span {
-  font-weight: 650;
-}
-.optative-list small {
-  white-space: nowrap;
-  color: var(--ui-accent);
-  font-weight: 750;
-  font-size: 0.76rem;
-}
-.optative-choice,
-.free-optative {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  text-align: left;
-  padding: 10px;
-  border-color: var(--ui-border);
-}
-.optative-choice[hidden] {
-  display: none;
-}
-.optative-choice:disabled {
-  cursor: default;
-  opacity: 0.55;
-}
-.free-optative {
-  margin-top: 10px;
-  background: var(--ui-soft);
-  border-color: var(--ui-outline);
-  color: var(--ui-accent);
-}
-.panel .free-hours-warning {
-  color: #7f1d1d;
-  background: #fee2e2;
-  border-radius: 8px;
-  padding: 8px 10px;
-}
-.free-optative span {
-  font-size: 0.8rem;
-}
-.semester-select {
-  display: block;
-  margin: 14px 0 6px;
-  font-size: 0.84rem;
-  font-weight: 750;
+.continuous .tag { font-size: .835rem; }
+.continuous .bar { height: 5px; }
+.continuous .bar i { background: var(--state); }
+.foot {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: .8rem;
+  line-height: 1.65;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
-#optative-semester,
-.optative-search {
-  width: 100%;
-  margin: 12px 0 2px;
-  padding: 10px;
-  border: 1px solid var(--ui-border);
-  border-radius: 8px;
-  background: #fff;
-  font: inherit;
+.foot a { font-weight: 650; }
+.foot span { display: inline-block; margin-top: 5px; max-width: 105ch; }
+
+/* Ficha de disciplina e catálogo de optativas */
+.panel, #course-prompt, .help {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 44px #0d223b22, 0 2px 9px #0d223b0a;
+  background-color: white;
   color: var(--ink);
 }
-.added-optatives {
-  display: grid;
-  gap: 6px;
-  margin-top: 14px;
-  padding: 10px;
-  background: var(--ui-hover);
-  border-radius: 9px;
+.panel {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 5;
+  width: 441px;
+  max-height: min(76vh, 780px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-outline) transparent;
+  font-size: 1.05rem;
+  padding: 22px;
+  border-top: 3px solid var(--ui-accent);
 }
-.added-optatives strong {
-  font-size: 0.78rem;
+.panel.open { display: block; }
+.close {
+  position: sticky;
+  float: right;
+  top: -12px;
+  margin: -10px -10px 0 0;
+  z-index: 3;
+  padding: 0;
+  height: 44px;
+  width: 44px;
   color: var(--muted);
+  border-color: transparent;
 }
-.added-optatives div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
+.close .icon { width: 21px; height: 21px; }
+#detail { font-size: .9rem; overflow-wrap: anywhere; }
+#detail h3 {
+  margin: 0 34px 12px 0;
+  color: var(--ui-title);
+  font-size: 1.32rem;
+  font-weight: 760;
+  letter-spacing: -.03em;
+  line-height: 1.23;
+  outline: none;
 }
-.added-optatives button {
-  padding: 4px 7px;
-  font-size: 0.7rem;
-  color: #a54334;
-  border-color: #efc4bd;
+.subject-code { font-size: .76rem; color: var(--muted); font-weight: 650; margin-bottom: 3px; }
+#detail > p:not(:empty), #detail dl, .added-optatives { margin: 10px 0; }
+#detail ul { padding-left: 20px; margin: -6px 0 14px; }
+#detail li { margin-bottom: 5px; }
+#detail a, #detail summary { color: var(--ui-accent); font-weight: 700; }
+#detail dl, .hour-entry, .added-optatives {
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: var(--ui-hover);
 }
-
-/* Course directory and banner treatments share the planner's original palette. */
-[hidden] { display: none !important; }
-.home-banner { padding-bottom: 50px; }
-.home-banner h1, .planner-banner h1 { position: relative; z-index: 1; }
-/* Keep the white fill above the stroke, so small titles stay crisp. */
-:is(.home-banner h1, .planner-banner h1, .course-choice strong) {
-  -webkit-text-stroke: 1px #000;
-  paint-order: stroke fill;
-}
-@supports not (paint-order: stroke fill) {
-  :is(.home-banner h1, .planner-banner h1, .course-choice strong) {
-    -webkit-text-stroke: 0;
-    text-shadow: 0.5px 0 #000, -0.5px 0 #000,
-      0 0.5px #000, 0 -0.5px #000;
-  }
-}
-.course-picker { width: min(100% - 40px, 1160px); margin: 30px auto 64px; }
-.course-picker section + section { margin-top: 31px; }
-.course-picker h2 { margin: 0 0 13px; color: var(--indigo); font-size: 1.15rem; letter-spacing: -.025em; }
-.course-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.explore-heading {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 13px;
-}
-.explore-heading h2 { margin: 0; }
-.course-search-toggle {
-  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
-  padding: 7px 12px; color: var(--ui-accent);
-}
-.course-search-toggle[aria-expanded="true"] { background: #dfeaff; border-color: #b5caf2; }
-.course-search { display: grid; gap: 5px; max-width: 460px; margin: 0 0 14px; }
-.course-search-box {
-  display: grid; grid-template-columns: 39px minmax(0, 1fr) auto;
-  align-items: center; gap: 10px; padding: 7px 8px 7px 9px;
-  border: 1px solid #bfd1ef; border-radius: 17px;
-  background: linear-gradient(120deg, #e8f0ff, #fff 72%);
-  box-shadow: 0 4px 12px #183e8620;
-}
-.course-search-box:focus-within { border-color: var(--ui-accent); box-shadow: 0 0 0 2px #1746b126; }
-.course-search-icon {
-  display: grid; place-items: center; width: 39px; height: 39px;
-  background: linear-gradient(145deg, #1746b1, #283a6d); color: #fff;
-  border-radius: 11px;
-}
-.course-search-field { min-width: 0; }
-.course-search label { display: block; color: #25518d; font-size: .73rem; font-weight: 800; }
-.course-search input {
-  display: block; width: 100%; min-height: 26px; padding: 0; appearance: none;
-  border: 0; background: transparent; color: var(--ink); font: inherit;
-}
-.course-search input::placeholder { color: #556480; opacity: 1; }
-.course-search input::-webkit-search-cancel-button { appearance: none; }
-.course-search input:focus { outline: none; }
-.course-search-clear {
-  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
-  border: 0; border-radius: 11px; background: transparent; color: #315a93;
-}
-.course-search-clear:hover { background: #e8f0ff; }
-.course-search-toggle:focus-visible, .course-search-clear:focus-visible {
-  outline: 2px solid var(--ui-accent); outline-offset: 2px;
-}
-#course-search-status { margin: 0 0 0 9px; color: var(--muted); font-size: .82rem; }
-@media (max-width: 800px) {
-  .explore-heading { flex-direction: column; align-items: flex-start; }
-}
-[data-theme="computacao"] {
-  --course-accent: #a9dcff;
-  --course-border: #254b95;
-  --banner-image: url("../assets/computacao-vetor.svg?v=vetor-1");
-  --banner-color: linear-gradient(118deg, #0b1737 0%, #14337b 63%, #145a9c 100%);
-}
-[data-theme="producao"] {
-  --course-accent: #c7e7ff;
-  --course-border: #3467aa;
-  --banner-image: url("../assets/producao-vetor.svg?v=vetor-1");
-  --banner-color: linear-gradient(118deg, #0a2152 0%, #1254c7 63%, #1269d8 100%);
-}
-[data-theme="mecanica"] {
-  --course-accent: #dbe8f0;
-  --course-border: #52667a;
-  --banner-image: url("../assets/mecanica-vetor.svg?v=vetor-1");
-  --banner-color: linear-gradient(115deg, #101a2b 0%, #1b2b3e 48%, #3a4a59 100%);
-}
-[data-theme="eletrica"] {
-  --course-accent: #ffdb98;
-  --course-border: #6d5a3b;
-  --banner-image: url("../assets/eletrica.svg");
-  --banner-color: linear-gradient(116deg, #091425 0%, #14233f 56%, #32394b 100%);
-}
-[data-theme="alimentos"] {
-  --course-accent: #f5f2e6;
-  --course-border: #ad6b55;
-  --banner-image: url("../assets/alimentos.svg?v=corte-1");
-  --banner-color: linear-gradient(116deg, #5a1e1a 0%, #83251f 50%, #9e2a22 100%);
-}
-[data-theme="ambiental"] {
-  --course-accent: #c5edce;
-  --course-border: #416e60;
-  --banner-image: url("../assets/ambiental.svg?v=1");
-  --banner-color: linear-gradient(110deg, #102b27 0%, #154438 64%, #216359 100%);
-}
-[data-theme="civil"] {
-  --course-accent: #f4d4a2;
-  --course-border: #8e6a48;
-  --banner-image: url("../assets/civil.svg?v=1");
-  --banner-color: linear-gradient(112deg, #29211e 0%, #503627 60%, #64462f 100%);
-}
-[data-theme="metalurgica"] {
-  --course-accent: #ffd5ad;
-  --course-border: #996b51;
-  --banner-image: url("../assets/metalurgica.svg?v=1");
-  --banner-color: linear-gradient(109deg, #211e1b 3%, #342821 62%, #533523 100%);
-}
-.planner-banner[data-theme="metalurgica"] .course-nav :is(a, button) {
-  background: #332823; border-color: #92725f;
-}
-.planner-banner[data-theme="metalurgica"] .course-nav :is(a, button):hover { background: #57392a; }
-.planner-banner[data-theme="metalurgica"] .course-nav :is(a, button):focus-visible { outline-color: #ffd5ad; }
-.planner-banner[data-theme="metalurgica"] .course-nav span { background: #ffd5ad; color: #392219; }
-.track-status { margin: 5px 0 0; color: var(--ui-title); font-size: .84rem; }
-.elective-tracks { padding: 9px 11px; margin: 0 0 10px; border: 1px solid var(--ui-border); border-radius: 7px; }
-.elective-tracks summary { cursor: pointer; }
-.elective-tracks dl { margin-bottom: 0; }
-.elective-tracks dl div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
-.elective-tracks dd { flex-shrink: 0; margin: 0; }
-[data-theme="telecom"] {
-  --course-accent: #ffd5ba;
-  --course-border: #85566c;
-  --banner-image: url("../assets/telecom.svg?v=1");
-  --banner-color: linear-gradient(112deg, #271627 0%, #3b1d31 58%, #57263d 100%);
-}
-[data-theme="renovaveis"] {
-  --course-accent: #f3cd8c;
-  --course-border: #6f6587;
-  --banner-image: url("../assets/renovaveis.svg?v=1");
-  --banner-color: linear-gradient(112deg, #221e36 0%, #2d2846 58%, #3f415d 100%);
-}
-.planner-banner[data-theme="telecom"] .course-nav > :is(a, button) {
-  background-color: #351c32;
-  border-color: #8b5571;
-}
-.planner-banner[data-theme="telecom"] .course-nav > :is(a, button):hover {
-  background-color: #4b2640;
-}
-.planner-banner[data-theme="telecom"] .course-nav > :is(a, button):focus-visible { outline-color: #ffd5ba; }
-.planner-banner[data-theme="telecom"] .course-nav > span { background: #ffd5ba; color: #411e32; }
-@media (min-width: 801px) {
-  #explore-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.planner-banner[data-theme], .course-choice[data-theme] {
-  background: var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
-}
-/* Frame the raster art differently in the compact card and the wide header. */
-.course-choice[data-theme="computacao"] {
-  background: linear-gradient(90deg, #0d192f max(0px, calc(100% - 320px)), transparent calc(100% - 130px)),
-    var(--banner-image) right 36% / auto 127% no-repeat, #0d192f;
-}
-.planner-banner[data-theme="computacao"] {
-  background: linear-gradient(90deg, #0d192f calc(100% - 410px), transparent calc(100% - 225px)),
-    var(--banner-image) right 38% / auto 142% no-repeat, #0d192f;
-}
-.course-choice[data-theme="producao"] {
-  background: linear-gradient(90deg, #10234a max(0px, calc(100% - 320px)), transparent calc(100% - 130px)),
-    var(--banner-image) right 32% / auto 127% no-repeat, #10234a;
-}
-.planner-banner[data-theme="producao"] {
-  background: linear-gradient(90deg, #10234a calc(100% - 415px), transparent calc(100% - 250px)),
-    var(--banner-image) right 32% / auto 137% no-repeat, #10234a;
-}
-.course-choice[data-theme="mecanica"] {
-  background: linear-gradient(90deg, #111a25 max(0px, calc(100% - 310px)), transparent calc(100% - 125px)),
-    var(--banner-image) right 53% / auto 115% no-repeat, #111a25;
-}
-.planner-banner[data-theme="mecanica"] {
-  background: linear-gradient(90deg, #111a25 calc(100% - 420px), transparent calc(100% - 245px)),
-    var(--banner-image) right 55% / auto 128% no-repeat, #111a25;
-}
-.course-choice[data-theme="alimentos"] {
-  background: linear-gradient(90deg,#5a1e1aaf 22%,#5a1e1a55 57%,transparent 84%), var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
-}
-.planner-banner::after { display: none; }
-.course-nav {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0 0 15px;
-  position: relative; z-index: 1;
-}
-.course-nav a, .course-nav button, .course-nav span {
-  display: inline-flex; align-items: center; min-height: 36px; border-radius: 8px;
-  border: 1px solid #ffffff55; padding: 5px 10px; background: #071b4877;
-  color: #fff; text-decoration: none; font: inherit; font-size: .83rem; font-weight: 700;
-}
-.course-nav a:hover, .course-nav button:hover { background: #1b4c95; }
-.course-nav span { background: #d9eaff; color: #153274; }
-.course-choice {
-  text-decoration: none; color: #fff; border-radius: 10.4px; padding: 22px;
-  min-height: 154px; display: flex; flex-direction: column; align-items: flex-start;
-  border: 1px solid var(--course-border, #254b95); box-shadow: 0 8px 22px #10255725;
-  transition: box-shadow .16s ease, transform .16s ease;
-}
-.course-choice:hover { transform: translateY(-2px); box-shadow: 0 12px 26px #10255745; }
-.course-choice:focus-visible, .course-nav :is(a, button):focus-visible { outline: 3px solid #65aefd; outline-offset: 3px; }
-.course-choice small { font-weight: 700; }
-.course-choice[data-theme] :is(small, span),
-.planner-banner[data-theme] .eyebrow { color: var(--course-accent, #9ed8ff); }
-.planner-banner[data-theme="alimentos"] .course-nav :is(a, button) { background: #5a1e1a9c; color: #f5f2e6; }
-.planner-banner[data-theme="alimentos"] .course-nav :is(a, button):hover { background: #5a1e1a; }
-.planner-banner[data-theme="alimentos"] .course-nav :is(a, button):focus-visible { outline-color: #f5f2e6; }
-.planner-banner[data-theme="alimentos"] .course-nav span { background: #f5f2e6; color: #5a1e1a; }
-.course-choice strong { margin: 0 0 10px; font-size: clamp(1.16rem, 3vw, 1.55rem); line-height: 1.22; letter-spacing: -.028em; }
-.course-choice .course-arrow {
-  display: inline-grid; place-items: center; margin-top: auto;
-  width: 28px; height: 27px; border: 1px solid currentColor; border-radius: 6px; font-size: 1rem;
-}
-.course-choice:hover .course-arrow { background-color: #ffffff18; }
-.foot a { color: inherit; }
-body:is([data-course-theme="mecanica"], [data-course-theme="eletrica"]) .course-nav :is(a, button):hover {
-  background: var(--ui-title);
-}
-body[data-course-theme] .course-nav span {
-  background: var(--ui-soft); color: var(--ui-title);
-}
-body[data-course-theme] .course-nav :is(a, button):focus-visible {
-  outline-color: var(--course-accent, white);
-}
-body[data-course-theme] #planner :is(.course, .toolbar button, .panel button, .panel input, .panel select):focus-visible {
-  outline: 2px solid var(--ui-accent); outline-offset: 2px;
-}
-@media (max-width: 680px) {
-  .course-choices, #explore-cards { grid-template-columns: minmax(0, 1fr); }
-  .course-choice { min-height: 135px; padding: 17px; }
-  .planner-banner[data-theme] {
-    background: linear-gradient(90deg,#091b48a0,transparent), var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
-  }
-  .planner-banner[data-theme="computacao"] {
-    background: linear-gradient(90deg, #0d192fa6, #0d192f40 60%, transparent 92%),
-      var(--banner-image) right 36% / auto 104% no-repeat, #0d192f;
-  }
-  .planner-banner[data-theme="producao"] {
-    background: linear-gradient(90deg, #10234a 13%, #10234a99 51%, transparent 87%),
-      var(--banner-image) right 28% / auto 108% no-repeat, #10234a;
-  }
-  .planner-banner[data-theme="mecanica"] {
-    background: linear-gradient(90deg, #111a25 13%, #111a258c 54%, transparent 90%),
-      var(--banner-image) right 55% / auto 107% no-repeat, #111a25;
-  }
-  .planner-banner[data-theme="metalurgica"] {
-    background: linear-gradient(90deg,#2a221ded 8%,#2a221d99 58%,transparent),
-      var(--banner-image) calc(100% + 63px) center / auto 100% no-repeat, var(--banner-color);
-  }
-  .planner-banner[data-theme="telecom"] {
-    background: linear-gradient(90deg, #32192bf0 8%, #32192bba 60%, transparent),
-      var(--banner-image) calc(100% + 86px) center / auto 100% no-repeat, var(--banner-color);
-  }
-  .planner-banner[data-theme="renovaveis"] {
-    background: linear-gradient(90deg, #24223ced, #24223c73 55%, transparent 93%),
-      var(--banner-image) right center / auto 100% no-repeat, var(--banner-color);
-  }
-  .planner-banner[data-theme="alimentos"] {
-    background: linear-gradient(90deg,#5a1e1ab0 24%,#5a1e1a35 69%,transparent), var(--banner-image) right 3px top 3px / auto 74% no-repeat, var(--banner-color);
-  }
-}
-@media (prefers-reduced-motion: reduce) { .course-choice { transition: none; } }
-body { min-height: 100vh; background-repeat: no-repeat; }
-
-/* First-visit course choice */
-#course-prompt {
-  width: min(420px, calc(100% - 32px)); max-width: none; padding: 24px;
-  border: 1px solid var(--line); border-radius: 16px;
-  color: var(--ink); background: #fff; box-shadow: 0 18px 48px #0b1d4945;
-}
-#course-prompt::backdrop { background: #101b4388; }
-#course-prompt h2 { margin: 0; font-size: 1.25rem; line-height: 1.35; }
-.course-prompt-actions {
-  display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px;
-}
-.course-prompt-actions button {
-  min-width: 77px; min-height: 44px; border: 1px solid var(--line); border-radius: 9px;
-  background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer;
-}
-.course-prompt-actions button[value="yes"] {
-  background: var(--ui-accent); border-color: var(--ui-accent); color: #fff;
-}
-.course-prompt-actions button:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 3px; }
-
-/* Breakdown of the total displayed on the card. */
-.hours-breakdown {
-  margin: 0 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--paper);
-}
-.hours-breakdown > div {
+#detail dl div, .added-optatives > div {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  padding: 7px 11px;
+  padding: 3px 0;
+  font-size: .845rem;
 }
-.hours-breakdown > div + div { border-top: 1px solid var(--line); }
-.hours-breakdown dd { margin: 0; font-weight: 700; white-space: nowrap; }
-.hours-unavailable { font-size: .875rem; color: var(--muted); }
-
-.storage-status { margin: 0; color: #7f1d1d; font-size: .86rem; }
-.storage-status:empty { display: none; }
-
-.course.inconsistent { background: var(--prereq-bg); border-top-color: var(--prereq-border); }
-.course.inconsistent .tag { background: var(--prereq-tag-bg); color: var(--prereq-text); }
-
-/* Teclado, leitura em telas pequenas e preferência por movimento reduzido. */
-#detail h3:focus { outline: none; }
-.move-course { margin: 9px 0 14px; }
-.move-course summary { color: var(--ui-accent); cursor: pointer; font-weight: 700; }
-.move-course select { padding: 7px; margin-right: 8px; border: 1px solid #aebdd0; border-radius: 6px; background: white; }
-#plan-warning, #semester-limit-warning, .order-warning, .course.invalid-plan .meta { color: #855213; }
-.course.locked .tag { color: #4a566b; }
-.course.dependent-preview.preview-locked :is(.name, .code, .meta, .tag) { color: #7a460d; }
-@media (max-width: 480px) {
-  .planner-banner { padding-block: 16px 26px; }
-  .course-nav { margin-bottom: 8px; }
-  .toolbar { gap: 8px; }
-  .help { margin-block: 5px 10px; gap: 7px; }
-  .help .legend { margin-top: 0; gap: 8px; }
+#detail dd { font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.hours-unavailable { color: var(--muted); font-size: .83rem; }
+#detail .free-hours-warning { padding: 8px 12px; border-radius: 6px; background: #fff1e4; color: var(--amber); }
+#detail details { border-block: 1px solid var(--line); }
+#detail summary { padding: 11px 0; }
+#detail details[open] { padding-bottom: 12px; }
+#detail :is(input:not([type=checkbox]), select, button:not([data-remove-optative])) { width: 100%; min-height: 44px; }
+#detail :is(input, select) { font-size: 1rem; }
+#detail :is(input:not([type=checkbox]), select) { border-color: var(--control-edge); }
+.hour-entry { display: grid; gap: 6px; }
+.hour-entry label, .semester-select { display: block; font-size: .84rem; font-weight: 700; }
+.semester-select { margin: 10px 0 5px; }
+.hour-entry label:not(:first-child) { margin-top: 6px; }
+#detail :is(#toggle, #save-hours, #move-course, #confirm-optative, #continue-free, #extension-optatives) { margin-top: 14px; }
+#detail :is(#save-hours, #move-course, #confirm-optative, #continue-free, #extension-optatives), #course-prompt [value=yes] {
+  background: var(--ui-accent);
+  color: white;
+  border: 0;
 }
-@media (prefers-reduced-motion: reduce) {
-  .course, .course * { animation: none !important; transition: none !important; }
-  .course:hover { transform: none; }
+#detail :is(#save-hours, #move-course, #confirm-optative, #continue-free, #extension-optatives):hover, #course-prompt [value=yes]:hover {
+  background: var(--ui-title);
 }
-
-/* Ficha da disciplina: mais espaço no desktop, menos respiro no celular. */
-@media (min-width: 801px) {
-  .panel:has(#toggle, #save-hours) {
-    width: min(441px, calc(100vw - 36px));
-    max-height: 73.5vh;
-    padding: 21px;
-    font-size: 105%;
-  }
-  .panel:has(#toggle, #save-hours) h3 { font-size: 1.26rem; }
+#detail #toggle.locked-action { background: white; border-color: var(--control-edge); }
+#detail #toggle.locked-action:hover { background: var(--ui-hover); }
+#detail .catalog-return {
+  padding: 0;
+  min-height: 38px;
+  background: transparent;
+  border: none;
+  color: var(--ui-accent);
+  justify-content: flex-start;
+  margin: -4px 0 10px;
+  max-width: max-content;
+}
+.catalog-return:hover { text-decoration: underline; }
+.added-optatives button { border: none; padding-inline: 4px; color: var(--red); background: transparent; font-size: .8rem; }
+.optative-search {
+  position: sticky;
+  top: -10px;
+  z-index: 1;
+  margin: 12px 0 5px;
+}
+#detail .optative-search { padding-right: 40px; }
+#detail .optative-choice, .free-optative {
+  justify-content: space-between;
+  text-align: left;
+  gap: 12px;
+  font-size: .86rem;
+  padding: 12px 8px;
+}
+#detail .optative-choice {
+  border-radius: 0;
+  border-width: 0 0 1px;
+  font-weight: 620;
+}
+#detail .optative-choice:disabled { opacity: 1; color: var(--muted); background: var(--paper); }
+.optative-choice small, .free-optative span {
+  flex: none;
+  max-width: 42%;
+  font-weight: 700;
+  color: var(--ui-accent);
+  font-size: .76rem;
+  text-align: right;
+}
+#detail .free-optative { padding-inline: 12px; color: var(--ui-accent); background: var(--ui-soft); border-color: var(--ui-border); }
+#course-prompt { padding: 0; width: min(402px, 100% - 32px); border: 0; }
+#course-prompt::backdrop { background: #06162999; }
+.prompt-art { height: 106px; }
+#course-prompt h2 { font-size: 1.4rem; line-height: 1.25; padding: 22px 24px 0; }
+#course-prompt p { margin: 8px 24px 20px; color: var(--muted); font-size: .9rem; }
+.course-prompt-actions { display: flex; gap: 12px; margin: 0 24px 24px; }
+.course-prompt-actions button { flex: 1; min-height: 44px; }
+@media (max-width: 1330px) {
+  .term { flex-basis: calc((100% - 5 * var(--gap)) / 6); }
+}
+@media (max-width: 1150px) {
+  .term { flex-basis: calc((100% - 4 * var(--gap)) / 5); }
+}
+@media (max-width: 980px) {
+  .term { flex-basis: calc((100% - 3 * var(--gap)) / 4); }
+  .plan-buttons, .semester-actions { flex-wrap: wrap; }
+  .grid-heading { flex-shrink: 0; }
+  .metric { padding-right: 16px; }
+  .toolbar-actions { gap: 10px; }
+  .plan-buttons button { padding-inline: 10px; }
 }
 @media (max-width: 800px) {
-  .panel:has(#toggle, #save-hours) {
-    width: calc(100% - 24px);
-    right: 12px;
-    bottom: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    max-height: 70dvh;
-    padding: 12px 14px;
-    line-height: 1.32;
-  }
-  .panel:has(#toggle, #save-hours) h3 { margin: 0 44px 4px 0; }
-  .panel:has(#toggle, #save-hours) :is(p, ul) { margin-block: 4px; }
-  .panel:has(#toggle, #save-hours) .hours-breakdown { margin-bottom: 7px; }
-  .panel:has(#toggle, #save-hours) .hours-breakdown > div { padding: 4px 9px; }
-  .panel:has(#toggle, #save-hours) .move-course { margin: 5px 0 8px; }
-  .panel:has(#toggle, #save-hours) .move-course summary {
-    display: list-item;
-    min-height: 32px;
-    align-content: center;
-  }
-  .panel:has(#toggle, #save-hours) .semester-select { margin: 6px 0 3px; }
-  .panel:has(#toggle, #save-hours) .hour-entry { gap: 3px; margin: 7px 0; }
-  .panel:has(#toggle, #save-hours) :is(button, #hours-input, #move-semester) { min-height: 44px; }
-  .panel:has(#toggle, #save-hours) .close { top: 1px; right: 5px; min-width: 44px; }
-}
-
-body[data-course-theme="quimica"] {
-  --ui-accent: #226355;
-  --ui-title: #174b42;
-  --ui-muted-accent: #47645e;
-  --ui-soft: #e2f2eb;
-  --ui-hover: #f4faf7;
-  --ui-border: #c9e1d6;
-  --ui-outline: #638e83;
-  --ui-glow: #dbf2e7;
-  --ui-shadow: #284f4730;
-  --paper: #f5faf7;
-  --line: #dcebe3;
-}
-[data-theme="quimica"] {
-  --course-accent: #aee7d3;
-  --course-border: #5c8a89;
-  --banner-image: url("../assets/quimica.svg?v=1");
-  --banner-color: linear-gradient(108deg, #172429, #21463f 68%, #40304b);
-}
-.planner-banner[data-theme="quimica"] .course-nav :is(a, button) {
-  background: #203834; border-color: #6d9287;
-}
-.planner-banner[data-theme="quimica"] .course-nav :is(a, button):hover { background: #31544b; }
-.planner-banner[data-theme="quimica"] .course-nav :is(a, button):focus-visible { outline-color: #aee7d3; }
-.planner-banner[data-theme="quimica"] .course-nav span { background: #aee7d3; color: #172d27; }
-.elective-groups { margin: 0 0 12px; padding: 3px 10px; border: 1px solid var(--ui-border); border-radius: 7px; }
-.elective-groups div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
-.elective-groups dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ui-title); }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="quimica"] {
-    background: linear-gradient(90deg,#162729ed 8%,#16272999 58%,transparent 96%),
-      var(--banner-image) calc(100% + 53px) center / auto 100% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="biotecnologia"] {
-  --ui-accent: #605078;
-  --ui-title: #45355e;
-  --ui-muted-accent: #65566e;
-  --ui-soft: #eee8f4;
-  --ui-hover: #faf7fc;
-  --ui-border: #dfd3e8;
-  --ui-outline: #927ea5;
-  --ui-glow: #ebe1f3;
-  --ui-shadow: #4c355528;
-  --paper: #faf7fc;
-  --line: #e8dfeb;
-}
-[data-theme="biotecnologia"] {
-  --course-accent: #ead7a9;
-  --course-border: #9e86a9;
-  --banner-image: url("../assets/biotecnologia.svg?v=1");
-  --banner-color: linear-gradient(110deg, #241f35, #3f3155 65%, #584167);
-}
-.planner-banner[data-theme="biotecnologia"] .course-nav :is(a, button) {
-  background: #382b4c; border-color: #8d799d;
-}
-.planner-banner[data-theme="biotecnologia"] .course-nav :is(a, button):hover { background: #503861; }
-.planner-banner[data-theme="biotecnologia"] .course-nav :is(a, button):focus-visible { outline-color: #ead7a9; }
-.planner-banner[data-theme="biotecnologia"] .course-nav span { background: #ead7a9; color: #342b45; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="biotecnologia"] {
-    background: linear-gradient(90deg,#261e36f6 8%,#261e36ad 54%,transparent 98%),
-      var(--banner-image) calc(100% + 76px) center / auto 105% no-repeat, var(--banner-color);
-  }
-  :is(.planner-banner,.course-choice)[data-theme="biotecnologia"] :is(h1,strong) {
-    overflow-wrap: anywhere;
-  }
-}
-
-body[data-course-theme="ciencia-computacao"] {
-  --ui-accent: #385538;
-  --ui-title: #263d26;
-  --ui-muted-accent: #53634f;
-  --ui-soft: #e8efdc;
-  --ui-hover: #f6f8ef;
-  --ui-border: #d6e1c6;
-  --ui-outline: #839777;
-  --ui-glow: #e7efd9;
-  --ui-shadow: #34432b27;
-  --paper: #f8faf4;
-  --line: #e0e7d6;
-}
-[data-theme="ciencia-computacao"] {
-  --course-accent: #d2e899;
-  --course-border: #92a16e;
-  --banner-image: url("../assets/ciencia-computacao.svg?v=1");
-  --banner-color: linear-gradient(110deg, #212822, #314031 65%, #424730);
-}
-.planner-banner[data-theme="ciencia-computacao"] .course-nav :is(a, button) {
-  background: #2c3a2a; border-color: #81936c;
-}
-.planner-banner[data-theme="ciencia-computacao"] .course-nav :is(a, button):hover { background: #3e5035; }
-.planner-banner[data-theme="ciencia-computacao"] .course-nav :is(a, button):focus-visible { outline-color: #d2e899; }
-.planner-banner[data-theme="ciencia-computacao"] .course-nav span { background: #d2e899; color: #273822; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="ciencia-computacao"] {
-    background: linear-gradient(90deg,#222d23f6 8%,#222d23a8 56%,transparent 98%),
-      var(--banner-image) calc(100% + 71px) center / auto 100% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="ciencia-dados"] {
-  --ui-accent: #235951;
-  --ui-title: #193934;
-  --ui-muted-accent: #4e6b64;
-  --ui-soft: #e4f1eb;
-  --ui-hover: #f1f8f5;
-  --ui-border: #cfe2d8;
-  --ui-outline: #77a198;
-  --ui-glow: #e1f1e9;
-  --ui-shadow: #254f4326;
-  --paper: #f6fbf8;
-  --line: #dcebe4;
-}
-[data-theme="ciencia-dados"] {
-  --course-accent: #eec295;
-  --course-border: #7aa89b;
-  --banner-image: url("../assets/ciencia-dados.svg?v=1");
-  --banner-color: linear-gradient(110deg, #172b28, #1e4840 65%, #284b44);
-}
-.planner-banner[data-theme="ciencia-dados"] .course-nav :is(a, button) {
-  background: #23443c; border-color: #76a196;
-}
-.planner-banner[data-theme="ciencia-dados"] .course-nav :is(a, button):hover { background: #315c50; }
-.planner-banner[data-theme="ciencia-dados"] .course-nav :is(a, button):focus-visible { outline-color: #eec295; }
-.planner-banner[data-theme="ciencia-dados"] .course-nav span { background: #eec295; color: #233d36; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="ciencia-dados"] {
-    background: linear-gradient(90deg,#172b28f6 8%,#172b28b0 53%,transparent 98%),
-      var(--banner-image) calc(100% + 56px) center / auto 104% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="ciencias-biologicas-bacharelado"] {
-  --ui-accent: #51623a;
-  --ui-title: #39462a;
-  --ui-muted-accent: #616b52;
-  --ui-soft: #edf0df;
-  --ui-hover: #f7f8ee;
-  --ui-border: #dde1c7;
-  --ui-outline: #8d9a76;
-  --ui-glow: #eeefd8;
-  --ui-shadow: #41533626;
-  --paper: #f9faf2;
-  --line: #e3e7d5;
-}
-[data-theme="ciencias-biologicas-bacharelado"] {
-  --course-accent: #eee0a8;
-  --course-border: #899a6a;
-  --banner-image: url("../assets/ciencias-biologicas-bacharelado.svg?v=1");
-  --banner-color: linear-gradient(110deg, #222c23, #344535 66%, #515c38);
-}
-.planner-banner[data-theme="ciencias-biologicas-bacharelado"] .course-nav :is(a, button) {
-  background: #333f2c; border-color: #819168;
-}
-.planner-banner[data-theme="ciencias-biologicas-bacharelado"] .course-nav :is(a, button):hover { background: #48573b; }
-.planner-banner[data-theme="ciencias-biologicas-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #eee0a8; }
-.planner-banner[data-theme="ciencias-biologicas-bacharelado"] .course-nav span { background: #eee0a8; color: #333f2c; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="ciencias-biologicas-bacharelado"] {
-    background: linear-gradient(90deg,#222c23f6 8%,#222c23a6 55%,transparent 98%),
-      var(--banner-image) calc(100% + 45px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="ciencias-biologicas-licenciatura"] {
-  --ui-accent: #68552b;
-  --ui-title: #493a21;
-  --ui-muted-accent: #6c604d;
-  --ui-soft: #f4ead6;
-  --ui-hover: #fbf6e9;
-  --ui-border: #e9dcc0;
-  --ui-outline: #ab9361;
-  --ui-glow: #f5ead0;
-  --ui-shadow: #51422526;
-  --paper: #fcf9ef;
-  --line: #eae3d3;
-}
-[data-theme="ciencias-biologicas-licenciatura"] {
-  --course-accent: #f5db9c;
-  --course-border: #a5915f;
-  --banner-image: url("../assets/ciencias-biologicas-licenciatura.svg?v=1");
-  --banner-color: linear-gradient(110deg, #2e2b22, #463826 66%, #625135);
-}
-.planner-banner[data-theme="ciencias-biologicas-licenciatura"] .course-nav :is(a, button) {
-  background: #463a28; border-color: #a59063;
-}
-.planner-banner[data-theme="ciencias-biologicas-licenciatura"] .course-nav :is(a, button):hover { background: #615037; }
-.planner-banner[data-theme="ciencias-biologicas-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #f5db9c; }
-.planner-banner[data-theme="ciencias-biologicas-licenciatura"] .course-nav span { background: #f5db9c; color: #443623; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="ciencias-biologicas-licenciatura"] {
-    background: linear-gradient(90deg,#2e2b22fa 8%,#2e2b22b0 52%,transparent 98%),
-      var(--banner-image) calc(100% + 75px) center / auto 104% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="estatistica"] {
-  --ui-accent: #5c405f;
-  --ui-title: #4a2e4d;
-  --ui-muted-accent: #705b70;
-  --ui-soft: #eee6ef;
-  --ui-hover: #faf6fb;
-  --ui-border: #e1d4e4;
-  --ui-outline: #a28aa5;
-  --ui-glow: #efe4ef;
-  --ui-shadow: #533b5426;
-  --paper: #fbf7fb;
-  --line: #e8deea;
-}
-[data-theme="estatistica"] {
-  --course-accent: #f2c497;
-  --course-border: #ad8cad;
-  --banner-image: url("../assets/estatistica.svg?v=1");
-  --banner-color: linear-gradient(110deg, #241f2b, #3e2c41 60%, #5a405b);
-}
-.planner-banner[data-theme="estatistica"] .course-nav :is(a, button) {
-  background: #3d2d42; border-color: #967d99;
-}
-.planner-banner[data-theme="estatistica"] .course-nav :is(a, button):hover { background: #553d5a; }
-.planner-banner[data-theme="estatistica"] .course-nav :is(a, button):focus-visible { outline-color: #f2c497; }
-.planner-banner[data-theme="estatistica"] .course-nav span { background: #f2c497; color: #3c293e; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="estatistica"] {
-    background: linear-gradient(90deg,#241f2bf6 8%,#241f2b9e 55%,transparent 98%),
-      var(--banner-image) calc(100% + 35px) center / auto 104% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="fisica-bacharelado"] {
-  --ui-accent: #3e4777;
-  --ui-title: #30395f;
-  --ui-muted-accent: #5c6381;
-  --ui-soft: #e7eaf6;
-  --ui-hover: #f6f7fc;
-  --ui-border: #d7dced;
-  --ui-outline: #8d98bb;
-  --ui-glow: #e7e9f6;
-  --ui-shadow: #39446725;
-  --paper: #f8f9fd;
-  --line: #dfe4f2;
-}
-[data-theme="fisica-bacharelado"] {
-  --course-accent: #ddcef9;
-  --course-border: #8c8aad;
-  --banner-image: url("../assets/fisica-bacharelado.svg?v=1");
-  --banner-color: linear-gradient(110deg, #202337, #292f4c 60%, #3b3658);
-}
-.planner-banner[data-theme="fisica-bacharelado"] .course-nav :is(a, button) {
-  background: #303450; border-color: #8284a8;
-}
-.planner-banner[data-theme="fisica-bacharelado"] .course-nav :is(a, button):hover { background: #47496b; }
-.planner-banner[data-theme="fisica-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #ddcef9; }
-.planner-banner[data-theme="fisica-bacharelado"] .course-nav span { background: #ddcef9; color: #303450; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="fisica-bacharelado"] {
-    background: linear-gradient(90deg,#202337f6 8%,#20233795 57%,transparent 98%),
-      var(--banner-image) calc(100% + 28px) center / auto 104% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="fisica-licenciatura"] {
-  --ui-accent: #315a58;
-  --ui-title: #254440;
-  --ui-muted-accent: #546e68;
-  --ui-soft: #e7f0eb;
-  --ui-hover: #f5faf7;
-  --ui-border: #d9e9df;
-  --ui-outline: #86a298;
-  --ui-glow: #e7f1e7;
-  --ui-shadow: #23413c25;
-  --paper: #f7fbf8;
-  --line: #dcebe2;
-}
-[data-theme="fisica-licenciatura"] {
-  --course-accent: #ead3a3;
-  --course-border: #8da699;
-  --banner-image: url("../assets/fisica-licenciatura.svg?v=1");
-  --banner-color: linear-gradient(110deg, #25332e, #314841 62%, #455e50);
-}
-.planner-banner[data-theme="fisica-licenciatura"] .course-nav :is(a, button) {
-  background: #344e44; border-color: #849b8d;
-}
-.planner-banner[data-theme="fisica-licenciatura"] .course-nav :is(a, button):hover { background: #466459; }
-.planner-banner[data-theme="fisica-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #ead3a3; }
-.planner-banner[data-theme="fisica-licenciatura"] .course-nav span { background: #ead3a3; color: #283f35; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="fisica-licenciatura"] {
-    background: linear-gradient(90deg,#25332ef6 8%,#25332e92 53%,transparent 98%),
-      var(--banner-image) calc(100% + 51px) center / auto 104% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="geografia-bacharelado"] {
-  --ui-accent: #625736;
-  --ui-title: #494229;
-  --ui-muted-accent: #6d654c;
-  --ui-soft: #efeddf;
-  --ui-hover: #f8f8ef;
-  --ui-border: #e1dbc4;
-  --ui-outline: #a49a72;
-  --ui-glow: #f0ecd9;
-  --ui-shadow: #49442c26;
-  --paper: #faf9f0;
-  --line: #e9e4d4;
-}
-[data-theme="geografia-bacharelado"] {
-  --course-accent: #efe0af;
-  --course-border: #a49973;
-  --banner-image: url("../assets/geografia-bacharelado.svg?v=1");
-  --banner-color: linear-gradient(110deg, #2c3026, #434939 62%, #5f5d40);
-}
-.planner-banner[data-theme="geografia-bacharelado"] .course-nav :is(a, button) {
-  background: #414736; border-color: #929375;
-}
-.planner-banner[data-theme="geografia-bacharelado"] .course-nav :is(a, button):hover { background: #555c46; }
-.planner-banner[data-theme="geografia-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #efe0af; }
-.planner-banner[data-theme="geografia-bacharelado"] .course-nav span { background: #efe0af; color: #383b2d; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="geografia-bacharelado"] {
-    background: linear-gradient(90deg,#2c3026f8 8%,#2c3026a0 57%,transparent 98%),
-      var(--banner-image) calc(100% + 47px) center / auto 105% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="geografia-licenciatura"] {
-  --ui-accent: #295b56;
-  --ui-title: #25443e;
-  --ui-muted-accent: #406c64;
-  --ui-soft: #e0efea;
-  --ui-hover: #f0f8f4;
-  --ui-border: #c9ded4;
-  --ui-outline: #6d998d;
-  --ui-glow: #dceee6;
-  --ui-shadow: #1a41382b;
-  --paper: #f5faf6;
-  --line: #dce8df;
-}
-[data-theme="geografia-licenciatura"] {
-  --course-accent: #f3e5bb;
-  --course-border: #8aaba0;
-  --banner-image: url("../assets/geografia-licenciatura.svg?v=1");
-  --banner-color: linear-gradient(110deg, #172d2a, #244740 62%, #396556);
-}
-.planner-banner[data-theme="geografia-licenciatura"] .course-nav :is(a, button) {
-  background: #24473e; border-color: #80a899;
-}
-.planner-banner[data-theme="geografia-licenciatura"] .course-nav :is(a, button):hover { background: #306051; }
-.planner-banner[data-theme="geografia-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #f3e5bb; }
-.planner-banner[data-theme="geografia-licenciatura"] .course-nav span { background: #f3e5bb; color: #22362c; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="geografia-licenciatura"] {
-    background: linear-gradient(90deg,#172d2af8 8%,#172d2aa0 57%,transparent 98%),
-      var(--banner-image) calc(100% + 47px) center / auto 105% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="geologia"] {
-  --ui-accent: #874a35;
-  --ui-title: #533729;
-  --ui-muted-accent: #795645;
-  --ui-soft: #f4e7d9;
-  --ui-hover: #fff8ee;
-  --ui-border: #e5cdb8;
-  --ui-outline: #b38163;
-  --ui-glow: #f3e3cf;
-  --ui-shadow: #58372628;
-  --paper: #fbf7ee;
-  --line: #eadfd1;
-}
-[data-theme="geologia"] {
-  --course-accent: #f0dbb0;
-  --course-border: #b48868;
-  --banner-image: url("../assets/geologia.svg?v=1");
-  --banner-color: linear-gradient(108deg, #322a25, #4b382e 66%, #674637);
-}
-.planner-banner[data-theme="geologia"] .course-nav :is(a, button) {
-  background: #48352b; border-color: #b88a69;
-}
-.planner-banner[data-theme="geologia"] .course-nav :is(a, button):hover { background: #644737; }
-.planner-banner[data-theme="geologia"] .course-nav :is(a, button):focus-visible { outline-color: #f0dbb0; }
-.planner-banner[data-theme="geologia"] .course-nav span { background: #f0dbb0; color: #402e25; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="geologia"] {
-    background: linear-gradient(90deg,#322a25f6 8%,#322a2585 52%,transparent 98%),
-      var(--banner-image) calc(100% + 38px) center / auto 104% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="matematica-bacharelado"] {
-  --ui-accent: #604781;
-  --ui-title: #432d61;
-  --ui-muted-accent: #6d577f;
-  --ui-soft: #efe8f5;
-  --ui-hover: #faf7fd;
-  --ui-border: #ddcee8;
-  --ui-outline: #a78db9;
-  --ui-glow: #f0e7f7;
-  --ui-shadow: #43295129;
-  --paper: #f9f6fc;
-  --line: #e9e1f1;
-}
-[data-theme="matematica-bacharelado"] {
-  --course-accent: #f5dda7;
-  --course-border: #ad92c1;
-  --banner-image: url("../assets/matematica-bacharelado.svg?v=1");
-  --banner-color: linear-gradient(106deg, #2b203d, #3e2d53 64%, #513c66);
-}
-.planner-banner[data-theme="matematica-bacharelado"] .course-nav :is(a, button) {
-  background: #3d2e52; border-color: #a589bb;
-}
-.planner-banner[data-theme="matematica-bacharelado"] .course-nav :is(a, button):hover { background: #514166; }
-.planner-banner[data-theme="matematica-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #f5dda7; }
-.planner-banner[data-theme="matematica-bacharelado"] .course-nav span { background: #f5dda7; color: #3a2a4b; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="matematica-bacharelado"] {
-    background: linear-gradient(90deg,#2b203df8 8%,#2b203d99 54%,transparent 98%),
-      var(--banner-image) calc(100% + 38px) center / auto 105% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="matematica-licenciatura"] {
-  --ui-accent: #385972;
-  --ui-title: #2b4357;
-  --ui-muted-accent: #4e6575;
-  --ui-soft: #e4edf2;
-  --ui-hover: #f4f9fb;
-  --ui-border: #c9d8df;
-  --ui-outline: #7796a7;
-  --ui-glow: #e6eff1;
-  --ui-shadow: #304e6028;
-  --paper: #f6f9fb;
-  --line: #dde8ee;
-}
-[data-theme="matematica-licenciatura"] {
-  --course-accent: #f5e3cb;
-  --course-border: #91adba;
-  --banner-image: url("../assets/matematica-licenciatura.svg?v=1");
-  --banner-color: linear-gradient(105deg, #26384b, #3b5a6c 73%, #4d6d79);
-}
-.planner-banner[data-theme="matematica-licenciatura"] .course-nav :is(a, button) {
-  background: #314e60; border-color: #89aeba;
-}
-.planner-banner[data-theme="matematica-licenciatura"] .course-nav :is(a, button):hover { background: #46697a; }
-.planner-banner[data-theme="matematica-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #f5e3cb; }
-.planner-banner[data-theme="matematica-licenciatura"] .course-nav span { background: #f5e3cb; color: #26384b; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="matematica-licenciatura"] {
-    background: linear-gradient(90deg,#26384bfb 8%,#26384b9a 56%,transparent 98%),
-      var(--banner-image) calc(100% + 41px) center / auto 104% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="quimica-bacharelado"] {
-  --ui-accent: #4b527f;
-  --ui-title: #323b62;
-  --ui-muted-accent: #565e7c;
-  --ui-soft: #e9ecf8;
-  --ui-hover: #f7f7fd;
-  --ui-border: #d4d9ec;
-  --ui-outline: #828cb6;
-  --ui-glow: #e8edf8;
-  --ui-shadow: #2a385b28;
-  --paper: #f8f9fd;
-  --line: #e2e6f1;
-}
-[data-theme="quimica-bacharelado"] {
-  --course-accent: #f4d2a4;
-  --course-border: #9ba9cf;
-  --banner-image: url("../assets/quimica-bacharelado.svg?v=1");
-  --banner-color: linear-gradient(107deg, #252b42, #394763 69%, #475876);
-}
-.planner-banner[data-theme="quimica-bacharelado"] .course-nav :is(a, button) {
-  background: #354363; border-color: #889bc1;
-}
-.planner-banner[data-theme="quimica-bacharelado"] .course-nav :is(a, button):hover { background: #4a5a7b; }
-.planner-banner[data-theme="quimica-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #f4d2a4; }
-.planner-banner[data-theme="quimica-bacharelado"] .course-nav span { background: #f4d2a4; color: #252e45; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="quimica-bacharelado"] {
-    background: linear-gradient(90deg,#252b42fa 10%,#252b4290 56%,transparent 98%),
-      var(--banner-image) calc(100% + 42px) center / auto 105% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="quimica-licenciatura"] {
-  --ui-accent: #315d4c;
-  --ui-title: #244a3e;
-  --ui-muted-accent: #47645a;
-  --ui-soft: #e8f1e8;
-  --ui-hover: #f5faf5;
-  --ui-border: #cfdfd0;
-  --ui-outline: #6d9682;
-  --ui-glow: #e3efe5;
-  --ui-shadow: #264c3928;
-  --paper: #f7faf7;
-  --line: #e1ebe2;
-}
-[data-theme="quimica-licenciatura"] {
-  --course-accent: #f2dcab;
-  --course-border: #8fb69e;
-  --banner-image: url("../assets/quimica-licenciatura.svg?v=1");
-  --banner-color: linear-gradient(107deg, #203c34, #305847 69%, #45705c);
-}
-.planner-banner[data-theme="quimica-licenciatura"] .course-nav :is(a, button) {
-  background: #345947; border-color: #83ab91;
-}
-.planner-banner[data-theme="quimica-licenciatura"] .course-nav :is(a, button):hover { background: #476d57; }
-.planner-banner[data-theme="quimica-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #f2dcab; }
-.planner-banner[data-theme="quimica-licenciatura"] .course-nav span { background: #f2dcab; color: #253e34; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="quimica-licenciatura"] {
-    background: linear-gradient(90deg,#203c34fa 10%,#203c3490 56%,transparent 98%),
-      var(--banner-image) calc(100% + 42px) center / auto 105% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="agronomia"] {
-  --ui-accent: #4e5e31;
-  --ui-title: #3c4a2c;
-  --ui-muted-accent: #59634a;
-  --ui-soft: #edf0e0;
-  --ui-hover: #f9faf4;
-  --ui-border: #d7dfc5;
-  --ui-outline: #859465;
-  --ui-glow: #e8eddc;
-  --ui-shadow: #484e2a28;
-  --paper: #fafbf6;
-  --line: #e6eadc;
-}
-[data-theme="agronomia"] {
-  --course-accent: #f3d9a5;
-  --course-border: #a2b284;
-  --banner-image: url("../assets/agronomia.svg?v=1");
-  --banner-color: linear-gradient(107deg, #2e3826, #485936 69%, #5c6b42);
-}
-.planner-banner[data-theme="agronomia"] .course-nav :is(a, button) {
-  background: #434f33; border-color: #a2af80;
-}
-.planner-banner[data-theme="agronomia"] .course-nav :is(a, button):hover { background: #596b43; }
-.planner-banner[data-theme="agronomia"] .course-nav :is(a, button):focus-visible { outline-color: #f3d9a5; }
-.planner-banner[data-theme="agronomia"] .course-nav span { background: #f3d9a5; color: #323c28; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="agronomia"] {
-    background: linear-gradient(90deg,#2e3826fa 10%,#2e382690 56%,transparent 98%),
-      var(--banner-image) calc(100% + 42px) center / auto 105% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="economia-ecologica"] {
-  --ui-accent: #416459;
-  --ui-title: #2b4b46;
-  --ui-muted-accent: #53655e;
-  --ui-soft: #e6efea;
-  --ui-hover: #f7faf8;
-  --ui-border: #d3e2d9;
-  --ui-outline: #739687;
-  --ui-glow: #e8f0eb;
-  --ui-shadow: #334d4528;
-  --paper: #f8faf8;
-  --line: #e3ede7;
-}
-[data-theme="economia-ecologica"] {
-  --course-accent: #efc694;
-  --course-border: #99b8a9;
-  --banner-image: url("../assets/economia-ecologica.svg?v=1");
-  --banner-color: linear-gradient(107deg, #283b38, #36534b 69%, #42655a);
-}
-.planner-banner[data-theme="economia-ecologica"] .course-nav :is(a, button) {
-  background: #38534a; border-color: #8ba99c;
-}
-.planner-banner[data-theme="economia-ecologica"] .course-nav :is(a, button):hover { background: #486c5d; }
-.planner-banner[data-theme="economia-ecologica"] .course-nav :is(a, button):focus-visible { outline-color: #efc694; }
-.planner-banner[data-theme="economia-ecologica"] .course-nav span { background: #efc694; color: #263f36; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="economia-ecologica"] {
-    background: linear-gradient(90deg,#283b38fa 10%,#283b3890 56%,transparent 98%),
-      var(--banner-image) calc(100% + 42px) center / auto 105% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="pesca"] {
-  --ui-accent: #145b6d;
-  --ui-title: #103d52;
-  --ui-muted-accent: #3c616e;
-  --ui-soft: #e2f1f0;
-  --ui-hover: #f3f9fa;
-  --ui-border: #c8dee1;
-  --ui-outline: #5c93a0;
-  --ui-glow: #e4f1f2;
-  --ui-shadow: #13364b26;
-  --paper: #f6fafa;
-  --line: #e0edf0;
-}
-[data-theme="pesca"] {
-  --course-accent: #f2bb79;
-  --course-border: #89bbc1;
-  --banner-image: url("../assets/pesca.svg?v=1");
-  --banner-color: linear-gradient(107deg, #092737, #103a4c 67%, #105165);
-}
-.planner-banner[data-theme="pesca"] .course-nav :is(a, button) {
-  background: #14465a; border-color: #74aeb9;
-}
-.planner-banner[data-theme="pesca"] .course-nav :is(a, button):hover { background: #205d73; }
-.planner-banner[data-theme="pesca"] .course-nav :is(a, button):focus-visible { outline-color: #f2bb79; }
-.planner-banner[data-theme="pesca"] .course-nav span { background: #f2bb79; color: #183544; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="pesca"] {
-    background: linear-gradient(90deg, #092737fa 10%, #092737a0 53%, transparent 98%),
-      var(--banner-image) calc(100% + 38px) center / auto 105% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="zootecnia"] {
-  --ui-accent: #76532c;
-  --ui-title: #51391f;
-  --ui-muted-accent: #6d593e;
-  --ui-soft: #f4ecda;
-  --ui-hover: #fcf9f1;
-  --ui-border: #e4d6b6;
-  --ui-outline: #ae8756;
-  --ui-glow: #f5eddb;
-  --ui-shadow: #47351c25;
-  --paper: #faf8f2;
-  --line: #eee6d7;
-}
-[data-theme="zootecnia"] {
-  --course-accent: #f1d196;
-  --course-border: #cfad74;
-  --banner-image: url("../assets/zootecnia.svg?v=1");
-  --banner-color: linear-gradient(107deg, #30271c, #513e29 67%, #745637);
-}
-.planner-banner[data-theme="zootecnia"] .course-nav :is(a, button) {
-  background: #543e28; border-color: #b49463;
-}
-.planner-banner[data-theme="zootecnia"] .course-nav :is(a, button):hover { background: #6f5233; }
-.planner-banner[data-theme="zootecnia"] .course-nav :is(a, button):focus-visible { outline-color: #f1d196; }
-.planner-banner[data-theme="zootecnia"] .course-nav span { background: #f1d196; color: #3d2c19; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="zootecnia"] {
-    background: linear-gradient(90deg, #30271cfa 10%, #30271ca5 57%, transparent 99%),
-      var(--banner-image) calc(100% + 26px) center / auto 105% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="biblioteconomia"] {
-  --ui-accent: #655378;
-  --ui-title: #433751;
-  --ui-muted-accent: #685a76;
-  --ui-soft: #efe9f2;
-  --ui-hover: #faf7fa;
-  --ui-border: #dfd3e3;
-  --ui-outline: #a58aae;
-  --ui-glow: #f2eaf2;
-  --ui-shadow: #3a2b4625;
-  --paper: #faf8fb;
-  --line: #ede5ee;
-}
-[data-theme="biblioteconomia"] {
-  --course-accent: #f5d6a8;
-  --course-border: #ad95b5;
-  --banner-image: url("../assets/biblioteconomia.svg?v=1");
-  --banner-color: linear-gradient(106deg, #27263c, #3c3656 68%, #514667);
-}
-.planner-banner[data-theme="biblioteconomia"] .course-nav :is(a, button) {
-  background: #39334f; border-color: #ac95b3;
-}
-.planner-banner[data-theme="biblioteconomia"] .course-nav :is(a, button):hover { background: #55466e; }
-.planner-banner[data-theme="biblioteconomia"] .course-nav :is(a, button):focus-visible { outline-color: #f5d6a8; }
-.planner-banner[data-theme="biblioteconomia"] .course-nav span { background: #f5d6a8; color: #34293e; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="biblioteconomia"] {
-    background: linear-gradient(90deg, #27263cfa 10%, #27263cb0 58%, transparent 99%),
-      var(--banner-image) calc(100% + 36px) center / auto 105% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="sociais-bacharelado"] {
-  --ui-accent: #79533d;
-  --ui-title: #493427;
-  --ui-muted-accent: #705743;
-  --ui-soft: #f4e9dd;
-  --ui-hover: #fbf6ef;
-  --ui-border: #e5d3c0;
-  --ui-outline: #ae8265;
-  --ui-glow: #f3e8da;
-  --ui-shadow: #442d2326;
-  --paper: #faf6f1;
-  --line: #efe5db;
-}
-[data-theme="sociais-bacharelado"] {
-  --course-accent: #f4d1a7;
-  --course-border: #bd957a;
-  --banner-image: url("../assets/sociais-bacharelado.svg?v=1");
-  --banner-color: linear-gradient(108deg, #302526, #50352d 68%, #795341);
-}
-.planner-banner[data-theme="sociais-bacharelado"] .course-nav :is(a, button) {
-  background: #4d342e; border-color: #ae866e;
-}
-.planner-banner[data-theme="sociais-bacharelado"] .course-nav :is(a, button):hover { background: #6b493a; }
-.planner-banner[data-theme="sociais-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #f4d1a7; }
-.planner-banner[data-theme="sociais-bacharelado"] .course-nav span { background: #f4d1a7; color: #432e28; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="sociais-bacharelado"] {
-    background: linear-gradient(90deg, #302526fc 10%, #302526aa 56%, transparent 98%),
-      var(--banner-image) calc(100% + 31px) center / auto 105% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="sociais-licenciatura"] {
-  --ui-accent: #356052;
-  --ui-title: #24433b;
-  --ui-muted-accent: #4b665b;
-  --ui-soft: #deeee3;
-  --ui-hover: #f4faf5;
-  --ui-border: #cadfd2;
-  --ui-outline: #739b86;
-  --ui-glow: #e3f1e7;
-  --ui-shadow: #1b3d3226;
-  --paper: #f4f8f4;
-  --line: #e1ebe5;
-}
-[data-theme="sociais-licenciatura"] {
-  --course-accent: #efe2b4;
-  --course-border: #8aab98;
-  --banner-image: url("../assets/sociais-licenciatura.svg?v=1");
-  --banner-color: linear-gradient(108deg, #1a2f2e, #28473c 68%, #467361);
-}
-.planner-banner[data-theme="sociais-licenciatura"] .course-nav :is(a, button) {
-  background: #27463d; border-color: #83a793;
-}
-.planner-banner[data-theme="sociais-licenciatura"] .course-nav :is(a, button):hover { background: #3c6254; }
-.planner-banner[data-theme="sociais-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #efe2b4; }
-.planner-banner[data-theme="sociais-licenciatura"] .course-nav span { background: #efe2b4; color: #24433b; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="sociais-licenciatura"] {
-    background: linear-gradient(90deg, #1a2f2efc 12%, #1a2f2ebc 62%, transparent 98%),
-      var(--banner-image) calc(100% + 35px) center / auto 105% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="historia"] {
-  --ui-accent: #795338;
-  --ui-title: #49352a;
-  --ui-muted-accent: #6f5845;
-  --ui-soft: #f2e6d4;
-  --ui-hover: #fcf7ed;
-  --ui-border: #e7d6bd;
-  --ui-outline: #b6926e;
-  --ui-glow: #f5e9d7;
-  --ui-shadow: #492f2326;
-  --paper: #fbf6ed;
-  --line: #efe6d8;
-}
-[data-theme="historia"] {
-  --course-accent: #f5d8a0;
-  --course-border: #b68f66;
-  --banner-image: url("../assets/historia.svg?v=1");
-  --banner-color: linear-gradient(108deg, #302423, #4c392f 68%, #755537);
-}
-.planner-banner[data-theme="historia"] .course-nav :is(a, button) {
-  background: #49352d; border-color: #b1916d;
-}
-.planner-banner[data-theme="historia"] .course-nav :is(a, button):hover { background: #664b38; }
-.planner-banner[data-theme="historia"] .course-nav :is(a, button):focus-visible { outline-color: #f5d8a0; }
-.planner-banner[data-theme="historia"] .course-nav span { background: #f5d8a0; color: #49352a; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="historia"] {
-    background: linear-gradient(90deg, #302423fb 12%, #3024239c 60%, transparent 100%),
-      var(--banner-image) calc(100% + 24px) center / auto 107% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="letras-portugues"] {
-  --ui-accent: #703c5c;
-  --ui-title: #482941;
-  --ui-muted-accent: #6a5365;
-  --ui-soft: #f2e4ed;
-  --ui-hover: #fbf4f8;
-  --ui-border: #e5d2df;
-  --ui-outline: #a67694;
-  --ui-glow: #f0e4ed;
-  --ui-shadow: #452c4626;
-  --paper: #faf5f8;
-  --line: #efe4eb;
-}
-[data-theme="letras-portugues"] {
-  --course-accent: #f3ccb3;
-  --course-border: #c599ad;
-  --banner-image: url("../assets/letras-portugues.svg?v=1");
-  --banner-color: linear-gradient(108deg, #322332, #563250 66%, #7a4762);
-}
-.planner-banner[data-theme="letras-portugues"] .course-nav :is(a, button) {
-  background: #4c3048; border-color: #b78da5;
-}
-.planner-banner[data-theme="letras-portugues"] .course-nav :is(a, button):hover { background: #653d5c; }
-.planner-banner[data-theme="letras-portugues"] .course-nav :is(a, button):focus-visible { outline-color: #f3ccb3; }
-.planner-banner[data-theme="letras-portugues"] .course-nav span { background: #f3ccb3; color: #482941; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="letras-portugues"] {
-    background: linear-gradient(90deg, #322332fb 12%, #322332b3 61%, transparent 100%),
-      var(--banner-image) calc(100% + 30px) center / auto 107% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="letras-espanhol"] {
-  --ui-accent: #884735;
-  --ui-title: #542e29;
-  --ui-muted-accent: #745544;
-  --ui-soft: #f5e6da;
-  --ui-hover: #fcf5ed;
-  --ui-border: #e8d2c4;
-  --ui-outline: #b77c61;
-  --ui-glow: #f3e6db;
-  --ui-shadow: #4d302426;
-  --paper: #fbf6ef;
-  --line: #f0e5db;
-}
-[data-theme="letras-espanhol"] {
-  --course-accent: #f4d193;
-  --course-border: #c89472;
-  --banner-image: url("../assets/letras-espanhol.svg?v=1");
-  --banner-color: linear-gradient(108deg, #362526, #70372f 66%, #9b573c);
-}
-.planner-banner[data-theme="letras-espanhol"] .course-nav :is(a, button) {
-  background: #562e2b; border-color: #ba886f;
-}
-.planner-banner[data-theme="letras-espanhol"] .course-nav :is(a, button):hover { background: #763f33; }
-.planner-banner[data-theme="letras-espanhol"] .course-nav :is(a, button):focus-visible { outline-color: #f4d193; }
-.planner-banner[data-theme="letras-espanhol"] .course-nav span { background: #f4d193; color: #542e29; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="letras-espanhol"] {
-    background: linear-gradient(90deg, #362526fb 12%, #362526b8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 24px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="letras-ingles"] {
-  --ui-accent: #346273;
-  --ui-title: #243c4d;
-  --ui-muted-accent: #426271;
-  --ui-soft: #e1edf0;
-  --ui-hover: #f2f8fa;
-  --ui-border: #cbdfe5;
-  --ui-outline: #739eac;
-  --ui-glow: #e0eef2;
-  --ui-shadow: #213e5026;
-  --paper: #f2f7f9;
-  --line: #e0ebee;
-}
-[data-theme="letras-ingles"] {
-  --course-accent: #bedce1;
-  --course-border: #85acbb;
-  --banner-image: url("../assets/letras-ingles.svg?v=1");
-  --banner-color: linear-gradient(108deg, #203041, #2e5163 66%, #447c87);
-}
-.planner-banner[data-theme="letras-ingles"] .course-nav :is(a, button) {
-  background: #274556; border-color: #82a6b4;
-}
-.planner-banner[data-theme="letras-ingles"] .course-nav :is(a, button):hover { background: #366075; }
-.planner-banner[data-theme="letras-ingles"] .course-nav :is(a, button):focus-visible { outline-color: #bedce1; }
-.planner-banner[data-theme="letras-ingles"] .course-nav span { background: #bedce1; color: #243c4d; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="letras-ingles"] {
-    background: linear-gradient(90deg, #203041fb 12%, #203041b8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="letras-portugues-alemao"] {
-  --ui-accent: #79532e;
-  --ui-title: #4c331f;
-  --ui-muted-accent: #73583c;
-  --ui-soft: #f3e6d6;
-  --ui-hover: #fcf6ed;
-  --ui-border: #e6d5c1;
-  --ui-outline: #ae885f;
-  --ui-glow: #f0e4d4;
-  --ui-shadow: #4f351d26;
-  --paper: #fbf6ef;
-  --line: #f0e4d6;
-}
-[data-theme="letras-portugues-alemao"] {
-  --course-accent: #eac88e;
-  --course-border: #caa378;
-  --banner-image: url("../assets/letras-portugues-alemao.svg?v=1");
-  --banner-color: linear-gradient(108deg, #252320, #483826 66%, #735428);
-}
-.planner-banner[data-theme="letras-portugues-alemao"] .course-nav :is(a, button) {
-  background: #493521; border-color: #b1956e;
-}
-.planner-banner[data-theme="letras-portugues-alemao"] .course-nav :is(a, button):hover { background: #654728; }
-.planner-banner[data-theme="letras-portugues-alemao"] .course-nav :is(a, button):focus-visible { outline-color: #eac88e; }
-.planner-banner[data-theme="letras-portugues-alemao"] .course-nav span { background: #eac88e; color: #4c331f; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="letras-portugues-alemao"] {
-    background: linear-gradient(90deg, #252320fb 12%, #252320b8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="letras-portugues-espanhol"] {
-  --ui-accent: #75496c;
-  --ui-title: #482e4b;
-  --ui-muted-accent: #6b526d;
-  --ui-soft: #f1e4ee;
-  --ui-hover: #fbf4f9;
-  --ui-border: #e6d4e3;
-  --ui-outline: #aa82a1;
-  --ui-glow: #f2e6ef;
-  --ui-shadow: #472b4926;
-  --paper: #faf5f9;
-  --line: #efe4ed;
-}
-[data-theme="letras-portugues-espanhol"] {
-  --course-accent: #f0c8b4;
-  --course-border: #c79ab3;
-  --banner-image: url("../assets/letras-portugues-espanhol.svg?v=1");
-  --banner-color: linear-gradient(108deg, #262136, #443451 66%, #74516c);
-}
-.planner-banner[data-theme="letras-portugues-espanhol"] .course-nav :is(a, button) {
-  background: #49374e; border-color: #b694ab;
-}
-.planner-banner[data-theme="letras-portugues-espanhol"] .course-nav :is(a, button):hover { background: #67445f; }
-.planner-banner[data-theme="letras-portugues-espanhol"] .course-nav :is(a, button):focus-visible { outline-color: #f0c8b4; }
-.planner-banner[data-theme="letras-portugues-espanhol"] .course-nav span { background: #f0c8b4; color: #482e4b; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="letras-portugues-espanhol"] {
-    background: linear-gradient(90deg, #262136fb 12%, #262136b8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="letras-portugues-frances"] {
-  --ui-accent: #416761;
-  --ui-title: #234645;
-  --ui-muted-accent: #456461;
-  --ui-soft: #e4eee7;
-  --ui-hover: #f2f8f3;
-  --ui-border: #cedfd6;
-  --ui-outline: #799a8e;
-  --ui-glow: #e1eee9;
-  --ui-shadow: #244d4926;
-  --paper: #f3f8f4;
-  --line: #e2ede6;
-}
-[data-theme="letras-portugues-frances"] {
-  --course-accent: #f0d1a1;
-  --course-border: #a3bdab;
-  --banner-image: url("../assets/letras-portugues-frances.svg?v=1");
-  --banner-color: linear-gradient(108deg, #192e30, #315654 66%, #4f7164);
-}
-.planner-banner[data-theme="letras-portugues-frances"] .course-nav :is(a, button) {
-  background: #294846; border-color: #8ba999;
-}
-.planner-banner[data-theme="letras-portugues-frances"] .course-nav :is(a, button):hover { background: #3b625a; }
-.planner-banner[data-theme="letras-portugues-frances"] .course-nav :is(a, button):focus-visible { outline-color: #f0d1a1; }
-.planner-banner[data-theme="letras-portugues-frances"] .course-nav span { background: #f0d1a1; color: #234645; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="letras-portugues-frances"] {
-    background: linear-gradient(90deg, #192e30fb 12%, #192e30b8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="letras-portugues-ingles"] {
-  --ui-accent: #7e5263;
-  --ui-title: #493441;
-  --ui-muted-accent: #715660;
-  --ui-soft: #f0e4e8;
-  --ui-hover: #faf4f5;
-  --ui-border: #e6d5dc;
-  --ui-outline: #b3899b;
-  --ui-glow: #f2e7eb;
-  --ui-shadow: #4e354426;
-  --paper: #faf5f5;
-  --line: #efe5ea;
-}
-[data-theme="letras-portugues-ingles"] {
-  --course-accent: #f2d1c5;
-  --course-border: #ca9da9;
-  --banner-image: url("../assets/letras-portugues-ingles.svg?v=1");
-  --banner-color: linear-gradient(108deg, #232629, #373638 66%, #5a4750);
-}
-.planner-banner[data-theme="letras-portugues-ingles"] .course-nav :is(a, button) {
-  background: #4a3945; border-color: #b28e9c;
-}
-.planner-banner[data-theme="letras-portugues-ingles"] .course-nav :is(a, button):hover { background: #654958; }
-.planner-banner[data-theme="letras-portugues-ingles"] .course-nav :is(a, button):focus-visible { outline-color: #f2d1c5; }
-.planner-banner[data-theme="letras-portugues-ingles"] .course-nav span { background: #f2d1c5; color: #493441; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="letras-portugues-ingles"] {
-    background: linear-gradient(90deg, #232629fb 12%, #232629b8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="letras-portugues-italiano"] {
-  --ui-accent: #855746;
-  --ui-title: #4d342c;
-  --ui-muted-accent: #735548;
-  --ui-soft: #f0e3d7;
-  --ui-hover: #fcf5ef;
-  --ui-border: #e9d8ca;
-  --ui-outline: #b78a73;
-  --ui-glow: #f3e8de;
-  --ui-shadow: #52372926;
-  --paper: #fbf6ef;
-  --line: #eee5da;
-}
-[data-theme="letras-portugues-italiano"] {
-  --course-accent: #f4d8b2;
-  --course-border: #bc9978;
-  --banner-image: url("../assets/letras-portugues-italiano.svg?v=1");
-  --banner-color: linear-gradient(108deg, #292525, #473232 66%, #6a4540);
-}
-.planner-banner[data-theme="letras-portugues-italiano"] .course-nav :is(a, button) {
-  background: #513833; border-color: #b88e74;
-}
-.planner-banner[data-theme="letras-portugues-italiano"] .course-nav :is(a, button):hover { background: #6e4b40; }
-.planner-banner[data-theme="letras-portugues-italiano"] .course-nav :is(a, button):focus-visible { outline-color: #f4d8b2; }
-.planner-banner[data-theme="letras-portugues-italiano"] .course-nav span { background: #f4d8b2; color: #4d342c; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="letras-portugues-italiano"] {
-    background: linear-gradient(90deg, #292525fb 12%, #292525b8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="letras-libras-licenciatura"] {
-  --ui-accent: #3c6870;
-  --ui-title: #193d48;
-  --ui-muted-accent: #48676a;
-  --ui-soft: #e2eeea;
-  --ui-hover: #f2f8f5;
-  --ui-border: #d1e5de;
-  --ui-outline: #779f99;
-  --ui-glow: #e0eeea;
-  --ui-shadow: #1d414326;
-  --paper: #f2f8f4;
-  --line: #e1ede6;
-}
-[data-theme="letras-libras-licenciatura"] {
-  --course-accent: #f3d9a9;
-  --course-border: #90b9b1;
-  --banner-image: url("../assets/letras-libras-licenciatura.svg?v=1");
-  --banner-color: linear-gradient(108deg, #142b39, #1b3e4d 66%, #285668);
-}
-.planner-banner[data-theme="letras-libras-licenciatura"] .course-nav :is(a, button) {
-  background: #244a54; border-color: #85afa8;
-}
-.planner-banner[data-theme="letras-libras-licenciatura"] .course-nav :is(a, button):hover { background: #2f5e65; }
-.planner-banner[data-theme="letras-libras-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #f3d9a9; }
-.planner-banner[data-theme="letras-libras-licenciatura"] .course-nav span { background: #f3d9a9; color: #193d48; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="letras-libras-licenciatura"] {
-    background: linear-gradient(90deg, #142b39fb 12%, #142b39b8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="cinema-audiovisual"] {
-  --ui-accent: #865137;
-  --ui-title: #512e2d;
-  --ui-muted-accent: #754d3d;
-  --ui-soft: #f3e6dc;
-  --ui-hover: #fcf6f0;
-  --ui-border: #e9d6c7;
-  --ui-outline: #b0755e;
-  --ui-glow: #f3e3d9;
-  --ui-shadow: #58353026;
-  --paper: #fcf7f2;
-  --line: #efe3db;
-}
-[data-theme="cinema-audiovisual"] {
-  --course-accent: #f4c595;
-  --course-border: #ce9273;
-  --banner-image: url("../assets/cinema-audiovisual.svg?v=1");
-  --banner-color: linear-gradient(108deg, #222025, #37292a 66%, #573532);
-}
-.planner-banner[data-theme="cinema-audiovisual"] .course-nav :is(a, button) {
-  background: #4e3537; border-color: #cb967b;
-}
-.planner-banner[data-theme="cinema-audiovisual"] .course-nav :is(a, button):hover { background: #633f3c; }
-.planner-banner[data-theme="cinema-audiovisual"] .course-nav :is(a, button):focus-visible { outline-color: #f4c595; }
-.planner-banner[data-theme="cinema-audiovisual"] .course-nav span { background: #f4c595; color: #512e2d; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="cinema-audiovisual"] {
-    background: linear-gradient(90deg, #222025fb 12%, #222025b8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="danca-bacharelado"] {
-  --ui-accent: #864a73;
-  --ui-title: #51304c;
-  --ui-muted-accent: #74536e;
-  --ui-soft: #f2e5ee;
-  --ui-hover: #fbf5f9;
-  --ui-border: #e9d5e3;
-  --ui-outline: #b0799e;
-  --ui-glow: #f0e2eb;
-  --ui-shadow: #51304c26;
-  --paper: #fcf7fa;
-  --line: #ede0e9;
-}
-[data-theme="danca-bacharelado"] {
-  --course-accent: #ffc5ae;
-  --course-border: #d89fba;
-  --banner-image: url("../assets/danca-bacharelado.svg?v=1");
-  --banner-color: linear-gradient(108deg, #29243a, #41334d 66%, #553c59);
-}
-.planner-banner[data-theme="danca-bacharelado"] .course-nav :is(a, button) {
-  background: #513752; border-color: #c28aa9;
-}
-.planner-banner[data-theme="danca-bacharelado"] .course-nav :is(a, button):hover { background: #674460; }
-.planner-banner[data-theme="danca-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #ffc5ae; }
-.planner-banner[data-theme="danca-bacharelado"] .course-nav span { background: #ffc5ae; color: #51304c; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="danca-bacharelado"] {
-    background: linear-gradient(90deg, #29243afb 12%, #29243ab8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="design-moda"] {
-  --ui-accent: #446762;
-  --ui-title: #294541;
-  --ui-muted-accent: #4d6661;
-  --ui-soft: #e6efea;
-  --ui-hover: #f2f8f4;
-  --ui-border: #d5e5db;
-  --ui-outline: #7fa49a;
-  --ui-glow: #e1eee7;
-  --ui-shadow: #29454126;
-  --paper: #f5faf6;
-  --line: #e2ede5;
-}
-[data-theme="design-moda"] {
-  --course-accent: #f0caaa;
-  --course-border: #bfa589;
-  --banner-image: url("../assets/design-moda.svg?v=1");
-  --banner-color: linear-gradient(108deg, #283637, #344e50 66%, #436062);
-}
-.planner-banner[data-theme="design-moda"] .course-nav :is(a, button) {
-  background: #304a4a; border-color: #a6bbae;
-}
-.planner-banner[data-theme="design-moda"] .course-nav :is(a, button):hover { background: #42605d; }
-.planner-banner[data-theme="design-moda"] .course-nav :is(a, button):focus-visible { outline-color: #f0caaa; }
-.planner-banner[data-theme="design-moda"] .course-nav span { background: #f0caaa; color: #294541; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="design-moda"] {
-    background: linear-gradient(90deg, #283637fb 12%, #283637b8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="gastronomia"] {
-  --ui-accent: #56633d;
-  --ui-title: #343f27;
-  --ui-muted-accent: #5a623f;
-  --ui-soft: #ecefdd;
-  --ui-hover: #f6f7ef;
-  --ui-border: #e1e6cf;
-  --ui-outline: #9fae7e;
-  --ui-glow: #eaeddc;
-  --ui-shadow: #343f2726;
-  --paper: #faf9f1;
-  --line: #ebead9;
-}
-[data-theme="gastronomia"] {
-  --course-accent: #edcb8d;
-  --course-border: #b9a474;
-  --banner-image: url("../assets/gastronomia.svg?v=1");
-  --banner-color: linear-gradient(108deg, #252e23, #3a4833 66%, #516145);
-}
-.planner-banner[data-theme="gastronomia"] .course-nav :is(a, button) {
-  background: #343f2d; border-color: #c0b384;
-}
-.planner-banner[data-theme="gastronomia"] .course-nav :is(a, button):hover { background: #46513a; }
-.planner-banner[data-theme="gastronomia"] .course-nav :is(a, button):focus-visible { outline-color: #edcb8d; }
-.planner-banner[data-theme="gastronomia"] .course-nav span { background: #edcb8d; color: #343f27; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="gastronomia"] {
-    background: linear-gradient(90deg, #252e23fb 12%, #252e23b8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="jornalismo"] {
-  --ui-accent: #774960;
-  --ui-title: #523247;
-  --ui-muted-accent: #745365;
-  --ui-soft: #f3e7eb;
-  --ui-hover: #faf4f6;
-  --ui-border: #e9d9e1;
-  --ui-outline: #b98da5;
-  --ui-glow: #f5e7ef;
-  --ui-shadow: #52324726;
-  --paper: #fbF6f8;
-  --line: #f0e5e9;
-}
-[data-theme="jornalismo"] {
-  --course-accent: #f3cab8;
-  --course-border: #c398a2;
-  --banner-image: url("../assets/jornalismo.svg?v=1");
-  --banner-color: linear-gradient(108deg, #33293a, #52384e 66%, #735067);
-}
-.planner-banner[data-theme="jornalismo"] .course-nav :is(a, button) {
-  background: #4a3348; border-color: #c7a6b8;
-}
-.planner-banner[data-theme="jornalismo"] .course-nav :is(a, button):hover { background: #624459; }
-.planner-banner[data-theme="jornalismo"] .course-nav :is(a, button):focus-visible { outline-color: #f3cab8; }
-.planner-banner[data-theme="jornalismo"] .course-nav span { background: #f3cab8; color: #523247; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="jornalismo"] {
-    background: linear-gradient(90deg, #33293afb 12%, #33293ab8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="musica"] {
-  --ui-accent: #554b83;
-  --ui-title: #39335e;
-  --ui-muted-accent: #625981;
-  --ui-soft: #ede9f5;
-  --ui-hover: #f6f4fb;
-  --ui-border: #e1dbee;
-  --ui-outline: #a299c4;
-  --ui-glow: #efebf7;
-  --ui-shadow: #39335e26;
-  --paper: #f9f7fc;
-  --line: #ece7f4;
-}
-[data-theme="musica"] {
-  --course-accent: #f2d99e;
-  --course-border: #b4a28d;
-  --banner-image: url("../assets/musica.svg?v=1");
-  --banner-color: linear-gradient(108deg, #242449, #383660 66%, #504d7a);
-}
-.planner-banner[data-theme="musica"] .course-nav :is(a, button) {
-  background: #39355d; border-color: #beb1c3;
-}
-.planner-banner[data-theme="musica"] .course-nav :is(a, button):hover { background: #504874; }
-.planner-banner[data-theme="musica"] .course-nav :is(a, button):focus-visible { outline-color: #f2d99e; }
-.planner-banner[data-theme="musica"] .course-nav span { background: #f2d99e; color: #39335e; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="musica"] {
-    background: linear-gradient(90deg, #242449fb 12%, #242449b8 62%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 106% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="publicidade-propaganda"] {
-  --ui-accent: #2b6b5c;
-  --ui-title: #1c453b;
-  --ui-muted-accent: #52695b;
-  --ui-soft: #e6efe8;
-  --ui-hover: #f3f7f0;
-  --ui-border: #d6e3d8;
-  --ui-outline: #7da599;
-  --ui-glow: #eaf1e9;
-  --ui-shadow: #1c453b26;
-  --paper: #f7faf4;
-  --line: #e6eee3;
-}
-[data-theme="publicidade-propaganda"] {
-  --course-accent: #f2dfa1;
-  --course-border: #9aad91;
-  --banner-image: url("../assets/publicidade-propaganda.svg?v=1");
-  --banner-color: linear-gradient(108deg, #182e2c, #23453c 66%, #2c5448);
-}
-.planner-banner[data-theme="publicidade-propaganda"] .course-nav :is(a, button) {
-  background: #233e35; border-color: #a7b79a;
-}
-.planner-banner[data-theme="publicidade-propaganda"] .course-nav :is(a, button):hover { background: #375748; }
-.planner-banner[data-theme="publicidade-propaganda"] .course-nav :is(a, button):focus-visible { outline-color: #f2dfa1; }
-.planner-banner[data-theme="publicidade-propaganda"] .course-nav span { background: #f2dfa1; color: #233e35; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="publicidade-propaganda"] {
-    background: linear-gradient(90deg, #182e2cfb 12%, #182e2cba 62%, transparent 100%),
-      var(--banner-image) calc(100% + 28px) center / auto 98% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="teatro"] {
-  --ui-accent: #8a4038;
-  --ui-title: #65332c;
-  --ui-muted-accent: #79584c;
-  --ui-soft: #f4e9e0;
-  --ui-hover: #fcf5ed;
-  --ui-border: #e8d9cd;
-  --ui-outline: #b79482;
-  --ui-glow: #f5eae2;
-  --ui-shadow: #65332c26;
-  --paper: #fbf8f2;
-  --line: #efe5dc;
-}
-[data-theme="teatro"] {
-  --course-accent: #f1cf96;
-  --course-border: #b28b71;
-  --banner-image: url("../assets/teatro.svg?v=1");
-  --banner-color: linear-gradient(108deg, #2e2420, #443127 66%, #59412b);
-}
-.planner-banner[data-theme="teatro"] .course-nav :is(a, button) {
-  background: #513a30; border-color: #ba9a80;
-}
-.planner-banner[data-theme="teatro"] .course-nav :is(a, button):hover { background: #674537; }
-.planner-banner[data-theme="teatro"] .course-nav :is(a, button):focus-visible { outline-color: #f1cf96; }
-.planner-banner[data-theme="teatro"] .course-nav span { background: #f1cf96; color: #513a30; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="teatro"] {
-    background: linear-gradient(90deg, #2e2420fb 12%, #2e2420b0 62%, transparent 100%),
-      var(--banner-image) calc(100% + 16px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="filosofia-bacharelado"] {
-  --ui-accent: #465769;
-  --ui-title: #334253;
-  --ui-muted-accent: #53616d;
-  --ui-soft: #e9edf0;
-  --ui-hover: #f6f6f4;
-  --ui-border: #d9dfe2;
-  --ui-outline: #859bad;
-  --ui-glow: #eff1f3;
-  --ui-shadow: #33425326;
-  --paper: #faf9f5;
-  --line: #ecebe6;
-}
-[data-theme="filosofia-bacharelado"] {
-  --course-accent: #e8d6a4;
-  --course-border: #a7a48e;
-  --banner-image: url("../assets/filosofia-bacharelado.svg?v=1");
-  --banner-color: linear-gradient(108deg, #202a32, #2c3843 66%, #394653);
-}
-.planner-banner[data-theme="filosofia-bacharelado"] .course-nav :is(a, button) {
-  background: #303e49; border-color: #9f9d8a;
-}
-.planner-banner[data-theme="filosofia-bacharelado"] .course-nav :is(a, button):hover { background: #425560; }
-.planner-banner[data-theme="filosofia-bacharelado"] .course-nav :is(a, button):focus-visible { outline-color: #e8d6a4; }
-.planner-banner[data-theme="filosofia-bacharelado"] .course-nav span { background: #e8d6a4; color: #303e49; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="filosofia-bacharelado"] {
-    background: linear-gradient(90deg, #202a32fb 12%, #202a32ba 62%, transparent 100%),
-      var(--banner-image) calc(100% + 21px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="filosofia-licenciatura"] {
-  --ui-accent: #42674e;
-  --ui-title: #2a4c38;
-  --ui-muted-accent: #536858;
-  --ui-soft: #e7efe5;
-  --ui-hover: #f3f7ef;
-  --ui-border: #d8e2d6;
-  --ui-outline: #8ca895;
-  --ui-glow: #ebf1e8;
-  --ui-shadow: #2a4c3826;
-  --paper: #f8faf3;
-  --line: #e9eee4;
-}
-[data-theme="filosofia-licenciatura"] {
-  --course-accent: #eadbad;
-  --course-border: #a1a68b;
-  --banner-image: url("../assets/filosofia-licenciatura.svg?v=1");
-  --banner-color: linear-gradient(108deg, #202c28, #2d4034 66%, #3d5343);
-}
-.planner-banner[data-theme="filosofia-licenciatura"] .course-nav :is(a, button) {
-  background: #304638; border-color: #a2ac91;
-}
-.planner-banner[data-theme="filosofia-licenciatura"] .course-nav :is(a, button):hover { background: #496551; }
-.planner-banner[data-theme="filosofia-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #eadbad; }
-.planner-banner[data-theme="filosofia-licenciatura"] .course-nav span { background: #eadbad; color: #304638; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="filosofia-licenciatura"] {
-    background: linear-gradient(90deg, #202c28fb 12%, #202c28b5 62%, transparent 100%),
-      var(--banner-image) calc(100% + 18px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="administracao-diurno"] {
-  --ui-accent: #626742;
-  --ui-title: #494c31;
-  --ui-muted-accent: #5f6550;
-  --ui-soft: #eeeee2;
-  --ui-hover: #f7f6ed;
-  --ui-border: #e1dece;
-  --ui-outline: #a1a382;
-  --ui-glow: #f0efe4;
-  --ui-shadow: #494c3126;
-  --paper: #faf8f1;
-  --line: #eeeadf;
-}
-[data-theme="administracao-diurno"] {
-  --course-accent: #e6c487;
-  --course-border: #a29c7e;
-  --banner-image: url("../assets/administracao-diurno.svg?v=1");
-  --banner-color: linear-gradient(108deg, #292b24, #414234 64%, #62604a);
-}
-.planner-banner[data-theme="administracao-diurno"] .course-nav :is(a, button) {
-  background: #494c38; border-color: #b0a17b;
-}
-.planner-banner[data-theme="administracao-diurno"] .course-nav :is(a, button):hover { background: #5f6247; }
-.planner-banner[data-theme="administracao-diurno"] .course-nav :is(a, button):focus-visible { outline-color: #e6c487; }
-.planner-banner[data-theme="administracao-diurno"] .course-nav span { background: #e6c487; color: #494c38; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="administracao-diurno"] {
-    background: linear-gradient(90deg, #292b24fb 12%, #292b24ca 60%, transparent 100%),
-      var(--banner-image) calc(100% + 25px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="ciencias-atuariais"] {
-  --ui-accent: #66466a;
-  --ui-title: #513753;
-  --ui-muted-accent: #67556a;
-  --ui-soft: #f1e9f2;
-  --ui-hover: #f8f3f6;
-  --ui-border: #e7dbe8;
-  --ui-outline: #ae93b4;
-  --ui-glow: #f3edf4;
-  --ui-shadow: #51375326;
-  --paper: #fcf8fa;
-  --line: #f0e8ed;
-}
-[data-theme="ciencias-atuariais"] {
-  --course-accent: #efd2a8;
-  --course-border: #bba6b5;
-  --banner-image: url("../assets/ciencias-atuariais.svg?v=1");
-  --banner-color: linear-gradient(108deg, #241a29, #43304b 66%, #694a68);
-}
-.planner-banner[data-theme="ciencias-atuariais"] .course-nav :is(a, button) {
-  background: #443047; border-color: #bda7b2;
-}
-.planner-banner[data-theme="ciencias-atuariais"] .course-nav :is(a, button):hover { background: #63466a; }
-.planner-banner[data-theme="ciencias-atuariais"] .course-nav :is(a, button):focus-visible { outline-color: #efd2a8; }
-.planner-banner[data-theme="ciencias-atuariais"] .course-nav span { background: #efd2a8; color: #443047; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="ciencias-atuariais"] {
-    background: linear-gradient(90deg, #241a29fb 12%, #241a29c9 60%, transparent 100%),
-      var(--banner-image) calc(100% + 26px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="ciencias-contabeis"] {
-  --ui-accent: #3e6455;
-  --ui-title: #2b5145;
-  --ui-muted-accent: #4f665e;
-  --ui-soft: #e8f0e8;
-  --ui-hover: #f2f6ef;
-  --ui-border: #d9e5da;
-  --ui-outline: #89aba0;
-  --ui-glow: #eef4ed;
-  --ui-shadow: #2b514526;
-  --paper: #f8f9f1;
-  --line: #e9eee5;
-}
-[data-theme="ciencias-contabeis"] {
-  --course-accent: #e8c69c;
-  --course-border: #a4b3a1;
-  --banner-image: url("../assets/ciencias-contabeis.svg?v=1");
-  --banner-color: linear-gradient(108deg, #172827, #24433e 66%, #46685c);
-}
-.planner-banner[data-theme="ciencias-contabeis"] .course-nav :is(a, button) {
-  background: #29463d; border-color: #a5b7a4;
-}
-.planner-banner[data-theme="ciencias-contabeis"] .course-nav :is(a, button):hover { background: #416657; }
-.planner-banner[data-theme="ciencias-contabeis"] .course-nav :is(a, button):focus-visible { outline-color: #e8c69c; }
-.planner-banner[data-theme="ciencias-contabeis"] .course-nav span { background: #e8c69c; color: #29463d; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="ciencias-contabeis"] {
-    background: linear-gradient(90deg, #172827fa 12%, #172827c8 60%, transparent 100%),
-      var(--banner-image) calc(100% + 18px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="ciencias-economicas"] {
-  --ui-accent: #765637;
-  --ui-title: #594126;
-  --ui-muted-accent: #69573d;
-  --ui-soft: #f2ead9;
-  --ui-hover: #f7f3e8;
-  --ui-border: #e8deca;
-  --ui-outline: #b59b72;
-  --ui-glow: #f4efe4;
-  --ui-shadow: #59412626;
-  --paper: #fbf8ef;
-  --line: #eeeadf;
-}
-[data-theme="ciencias-economicas"] {
-  --course-accent: #ecc988;
-  --course-border: #c1ad89;
-  --banner-image: url("../assets/ciencias-economicas.svg?v=1");
-  --banner-color: linear-gradient(108deg, #25251c, #50452d 66%, #786444);
-}
-.planner-banner[data-theme="ciencias-economicas"] .course-nav :is(a, button) {
-  background: #49402d; border-color: #bdad89;
-}
-.planner-banner[data-theme="ciencias-economicas"] .course-nav :is(a, button):hover { background: #63593b; }
-.planner-banner[data-theme="ciencias-economicas"] .course-nav :is(a, button):focus-visible { outline-color: #ecc988; }
-.planner-banner[data-theme="ciencias-economicas"] .course-nav span { background: #ecc988; color: #49402d; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="ciencias-economicas"] {
-    background: linear-gradient(90deg, #25251cfa 12%, #25251cc8 60%, transparent 100%),
-      var(--banner-image) calc(100% + 18px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="financas"] {
-  --ui-accent: #4b626b;
-  --ui-title: #344f57;
-  --ui-muted-accent: #53666d;
-  --ui-soft: #e9eff0;
-  --ui-hover: #f5f6f2;
-  --ui-border: #dbe4e6;
-  --ui-outline: #91a8b1;
-  --ui-glow: #edf2f1;
-  --ui-shadow: #344f5726;
-  --paper: #f8f9f3;
-  --line: #ebeee7;
-}
-[data-theme="financas"] {
-  --course-accent: #e8c38a;
-  --course-border: #9aa9ad;
-  --banner-image: url("../assets/financas.svg?v=1");
-  --banner-color: linear-gradient(108deg, #20262b, #34444b 66%, #50646b);
-}
-.planner-banner[data-theme="financas"] .course-nav :is(a, button) {
-  background: #35464e; border-color: #9aabb1;
-}
-.planner-banner[data-theme="financas"] .course-nav :is(a, button):hover { background: #48646d; }
-.planner-banner[data-theme="financas"] .course-nav :is(a, button):focus-visible { outline-color: #e8c38a; }
-.planner-banner[data-theme="financas"] .course-nav span { background: #e8c38a; color: #35464e; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="financas"] {
-    background: linear-gradient(90deg, #20262bfa 12%, #20262bc8 60%, transparent 100%),
-      var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="secretariado-executivo"] {
-  --ui-accent: #6c4e72;
-  --ui-title: #523653;
-  --ui-muted-accent: #6d556f;
-  --ui-soft: #f0e8ef;
-  --ui-hover: #faf3ed;
-  --ui-border: #ebdce6;
-  --ui-outline: #b88fae;
-  --ui-glow: #f5eaf0;
-  --ui-shadow: #52365326;
-  --paper: #fdf7f0;
-  --line: #f2e7e1;
-}
-[data-theme="secretariado-executivo"] {
-  --course-accent: #f4c6a6;
-  --course-border: #b08eab;
-  --banner-image: url("../assets/secretariado-executivo.svg?v=1");
-  --banner-color: linear-gradient(108deg, #24192e, #43324c 66%, #66506a);
-}
-.planner-banner[data-theme="secretariado-executivo"] .course-nav :is(a, button) {
-  background: #503653; border-color: #aa8ca8;
-}
-.planner-banner[data-theme="secretariado-executivo"] .course-nav :is(a, button):hover { background: #6b4b69; }
-.planner-banner[data-theme="secretariado-executivo"] .course-nav :is(a, button):focus-visible { outline-color: #f4c6a6; }
-.planner-banner[data-theme="secretariado-executivo"] .course-nav span { background: #f4c6a6; color: #503653; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="secretariado-executivo"] {
-    background: linear-gradient(90deg, #24192efa 12%, #24192ec8 60%, transparent 100%),
-      var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="medicina"] {
-  --ui-accent: #416764;
-  --ui-title: #244d4d;
-  --ui-muted-accent: #456764;
-  --ui-soft: #e8f1ec;
-  --ui-hover: #f0f6f1;
-  --ui-border: #d7e6de;
-  --ui-outline: #81a496;
-  --ui-glow: #eaf4ee;
-  --ui-shadow: #244d4d26;
-  --paper: #f6faf6;
-  --line: #e8f1eb;
-}
-[data-theme="medicina"] {
-  --course-accent: #e9b9aa;
-  --course-border: #95b6a7;
-  --banner-image: url("../assets/medicina.svg?v=1");
-  --banner-color: linear-gradient(108deg, #172d33, #254a47 66%, #50786d);
-}
-.planner-banner[data-theme="medicina"] .course-nav :is(a, button) {
-  background: #254b47; border-color: #88ac9e;
-}
-.planner-banner[data-theme="medicina"] .course-nav :is(a, button):hover { background: #3c665f; }
-.planner-banner[data-theme="medicina"] .course-nav :is(a, button):focus-visible { outline-color: #e9b9aa; }
-.planner-banner[data-theme="medicina"] .course-nav span { background: #e9b9aa; color: #254b47; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="medicina"] {
-    background: linear-gradient(90deg, #172d33fa 12%, #172d33c8 60%, transparent 100%),
-      var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="fisioterapia"] {
-  --ui-accent: #48667c;
-  --ui-title: #334f66;
-  --ui-muted-accent: #526b7d;
-  --ui-soft: #ebf0f4;
-  --ui-hover: #f4f7f9;
-  --ui-border: #dce8ee;
-  --ui-outline: #8ba3b7;
-  --ui-glow: #edf5f7;
-  --ui-shadow: #334f6626;
-  --paper: #f6fafb;
-  --line: #e7f0f3;
-}
-[data-theme="fisioterapia"] {
-  --course-accent: #f0be93;
-  --course-border: #9cb9c5;
-  --banner-image: url("../assets/fisioterapia.svg?v=1");
-  --banner-color: linear-gradient(108deg, #1d2a42, #344d62 66%, #58788d);
-}
-.planner-banner[data-theme="fisioterapia"] .course-nav :is(a, button) {
-  background: #344d64; border-color: #92b1bf;
-}
-.planner-banner[data-theme="fisioterapia"] .course-nav :is(a, button):hover { background: #48667a; }
-.planner-banner[data-theme="fisioterapia"] .course-nav :is(a, button):focus-visible { outline-color: #f0be93; }
-.planner-banner[data-theme="fisioterapia"] .course-nav span { background: #f0be93; color: #344d64; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="fisioterapia"] {
-    background: linear-gradient(90deg, #1d2a42fa 12%, #1d2a42c8 60%, transparent 100%),
-      var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="farmacia"] {
-  --ui-accent: #6e5359;
-  --ui-title: #573e4c;
-  --ui-muted-accent: #745b63;
-  --ui-soft: #f2ebeb;
-  --ui-hover: #fbf4ec;
-  --ui-border: #eadbdc;
-  --ui-outline: #b699a0;
-  --ui-glow: #f5efed;
-  --ui-shadow: #573e4c26;
-  --paper: #fdf8f4;
-  --line: #f1e7e3;
-}
-[data-theme="farmacia"] {
-  --course-accent: #efca9a;
-  --course-border: #b69e9b;
-  --banner-image: url("../assets/farmacia.svg?v=1");
-  --banner-color: linear-gradient(108deg, #282635, #4c3d46 66%, #745a56);
-}
-.planner-banner[data-theme="farmacia"] .course-nav :is(a, button) {
-  background: #51404a; border-color: #b69a9b;
-}
-.planner-banner[data-theme="farmacia"] .course-nav :is(a, button):hover { background: #6a515a; }
-.planner-banner[data-theme="farmacia"] .course-nav :is(a, button):focus-visible { outline-color: #efca9a; }
-.planner-banner[data-theme="farmacia"] .course-nav span { background: #efca9a; color: #51404a; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="farmacia"] {
-    background: linear-gradient(90deg, #282635fa 12%, #282635c8 60%, transparent 100%),
-      var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-course-theme="odontologia"] {
-  --ui-accent: #685478;
-  --ui-title: #51425f;
-  --ui-muted-accent: #6f5b76;
-  --ui-soft: #f1ebf3;
-  --ui-hover: #faf2f3;
-  --ui-border: #e8deeb;
-  --ui-outline: #a998b5;
-  --ui-glow: #f4edf5;
-  --ui-shadow: #51425f26;
-  --paper: #fbf7fa;
-  --line: #efe8f0;
-}
-[data-theme="odontologia"] {
-  --course-accent: #f2b9ad;
-  --course-border: #ae9cbc;
-  --banner-image: url("../assets/odontologia.svg?v=1");
-  --banner-color: linear-gradient(108deg, #26243c, #49415f 66%, #77647c);
-}
-.planner-banner[data-theme="odontologia"] .course-nav :is(a, button) {
-  background: #4c405d; border-color: #a994b4;
-}
-.planner-banner[data-theme="odontologia"] .course-nav :is(a, button):hover { background: #665171; }
-.planner-banner[data-theme="odontologia"] .course-nav :is(a, button):focus-visible { outline-color: #f2b9ad; }
-.planner-banner[data-theme="odontologia"] .course-nav span { background: #f2b9ad; color: #4c405d; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="odontologia"] {
-    background: linear-gradient(90deg, #26243cfa 12%, #26243cc8 60%, transparent 100%),
-      var(--banner-image) calc(100% + 14px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-theme="enfermagem"] {
-  --ui-accent: #514f8c;
-  --ui-title: #343566;
-  --ui-muted-accent: #5a5980;
-  --ui-soft: #eeedf8;
-  --ui-hover: #f4f3fa;
-  --ui-border: #dfdef0;
-  --ui-outline: #9998c4;
-  --ui-glow: #f2f0fb;
-  --ui-shadow: #34356626;
-  --paper: #f9f8fd;
-  --line: #eae8f4;
-}
-[data-theme="enfermagem"] {
-  --course-accent: #f1dfa6;
-  --course-border: #9b9cd2;
-  --banner-image: url("../assets/enfermagem.svg?v=1");
-  --banner-color: linear-gradient(108deg, #222348, #34366c 66%, #53569a);
-}
-.planner-banner[data-theme="enfermagem"] .course-nav :is(a, button) {
-  background: #3b3c70; border-color: #a7a7dc;
-}
-.planner-banner[data-theme="enfermagem"] .course-nav :is(a, button):hover { background: #51538f; }
-.planner-banner[data-theme="enfermagem"] .course-nav :is(a, button):focus-visible { outline-color: #f1dfa6; }
-.planner-banner[data-theme="enfermagem"] .course-nav span { background: #f1dfa6; color: #343566; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="enfermagem"] {
-    background: linear-gradient(90deg, #222348fa 12%, #222348c8 60%, transparent 100%),
-      var(--banner-image) calc(100% + 10px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-theme="ciencias-ambientais"] {
-  --ui-accent: #536043;
-  --ui-title: #39432e;
-  --ui-muted-accent: #58634d;
-  --ui-soft: #ecefe4;
-  --ui-hover: #f4f4e9;
-  --ui-border: #dfe4d4;
-  --ui-outline: #969f80;
-  --ui-glow: #eff1e6;
-  --ui-shadow: #39432e26;
-  --paper: #f8f9f3;
-  --line: #e9ecdf;
-}
-[data-theme="ciencias-ambientais"] {
-  --course-accent: #f0dfa4;
-  --course-border: #a5a986;
-  --banner-image: url("../assets/ciencias-ambientais.svg?v=1");
-  --banner-color: linear-gradient(108deg, #272c22, #404939 66%, #656644);
-}
-.planner-banner[data-theme="ciencias-ambientais"] .course-nav :is(a, button) {
-  background: #414b36; border-color: #a5a986;
-}
-.planner-banner[data-theme="ciencias-ambientais"] .course-nav :is(a, button):hover { background: #526345; }
-.planner-banner[data-theme="ciencias-ambientais"] .course-nav :is(a, button):focus-visible { outline-color: #f0dfa4; }
-.planner-banner[data-theme="ciencias-ambientais"] .course-nav span { background: #f0dfa4; color: #39432e; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="ciencias-ambientais"] {
-    background: linear-gradient(90deg, #272c22fa 12%, #272c22ce 60%, transparent 100%),
-      var(--banner-image) calc(100% + 13px) center / auto 101% no-repeat, var(--banner-color);
-  }
-}
-
-body[data-theme="oceanografia"] {
-  --ui-accent: #245876;
-  --ui-title: #183d57;
-  --ui-muted-accent: #426273;
-  --ui-soft: #e6eff4;
-  --ui-hover: #edf5f7;
-  --ui-border: #d3e2ec;
-  --ui-outline: #87a8be;
-  --ui-glow: #e9f2f6;
-  --ui-shadow: #183d5726;
-  --paper: #f5fafb;
-  --line: #e5eef3;
-}
-[data-theme="oceanografia"] {
-  --course-accent: #f1be76;
-  --course-border: #8eb3c8;
-  --banner-image: url("../assets/oceanografia.svg?v=1");
-  --banner-color: linear-gradient(108deg, #102a40, #164365 66%, #205a79);
-}
-.planner-banner[data-theme="oceanografia"] .course-nav :is(a, button) {
-  background: #234e6a; border-color: #8eb3c8;
-}
-.planner-banner[data-theme="oceanografia"] .course-nav :is(a, button):hover { background: #366883; }
-.planner-banner[data-theme="oceanografia"] .course-nav :is(a, button):focus-visible { outline-color: #f1be76; }
-.planner-banner[data-theme="oceanografia"] .course-nav span { background: #f1be76; color: #183d57; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="oceanografia"] {
-    background: linear-gradient(90deg, #102a40fa 12%, #102a40c8 60%, transparent 100%),
-      var(--banner-image) calc(100% + 16px) calc(50% + 24px) / auto 101% no-repeat, var(--banner-color);
-  }
-}
-@media (max-width: 350px) {
-  .planner-banner[data-theme="oceanografia"] {
-    background-position: 0 0, calc(100% + 52px) calc(50% + 24px), 0 0;
-  }
-}
-
-body[data-theme="direito-diurno"] {
-  --ui-accent: #75454e;
-  --ui-title: #53343d;
-  --ui-muted-accent: #77545b;
-  --ui-soft: #f4ebed;
-  --ui-hover: #f9f2f0;
-  --ui-border: #eddee0;
-  --ui-outline: #b49397;
-  --ui-glow: #f8edf0;
-  --ui-shadow: #53343d26;
-  --paper: #fdf8f7;
-  --line: #f0e7e6;
-}
-[data-theme="direito-diurno"] {
-  --course-accent: #efc891;
-  --course-border: #bc9296;
-  --banner-image: url("../assets/direito-diurno.svg?v=1");
-  --banner-color: linear-gradient(108deg, #35242c, #55323d 66%, #754852);
-}
-.planner-banner[data-theme="direito-diurno"] .course-nav :is(a, button) {
-  background: #623a46; border-color: #bb9296;
-}
-.planner-banner[data-theme="direito-diurno"] .course-nav :is(a, button):hover { background: #7b4d57; }
-.planner-banner[data-theme="direito-diurno"] .course-nav :is(a, button):focus-visible { outline-color: #efc891; }
-.planner-banner[data-theme="direito-diurno"] .course-nav span { background: #efc891; color: #53343d; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="direito-diurno"] {
-    background: linear-gradient(90deg, #35242cfa 12%, #35242ccf 60%, transparent 100%),
-      var(--banner-image) calc(100% + 15px) calc(50% + 18px) / auto 101% no-repeat, var(--banner-color);
-  }
-}
-@media (max-width: 350px) {
-  .planner-banner[data-theme="direito-diurno"] {
-    background-position: 0 0, calc(100% + 45px) calc(50% + 25px), 0 0;
-  }
-}
-
-body[data-theme="direito-noturno"] {
-  --ui-accent: #4f527d;
-  --ui-title: #313559;
-  --ui-muted-accent: #575b7d;
-  --ui-soft: #eeedf6;
-  --ui-hover: #f5f4fa;
-  --ui-border: #e5e3ef;
-  --ui-outline: #9b9dbb;
-  --ui-glow: #eeedf8;
-  --ui-shadow: #31355926;
-  --paper: #faf9fd;
-  --line: #ebeaf2;
-}
-[data-theme="direito-noturno"] {
-  --course-accent: #c4d4ee;
-  --course-border: #949bbd;
-  --banner-image: url("../assets/direito-noturno.svg?v=1");
-  --banner-color: linear-gradient(108deg, #191c33, #303653 66%, #414970);
-}
-.planner-banner[data-theme="direito-noturno"] .course-nav :is(a, button) {
-  background: #343a5d; border-color: #949bbd;
-}
-.planner-banner[data-theme="direito-noturno"] .course-nav :is(a, button):hover { background: #495178; }
-.planner-banner[data-theme="direito-noturno"] .course-nav :is(a, button):focus-visible { outline-color: #c4d4ee; }
-.planner-banner[data-theme="direito-noturno"] .course-nav span { background: #c4d4ee; color: #313559; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="direito-noturno"] {
-    background: linear-gradient(90deg, #191c33fa 12%, #191c33cf 60%, transparent 100%),
-      var(--banner-image) calc(100% + 15px) calc(50% + 18px) / auto 101% no-repeat, var(--banner-color);
-  }
-}
-@media (max-width: 350px) {
-  .planner-banner[data-theme="direito-noturno"] {
-    background-position: 0 0, calc(100% + 45px) calc(50% + 25px), 0 0;
-  }
-}
-
-body[data-theme="pedagogia-diurno"] {
-  --ui-accent: #426749;
-  --ui-title: #2e4b33;
-  --ui-muted-accent: #526854;
-  --ui-soft: #eaf0e5;
-  --ui-hover: #f0f4ed;
-  --ui-border: #dce7d8;
-  --ui-outline: #91ab8d;
-  --ui-glow: #edf3e8;
-  --ui-shadow: #2e4b3326;
-  --paper: #fafbf6;
-  --line: #e9eee4;
-}
-[data-theme="pedagogia-diurno"] {
-  --course-accent: #f2d8a0;
-  --course-border: #a9b99a;
-  --banner-image: url("../assets/pedagogia-diurno.svg?v=1");
-  --banner-color: linear-gradient(108deg, #23382c, #365743 66%, #4f6e50);
-}
-.planner-banner[data-theme="pedagogia-diurno"] .course-nav :is(a, button) {
-  background: #3b5b44; border-color: #a9b99a;
-}
-.planner-banner[data-theme="pedagogia-diurno"] .course-nav :is(a, button):hover { background: #52705a; }
-.planner-banner[data-theme="pedagogia-diurno"] .course-nav :is(a, button):focus-visible { outline-color: #f2d8a0; }
-.planner-banner[data-theme="pedagogia-diurno"] .course-nav span { background: #f2d8a0; color: #2e4b33; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="pedagogia-diurno"] {
-    background: linear-gradient(90deg, #23382cfa 12%, #23382cbd 60%, transparent 100%),
-      var(--banner-image) calc(100% + 22px) calc(50% + 18px) / auto 101% no-repeat, var(--banner-color);
-  }
-}
-@media (max-width: 350px) {
-  .planner-banner[data-theme="pedagogia-diurno"] {
-    background-position: 0 0, calc(100% + 49px) calc(50% + 20px), 0 0;
-  }
-}
-
-body[data-theme="pedagogia-noturno"] {
-  --ui-accent: #435376;
-  --ui-title: #253653;
-  --ui-muted-accent: #4f607c;
-  --ui-soft: #e9eef5;
-  --ui-hover: #f0f4f8;
-  --ui-border: #dce5ef;
-  --ui-outline: #94a9c4;
-  --ui-glow: #ecf1f8;
-  --ui-shadow: #2c406326;
-  --paper: #f9fbfe;
-  --line: #e8eef5;
-}
-[data-theme="pedagogia-noturno"] {
-  --course-accent: #f2d7a4;
-  --course-border: #9bacce;
-  --banner-image: url("../assets/pedagogia-noturno.svg?v=1");
-  --banner-color: linear-gradient(108deg, #212f4b, #384f76 66%, #4f6489);
-}
-.planner-banner[data-theme="pedagogia-noturno"] .course-nav :is(a, button) {
-  background: #354c70; border-color: #9bacce;
-}
-.planner-banner[data-theme="pedagogia-noturno"] .course-nav :is(a, button):hover { background: #4b6085; }
-.planner-banner[data-theme="pedagogia-noturno"] .course-nav :is(a, button):focus-visible { outline-color: #f2d7a4; }
-.planner-banner[data-theme="pedagogia-noturno"] .course-nav span { background: #f2d7a4; color: #253653; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="pedagogia-noturno"] {
-    background: linear-gradient(90deg, #212f4bfa 12%, #212f4bc9 60%, transparent 100%),
-      var(--banner-image) calc(100% + 16px) calc(50% + 18px) / auto 101% no-repeat, var(--banner-color);
-  }
-}
-@media (max-width: 350px) {
-  .planner-banner[data-theme="pedagogia-noturno"] {
-    background-position: 0 0, calc(100% + 41px) calc(50% + 20px), 0 0;
-  }
-}
-
-body[data-theme="educacao-fisica-abi"] {
-  --ui-accent: #875335;
-  --ui-title: #5c3826;
-  --ui-muted-accent: #795642;
-  --ui-soft: #f4ebe3;
-  --ui-hover: #faf2ea;
-  --ui-border: #eedfd4;
-  --ui-outline: #baa08d;
-  --ui-glow: #f8ede3;
-  --ui-shadow: #5c382626;
-  --paper: #fdfaf5;
-  --line: #f0e8dd;
-}
-[data-theme="educacao-fisica-abi"] {
-  --course-accent: #f3d49c;
-  --course-border: #c4a58a;
-  --banner-image: url("../assets/educacao-fisica-abi.svg?v=1");
-  --banner-color: linear-gradient(108deg, #36271e, #5c3826 66%, #84563d);
-}
-.planner-banner[data-theme="educacao-fisica-abi"] .course-nav :is(a, button) {
-  background: #674632; border-color: #c4a58a;
-}
-.planner-banner[data-theme="educacao-fisica-abi"] .course-nav :is(a, button):hover { background: #815c45; }
-.planner-banner[data-theme="educacao-fisica-abi"] .course-nav :is(a, button):focus-visible { outline-color: #f3d49c; }
-.planner-banner[data-theme="educacao-fisica-abi"] .course-nav span { background: #f3d49c; color: #5c3826; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="educacao-fisica-abi"] {
-    background: linear-gradient(90deg, #36271efa 12%, #36271ec9 60%, transparent 100%),
-      var(--banner-image) calc(100% + 24px) calc(50% + 19px) / auto 101% no-repeat, var(--banner-color);
-  }
-}
-@media (max-width: 350px) {
-  .planner-banner[data-theme="educacao-fisica-abi"] {
-    background-position: 0 0, calc(100% + 51px) calc(50% + 21px), 0 0;
-  }
-}
-
-body[data-theme="smd-diurno"] {
-  --ui-accent: #5d4683;
-  --ui-title: #3c2e62;
-  --ui-muted-accent: #665982;
-  --ui-soft: #f0eaf7;
-  --ui-hover: #f6effa;
-  --ui-border: #e9dff1;
-  --ui-outline: #ac9ec9;
-  --ui-glow: #f2ecf8;
-  --ui-shadow: #45337626;
-  --paper: #fdfaff;
-  --line: #f0eaf6;
-}
-[data-theme="smd-diurno"] {
-  --course-accent: #f2bba5;
-  --course-border: #baabdc;
-  --banner-image: url("../assets/smd-diurno.svg?v=1");
-  --banner-color: linear-gradient(108deg, #2b234a, #513b71 66%, #6f507e);
-}
-.planner-banner[data-theme="smd-diurno"] .course-nav :is(a, button) {
-  background: #493763; border-color: #baabdc;
-}
-.planner-banner[data-theme="smd-diurno"] .course-nav :is(a, button):hover { background: #654c81; }
-.planner-banner[data-theme="smd-diurno"] .course-nav :is(a, button):focus-visible { outline-color: #f2bba5; }
-.planner-banner[data-theme="smd-diurno"] .course-nav span { background: #f2bba5; color: #3c2e62; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="smd-diurno"] {
-    background: linear-gradient(90deg, #2b234afa 12%, #2b234ac9 60%, transparent 100%),
-      var(--banner-image) calc(100% + 26px) calc(50% + 20px) / auto 101% no-repeat, var(--banner-color);
-  }
-}
-@media (max-width: 350px) {
-  .planner-banner[data-theme="smd-diurno"] {
-    background-position: 0 0, calc(100% + 55px) calc(50% + 24px), 0 0;
-  }
-}
-
-body[data-theme="smd-noturno"] {
-  --ui-accent: #306c71;
-  --ui-title: #234a52;
-  --ui-muted-accent: #4f6f74;
-  --ui-soft: #e6f0ef;
-  --ui-hover: #eef6f5;
-  --ui-border: #dbe9e7;
-  --ui-outline: #8caeb3;
-  --ui-glow: #edf5f5;
-  --ui-shadow: #214a5526;
-  --paper: #f9fcfc;
-  --line: #e9f1f1;
-}
-[data-theme="smd-noturno"] {
-  --course-accent: #b3e4d0;
-  --course-border: #80bdbb;
-  --banner-image: url("../assets/smd-noturno.svg?v=1");
-  --banner-color: linear-gradient(108deg, #1e2b40, #234850 66%, #345b62);
-}
-.planner-banner[data-theme="smd-noturno"] .course-nav :is(a, button) {
-  background: #264750; border-color: #80bdbb;
-}
-.planner-banner[data-theme="smd-noturno"] .course-nav :is(a, button):hover { background: #386169; }
-.planner-banner[data-theme="smd-noturno"] .course-nav :is(a, button):focus-visible { outline-color: #b3e4d0; }
-.planner-banner[data-theme="smd-noturno"] .course-nav span { background: #b3e4d0; color: #234a52; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="smd-noturno"] {
-    background: linear-gradient(90deg, #1e2b40fa 12%, #1e2b40c9 60%, transparent 100%),
-      var(--banner-image) calc(100% + 26px) calc(50% + 20px) / auto 101% no-repeat, var(--banner-color);
-  }
-}
-@media (max-width: 350px) {
-  .planner-banner[data-theme="smd-noturno"] {
-    background-position: 0 0, calc(100% + 55px) calc(50% + 24px), 0 0;
-  }
-}
-
-body[data-theme="danca-licenciatura"] {
-  --ui-accent: #86564c;
-  --ui-title: #603b35;
-  --ui-muted-accent: #79574f;
-  --ui-soft: #f5e9e2;
-  --ui-hover: #fbf0e9;
-  --ui-border: #efdfd6;
-  --ui-outline: #bb978b;
-  --ui-glow: #faebe3;
-  --ui-shadow: #603b3526;
-  --paper: #fdf9f6;
-  --line: #f2e9e3;
-}
-[data-theme="danca-licenciatura"] {
-  --course-accent: #f3c59f;
-  --course-border: #c3a08d;
-  --banner-image: url("../assets/danca-licenciatura.svg?v=1");
-  --banner-color: linear-gradient(108deg, #392731, #66423f 66%, #8d5d50);
-}
-.planner-banner[data-theme="danca-licenciatura"] .course-nav :is(a, button) {
-  background: #67443f; border-color: #c3a08d;
-}
-.planner-banner[data-theme="danca-licenciatura"] .course-nav :is(a, button):hover { background: #825952; }
-.planner-banner[data-theme="danca-licenciatura"] .course-nav :is(a, button):focus-visible { outline-color: #f3c59f; }
-.planner-banner[data-theme="danca-licenciatura"] .course-nav span { background: #f3c59f; color: #603b35; }
-@media (max-width: 680px) {
-  .planner-banner[data-theme="danca-licenciatura"] {
-    background: linear-gradient(90deg, #392731fa 12%, #392731c9 60%, transparent 100%),
-      var(--banner-image) calc(100% + 26px) calc(50% + 20px) / auto 101% no-repeat, var(--banner-color);
-  }
-}
-@media (max-width: 350px) {
-  .planner-banner[data-theme="danca-licenciatura"] {
-    background-position: 0 0, calc(100% + 55px) calc(50% + 24px), 0 0;
-  }
+  .planner-banner { --shade: 22%; --clear: 89%; padding: 8px 0 17px; }
+  .course-nav { margin-bottom: 6px; gap: 14px; }
+  .course-nav > * { min-height: 44px; }
+  #planner-title { font-size: 1.625rem; max-width: 70%; }
+  #planner-eyebrow { font-size: .81rem; }
+  .metrics { grid-template-columns: 1fr 1.2fr .84fr; padding-block: 12px; }
+  .metric { padding: 0 12px; }
+  .metric:nth-child(2) { border: 0; padding-left: 0; }
+  .metric:last-child { padding-right: 0; }
+  .metric > span { font-size: .75rem; }
+  .metric strong { font-size: 1.15rem; }
+  .overall {
+    grid-template-columns: auto 1fr auto;
+    grid-column: 1/-1;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 10px;
+  }
+  .overall .bar { grid-area: 1/2; }
+  .overall strong { font-size: 1rem; }
+  .toolbar-actions { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 10px 0 9px; }
+  .plan-buttons { grid-area: 2/1/3/-1; gap: 6px; }
+  .plan-buttons button, .semester-actions button, #reset { font-size: .825rem; min-height: 44px; }
+  .grid-nav button, #subject-search button, .grid-help summary { width: 44px; min-height: 44px; }
+  .grid-heading h2 { font-size: 1.125rem; }
+  .help { top: 54px; }
+  .grid { --gap: 10px; }
+  .term { flex-basis: calc((100% - 2 * var(--gap)) / 3); }
+  .term-title { margin-bottom: 8px; }
+  .course:not(.continuous) { min-height: 76px; margin-bottom: 8px; padding: 9px 10px; gap: 7px; }
+  .panel { inset: auto 12px 12px; padding: 12px 16px 16px; width: auto; max-height: 70vh; font-size: 1rem; }
+  .close { top: -10px; margin: -6px -8px 0 0; }
+  #detail h3 { font-size: 1.16rem; padding-top: 4px; }
+}
+@media (max-width: 600px) {
+  .term { flex-basis: calc((100% - var(--gap)) / 2); }
+  .course-nav { gap: 11px; }
+  .course-nav > * { font-size: .76rem; gap: 5px; }
+  .course-nav button { padding: 4px 7px; }
+  .course-nav .icon { width: 15px; }
+  #planner-title { font-size: clamp(1.36rem, 6vw, 1.65rem); }
+  #planner-eyebrow { margin-top: 7px; font-size: .75rem; }
+  #planner-banner { --art-size: 93%; --art-x: calc(100% + 24px); --art-y: bottom; --clear: 95%; --shade: 35%; }
+  #planner-banner:is([data-theme=computacao],[data-theme=producao],[data-theme=mecanica]) { --art-size: 111%; --art-y: center; --art-x: calc(100% + 40px); }
+  #planner-banner[data-theme=eletrica] { --art-x: calc(100% + 35px); }
+  .metric { padding-inline: 9px; }
+  .overall { padding-inline: 0; }
+  .metric > span { font-size: .7rem; }
+  .metric em { font-size: .77rem; }
+  .metric strong { font-size: 1.08rem; }
+  .plan-buttons button, #reset { padding-inline: 10px; font-size: .79rem; }
+  #reset { margin-left: auto; }
+  #subject-search { display: grid; grid-template-columns: 1fr repeat(3, auto); gap: 4px; }
+  #subject-query { width: 100%; padding-inline: 8px; }
+  #match-count { grid-area: 2/1/3/-1; padding: 0; }
+  .term-title { min-height: 38px; padding: 8px; }
+  .term-title h2 { font-size: .8125rem; }
+  .term-title span, .meta { font-size: .7rem; }
+  .name { font-size: .84rem; }
+}
+@media (max-width: 370px) {
+  .grid-nav { gap: 1px; }
+  .grid-nav button, .grid-help summary { width: 38px; }
+  .grid-heading h2 { font-size: 1rem; }
+  .term { flex-basis: 77%; }
+  .plan-buttons button, #reset { padding-inline: 6px; }
+  .metric { padding-inline: 6px; }
+  .metric > span { font-size: .65rem; }
+  .course-nav { gap: 8px; }
+  .course-nav > * { font-size: .7rem; }
+  .course-nav button { padding-inline: 4px; }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes unlocked {
+    from { background-color: #fff5dd; border-color: #e7bb77; }
+  }
+  @keyframes pending {
+    50% { box-shadow: 0 0 0 3px #d47474; }
+  }
+  .panel.open, .help, #course-prompt[open] { animation: appear .2s var(--ease); }
+  .course.fade-to-blue { animation: unlocked .27s ease; }
+  .course.needs-attention { animation: pending .7s ease 3; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Detalhes das pranchas de engenharia</title>
+  <style>svg > g {display: none} svg > g:target {display: inline}</style>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path stroke="#accada" d="M0 6 6 0"/>
+    </pattern>
+    <g id="pacote">
+      <path d="m0 0 20-10L40 0v21L20 31 0 21ZM0 0l20 10L40 0M20 10v21M10-5l20 10v8"/>
+    </g>
+    <g id="onda">
+      <path d="M-45 100c52 0 61-49 103-49s60 98 104 98 61-98 104-98 60 98 104 98 52-49 100-49h80"/>
+    </g>
+    <g id="curva">
+      <path d="M-2 66C49 93 65 41 146 52s73 74 161 36 98-102 235-67"/>
+    </g>
+    <g id="turbina">
+      <path d="M0 0-3 93h6ZM0-3q-5-15 0-60Q5-17 0-3ZM3 1q17 4 51 31Q14 13 3 1Zm-6 0q-17 4-51 31Q-14 13-3 1Z"/>
+      <circle r="3"/>
+    </g>
+    <g id="anel">
+      <path d="M0 0l22-13 22 13v26L22 39 0 26ZM5 3l17-10m17 10v20M5 23l17 10"/>
+    </g>
+    <path id="mar" d="M0 144q19 6 38 0t38 0 38 0 38 0 38 0 38 0 38 0 38 0 38 0 38 0 38 0 38 0 38 0 38 0 38 0"/>
+  </defs>
+  <!-- Trilhas da placa -->
+  <g id="computacao" stroke="#5ac2ee">
+    <path d="M5 8h167l44 44h74l37 37h200M66 80h141l21-21h56l38 38h205M45 87h165l20-20h47l38 38h210M95 136h112l27-27h27l29 29h119l24-24h100M8 157h189l23-23h37l26 26h188M22 165h180l23-23h27l27 27h198M248 0l42 42h40l22 22h176M290 0l18 18h48l30 30h141"/>
+    <path d="M245 90h25l31 31h85M316 200l-19-19h-57M415 0v15l18 18h101M128 63h49l13-13h19M121 118h39l17-17h29" stroke-width="1.6"/>
+    <g fill="#5ac2ee"><circle cx="245" cy="90" r="3"/><circle cx="240" cy="181" r="3"/><circle cx="386" cy="121" r="3"/><circle cx="206" cy="101" r="3"/><circle cx="128" cy="63" r="3"/><circle cx="95" cy="136" r="3"/></g>
+  </g>
+  <!-- Vista axonométrica da esteira -->
+  <g id="producao" stroke="#96d2ff">
+    <path d="m72 200 285-142 169 84M72 191 357 49l169 84M22 160 306 18l207 103M128 200l76-38v38m84-81v50l23-11v-50m77-33v54l25 13V86"/>
+    <path d="m54 149 51 25m-33-34 51 25m-33-34 51 25m-33-34 51 25m-33-34 51 25m-33-34 51 25m-33-34 51 25m-33-34 51 25m-33-34 51 25m-33-34 51 25m-33-34 51 25m-33-34 51 25m-33-34 51 25m-33-34 51 25m-33-34 51 25"/>
+    <use xlink:href="#pacote" x="127" y="88"/><use xlink:href="#pacote" x="196" y="53"/><use xlink:href="#pacote" x="269" y="17"/>
+    <path d="M124 24h200M189 13v145m80-158v117M32 2l397 198" stroke-dasharray="3 6"/>
+  </g>
+  <!-- Corte de eixo escalonado -->
+  <g id="mecanica" stroke="#a9c9dc">
+    <path d="M93 100V77h106V65h35V41h29v23h92v13h62v23m-324 0v23h106v12h35v24h29v-23h92v-13h62v-23M192 77v46m7-46v46m35-58v70m29-71v72m92-59v46M367 77v46m38-46v46"/>
+    <path d="M199 65h35V41h29v23h92v13h62v18H199ZM93 105h106v18H93Z" fill="url(#hatch)"/>
+    <path d="M21 100H529M248 14v174M57 42h375M85 159h370" stroke-dasharray="9 5 1 5"/>
+    <path d="M93 69V22m6 9-6-3 6-3m-6 3h262m-6 3 6-3-6-3m6-3v38m-92 89v38m-64-46v46m-6-6h76"/>
+  </g>
+  <g id="eletrica" stroke="#ffd284">
+    <path d="M0 100h540M58 0v200M162 0v200M266 0v200M370 0v200M474 0v200" stroke-dasharray="3 5" opacity=".6"/>
+    <use xlink:href="#onda" transform="translate(0 -10)"/>
+    <use xlink:href="#onda" transform="translate(69 -10)" opacity=".64"/>
+    <use xlink:href="#onda" transform="translate(138 -10)" opacity=".44"/>
+    <circle cx="266" cy="41" r="3" fill="#ffd284"/>
+    <circle cx="162" cy="139" r="3" fill="#ffd284"/>
+  </g>
+  <!-- Células vegetais, em corte -->
+  <g id="alimentos" stroke="#f8ce96">
+    <circle cx="295" cy="108" r="76" stroke-dasharray="2 6"/>
+    <circle cx="295" cy="108" r="67"/>
+    <path d="M342 61l35-35h162m-197 129 24 24h163M118 71h93m-18-5v10m184 96v13"/>
+    <path d="m234 80 27-18 28 14 1 28-39 12-22-19m61 7 31 18 31-26-4-26-33-13-26 19m-38 40 12 32 28 3 30-29 14 32m-44-3 12 23m-39-26-3 17m90-69 11 11m-47-50 3-10m-57 15 3-12"/>
+    <path d="M275 84q-5 20-19 15t-3-16 22 1M313 70c32-2 31 27 6 34s-29-32-6-34M269 124c4-15 36-7 25 9s-28 8-25-9Z" opacity=".6"/>
+  </g>
+  <g id="ambiental" stroke="#82e2be">
+    <use xlink:href="#curva" y="-43"/><use xlink:href="#curva" y="-31"/><use xlink:href="#curva" y="-18"/>
+    <use xlink:href="#curva"/><use xlink:href="#curva" y="16"/><use xlink:href="#curva" y="31"/>
+    <use xlink:href="#curva" y="49"/><use xlink:href="#curva" y="65"/><use xlink:href="#curva" y="81"/>
+    <use xlink:href="#curva" y="94"/><use xlink:href="#curva" y="108"/><use xlink:href="#curva" y="128"/>
+    <path d="M286 0c5 44-49 42-51 80s-23 52-68 53-71 39-80 73M238 69c16-34-28-40-22-78" stroke-width="4"/>
+  </g>
+  <g id="civil" stroke="#f7cf8a">
+    <path d="M22 138h485m-423 0V92h15V77h16v15h16v46m0-47h25V48h30v90m0-36h28V81h38v57m0-9h29V66h33v72m13 0v-23h17V86h45v52m-30 0V86m15 0v52m-158-26h35m-35-9h35m-35-9h35M162 50v85m9-85v85m9-85v85"/>
+    <path d="M30 147h467M137 48h290M298 0v183M59 172h380" stroke-dasharray="6 4"/>
+    <path d="M218 42h104l-29-22-44 22m37 94V43l8-27 13 27v93m-21-84 21 22-21 22 21 22-21 18m-46-94v21m-3 0q3 6 6 0"/>
+  </g>
+  <g id="renovaveis" stroke="#e0cfed">
+    <path d="M0 191q125-81 216-53t172-2 152-9v73H0" fill="#8a80ae" stroke="none" opacity=".4"/>
+    <path d="M0 191q125-81 216-53t172-2 152-9"/>
+    <use xlink:href="#turbina" transform="translate(158 72) scale(.59)"/>
+    <use xlink:href="#turbina" transform="translate(261 99) scale(.54)"/>
+    <use xlink:href="#turbina" transform="translate(375 52) scale(.93)"/>
+    <path d="M111 85h82m32 0h44m-96-20h113M64 95h96m183 7h164" stroke="#ffca87"/>
+  </g>
+  <g id="telecom" stroke="#eda9bb">
+    <path d="M141 172Q261-31 486 42M62 200Q311-1 540 70M104 154Q251-19 523 90" stroke-dasharray="4 5"/>
+    <g transform="translate(281 53) rotate(-23)">
+      <path d="M-13-15h26v30h-26Zm-6 10h-62v21h62Zm38 0h62v21H19Zm-31 5h-7m31 0h7m-38 6h-62m100 0h62m-81 10v10m-8 0h16m-73-31v21m15-21v21m15-21v21m70-21v21m15-21v21m15-21v21"/>
+      <path d="M-15 26q15 23 30 0M-13 47q13 13 26 0m-34 8q21 22 42 0m-29 8 17 48" />
+    </g>
+  </g>
+  <g id="metalurgica" stroke="#ffb07b">
+    <path d="M0 177 529 71M11 195 502 94M7 154 492 59M65 197l459-95m-467 49 379-79M87 187l280-61"/>
+    <path d="M188 89q67-26 220 27-126-82-170-72M315 12q44 16 97 91-16-61-44-86m64 87 29-93M51 110q105-59 237-26" stroke-dasharray="10 8 2 7"/>
+    <g fill="#ffb07b"><circle cx="265" cy="77" r="2"/><circle cx="369" cy="53" r="3"/><circle cx="266" cy="49" r="1"/><circle cx="316" cy="73" r="3"/></g>
+  </g>
+  <g id="quimica" stroke="#9cddcd">
+    <use xlink:href="#anel" x="101" y="110"/><use xlink:href="#anel" x="211" y="55"/>
+    <use xlink:href="#anel" x="321" y="93"/><use xlink:href="#anel" x="365" y="93"/>
+    <path d="m145 110 28-17 38-12m44-26 23 14v24l21 12 22-12m-88-51V13m110 67V43l27-15m5 91 22 13 22-13 23 12m-89 1v29m-220-12v26m88-94-39 53m260-3 23-12 44 23"/>
+    <circle cx="278" cy="69" r="5"/><circle cx="343" cy="43" r="5"/><circle cx="173" cy="93" r="5"/>
+    <circle cx="343" cy="161" r="4"/><circle cx="431" cy="131" r="5"/>
+  </g>
+  <g id="pesca" stroke="#a1dbde">
+    <path d="M142 140l-20-23h151l-14 23m-97-23V93h55v24m-58-24h64M191 93V43l-37 28 37-18 61 59m-61-69 73 39h63l43 58m-106-58 18 58m45-58-17 58m-119-32h24m-39-13v21M35 150h445"/>
+    <use xlink:href="#mar"/><use xlink:href="#mar" y="17"/><use xlink:href="#mar" y="27"/>
+  </g>
+</svg>

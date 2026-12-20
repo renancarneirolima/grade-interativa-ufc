@@ -1,10 +1,12 @@
 # Grade Interativa UFC
 
-Planejador de disciplinas da Universidade Federal do Ceará. Disponível para Engenharia de Computação, Engenharia de Produção, Engenharia Mecânica, Engenharia Elétrica, Engenharia de Alimentos, Engenharia Ambiental e Sanitária, Engenharia Civil, Engenharia de Energias Renováveis, Engenharia de Telecomunicações, Engenharia Metalúrgica, Engenharia Química, Biotecnologia e Ciência da Computação em Fortaleza.
+Planejador de disciplinas com 74 matrizes da Universidade Federal do Ceará. Cada curso tem arte e paleta próprias. As cores que indicam conclusão, bloqueio e alertas seguem o mesmo padrão em toda a grade.
 
-Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências. Na tela inicial você encontra seu curso e os demais cursos. Use **Pesquisar curso** para buscar pelo nome, com ou sem acentos. Ao explorar outro, use **Definir como meu curso** se quiser fixá-lo.
+Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências.
 
-Os cartões de cursos e seus cabeçalhos compartilham a mesma arte e paleta: Computação (circuitos em azul), Produção (linha de produção em azul industrial), Mecânica (grafite e aço), Elétrica (azul-marinho e âmbar), Alimentos (maçã em terracota), Ambiental e Sanitária (tratamento de água em verde-petróleo), Civil (ponte estaiada em tons de cobre), Energias Renováveis (eólicas e painel solar ao entardecer), Telecomunicações (antena parabólica em vinho e coral), Metalúrgica (laminação e aço em brasa em grafite quente), Química (coluna de destilação em jade e ameixa), Biotecnologia (microscópio em violeta e dourado) e Ciência da Computação (árvore de algoritmos em verde e grafite). A paleta acompanha os botões, semestres e fichas da grade de cada curso. As cores de conclusão, bloqueio e alerta não dependem do curso.
+- No catálogo, alterne entre cartões e lista. Use **Pesquisar curso** para buscar pelo nome, com ou sem acentos. Para fixar um curso, abra a grade e selecione **Definir como meu curso**.
+- Pressione `/` para pesquisar na tela atual. Na grade, busque pelo nome ou código da disciplina, use as setas da busca para percorrer os resultados e pressione `Enter` no campo para abrir a ficha. Use `Esc` para voltar.
+- Em **Optativas**, use **Voltar ao catálogo** para retornar à lista com a busca preservada.
 
 Preferência e planejamento são salvos neste navegador, com um plano separado por curso. O planejador lê os dados antigos quando necessário.
 
@@ -23,6 +25,10 @@ Fonte de Elétrica: [PPC vigente de Fortaleza](https://ccee.ufc.br/pt/ppc-do-cur
 Fonte de Alimentos: [PPC de 2026, Quadros 4.5–4.8](https://www.si3.ufc.br/sigaa/verProducao?idProducao=4026741&key=3cce86a98c6823c5f157a2d54edb8252#page=61) e [catálogo do SIGAA](https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?id=657424&lc=pt_BR). O planejador usa o [currículo 2027.1](https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=795568790&lc=pt_BR). Quem permanece no [ED206](https://si3.ufc.br/sigaa/public/curriculo/embed/view.jsf?idCurriculo=33186100&lc=pt_BR) deve seguir essa estrutura anterior; o PPC prevê migração apenas após análise individual. Das 3.868 h, 3.204 h são disciplinas obrigatórias, estágio e projeto/TCC (já com 176 h de extensão); as demais são 120 h complementares, 224 h de ações de extensão e 320 h de optativas (até 64 h livres). Os Quadros 4.7 e 4.8 detalham a divisão das horas e os pré-requisitos das optativas. Para Instalações Industriais, valem os dois pré-requisitos listados no SIGAA e no Quadro 4.2: Operações Unitárias I e Desenho Técnico. Em Fundamentos de Físico-Química, o SIGAA confirma Cálculo Fundamental I além de Química Geral. A ficha de estágio detalha 180 h de prática; Desenho Técnico tem 32 h de aula e 32 h de prática, conforme o Quadro 4.2 e o ementário. As cargas totais não mudam.
 
 Autor: Renan Lima
+
+### Recursos da interface
+
+A fonte [Manrope](https://github.com/googlefonts/manrope) é servida localmente sob a [SIL Open Font License 1.1](assets/fonts/OFL.txt). A barra de progresso adapta o [Progress do SmoothUI](https://github.com/educlopez/smoothui/blob/c3f0c815a544cec5a99938a8e4d9931883ec9fe6/packages/smoothui/components/progress/progress.radix.tsx) para HTML, CSS e JavaScript nativos sob a [licença MIT](assets/SmoothUI-LICENSE.txt).
 
 ### Testes
 

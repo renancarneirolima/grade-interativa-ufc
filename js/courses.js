@@ -2075,6 +2075,10 @@
     }
   }
 
+  function courseInfo(course) {
+    return `${course.initialSemesters ?? 10} semestres · ${course.totalMinimum.toLocaleString("pt-BR")} h`;
+  }
+
   function card(course) {
     const link = document.createElement("a");
     link.className = "course-choice";
@@ -2087,11 +2091,18 @@
     }
     const title = document.createElement("strong");
     setBannerTitle(title, course.name);
+    const footer = document.createElement("span");
+    footer.className = "course-info";
+    link.setAttribute("aria-label", course.name);
+    footer.id = `info-${course.id}`;
+    link.setAttribute("aria-describedby", footer.id);
+    footer.textContent = courseInfo(course);
     const action = document.createElement("span");
     action.className = "course-arrow";
     action.setAttribute("aria-hidden", "true");
-    action.textContent = "→";
-    link.append(title, action);
+    action.innerHTML = '<svg class="icon"><use href="#arrow-icon"/></svg>';
+    footer.append(action);
+    link.append(title, footer);
     return link;
   }
 
@@ -2106,6 +2117,7 @@
     const input = document.querySelector("#course-search-input");
     const clear = document.querySelector("#course-search-clear");
     const status = document.querySelector("#course-search-status");
+    const countLabel = document.querySelector("#course-count");
     const normalize = (value) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
     const searchText = (course) => normalize([course.name, ...(course.searchAliases ?? [])].join(" "));
     const entries = catalog.filter((course) => course !== preferred).map((course) => ({
@@ -2114,6 +2126,15 @@
     }));
     const preferredText = preferred ? searchText(preferred) : "";
     explore.append(...entries.map(({ link }) => link));
+    countLabel.textContent = entries.length;
+
+    const views = document.querySelectorAll(".views button");
+    for (const button of views) {
+      button.addEventListener("click", () => {
+        explore.classList.toggle("list", button.dataset.view === "list");
+        for (const view of views) view.setAttribute("aria-pressed", String(view === button));
+      });
+    }
 
     function filterCourses() {
       clear.hidden = input.value.length === 0;
@@ -2124,6 +2145,8 @@
         link.hidden = !matches(text);
         if (!link.hidden) count++;
       }
+      countLabel.textContent = count;
+      status.classList.toggle("no-results", !count);
       if (!tokens.length) {
         status.textContent = "";
       } else {
@@ -2138,7 +2161,8 @@
     function setSearchOpen(open) {
       search.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.querySelector("span").textContent = open ? "Fechar busca" : "Pesquisar curso";
+      toggle.setAttribute("aria-label", open ? "Fechar busca" : "Pesquisar curso");
+      toggle.querySelector("use").setAttribute("href", open ? "#close-icon" : "#search-icon");
       if (open) input.focus();
       else {
         input.value = "";
@@ -2147,6 +2171,12 @@
       }
     }
     toggle.addEventListener("click", () => setSearchOpen(search.hidden));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && event.target !== input) {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+    });
     input.addEventListener("input", filterCourses);
     input.addEventListener("search", filterCourses);
     clear.addEventListener("click", () => {
@@ -2165,6 +2195,7 @@
     document.title = `Grade Interativa · ${selected.name} UFC`;
     document.body.dataset.courseTheme = selected.id;
     document.querySelector("#planner-banner").dataset.theme = selected.id;
+    document.querySelector("#planner-eyebrow").append(` · ${courseInfo(selected)}`);
     setBannerTitle(document.querySelector("#planner-title"), selected.name);
     if (selected.source) {
       const source = document.createElement("a");
@@ -2204,6 +2235,7 @@
       // Mark an unanswered first visit before rendering creates the old planner keys.
       set(promptKey, "started");
       const dialog = document.querySelector("#course-prompt");
+      dialog.querySelector(".prompt-art").dataset.theme = selected.id;
       document.querySelector("#course-prompt-title").textContent =
         `Seu curso é ${selected.name}?`;
       function answer(yes) {

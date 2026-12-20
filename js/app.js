@@ -506,6 +506,14 @@ function touchDropTarget(touch) {
   }
   return null;
 }
+// SmoothUI Progress (MIT), indicador determinado adaptado ao DOM nativo.
+// Ver assets/SmoothUI-LICENSE.txt. A porcentagem da grade já vem do plano.
+function updateBar(track, percent, description) {
+  track.setAttribute("aria-valuenow", percent);
+  track.setAttribute("aria-valuetext", description);
+  track.firstElementChild.style.transform = `translateX(${percent - 100}%)`;
+}
+
 function courseButton(c) {
   const continuous = c[3] === "continuous",
     s = state(c),
@@ -530,6 +538,16 @@ function courseButton(c) {
     (pendingPrereqIds.has(c[0]) ? " pending-prereq" : "");
   b.dataset.courseId = c[0];
   b.innerHTML = `<span class="name">${displayCourseName(c[2])}</span>${issue ? `<span class="order-warning">⚠ ${issue} fora de ordem</span>` : ""}<span class="meta"><span>${continuous ? "" : `${c[5]} h`}</span><span class="tag">${progress}</span></span>`;
+  if (continuous) {
+    const track = document.createElement("span");
+    track.className = "bar";
+    track.setAttribute("aria-hidden", "true");
+    const fill = document.createElement("i");
+    const ratio = c[5] ? Math.min(1, continuousProgress(c[0]) / c[5]) : 0;
+    fill.style.transform = `translateX(${(ratio - 1) * 100}%)`;
+    track.append(fill);
+    b.append(track);
+  }
   if (!continuous) {
     b.draggable = true;
     b.ondragstart = (e) => {
@@ -585,7 +603,7 @@ function courseButton(c) {
       }
       if (!touchDragStarted) return;
       e.preventDefault();
-      touchDragPoint = { x: touch.clientX, y: touch.clientY };
+      touchDragPoint = { clientX: touch.clientX, clientY: touch.clientY };
       moveTouchCard(touch);
       touchDropTarget(touch);
       updateTouchAutoScroll(touch);
@@ -664,7 +682,7 @@ function render() {
       .querySelector("main")
       .insertBefore(parallel, document.querySelector(".foot"));
   }
-  parallel.innerHTML = '<div class="parallel-cards"></div>';
+  parallel.innerHTML = '<h2>Atividades e extensão</h2><div class="parallel-cards"></div>';
   courses
     .filter((c) => c[3] === "continuous")
     .sort((a, b) => continuousOrder(a) - continuousOrder(b))
@@ -726,33 +744,36 @@ function render() {
       : "Falta concluir uma ênfase. Acompanhe em Optativas.";
   }
   document.querySelector("#available").textContent = available;
-  document.querySelector("#fill").style.width = pct + "%";
+  updateBar(document.querySelector(".overall .bar"), pct,
+    `${pct.toLocaleString("pt-BR")}% · ${countedHours} de ${config.totalMinimum} h curriculares`);
   document.querySelector("#remove-semester").hidden = semesterCount <= initialSemesters;
   document.querySelector("#add-semester").disabled = semesterCount >= 18;
   document.querySelector("#semester-limit-warning").textContent = semesterCount > officialMaximumSemesters
     ? `A matriz da UFC prevê até ${officialMaximumSemesters} semestres. Os extras servem só para simulação.`
     : "";
+  refreshNavigation();
 }
 function flashPrereqs(course) {
-  pendingPrereqs(course)
-    .forEach((id) => {
-      const card = document.querySelector(`[data-course-id="${id}"]`);
-      if (!card) return;
-      card.classList.remove("needs-attention", "was-locked");
-      if (["locked", "inconsistent"].includes(state(byId[id]))) card.classList.add("was-locked");
-      void card.offsetWidth;
-      card.classList.add("needs-attention");
-      setTimeout(
-        () => card.classList.remove("needs-attention", "was-locked"),
-        2106,
-      );
-    });
-  document
-    .querySelector("#grid")
-    .scrollIntoView({
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "nearest",
-    });
+  let firstCard;
+  pendingPrereqs(course).forEach((id) => {
+    const card = document.querySelector(`[data-course-id="${id}"]`);
+    if (!card) return;
+    firstCard ??= card;
+    card.classList.remove("needs-attention", "was-locked");
+    if (["locked", "inconsistent"].includes(state(byId[id]))) card.classList.add("was-locked");
+    void card.offsetWidth;
+    card.classList.add("needs-attention");
+    setTimeout(
+      () => card.classList.remove("needs-attention", "was-locked"),
+      2106,
+    );
+  });
+  const target = firstCard || document.querySelector("#detail .valid-hours, #detail ul") || document.querySelector("#detail h3");
+  target.scrollIntoView({
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start",
+    inline: "nearest",
+  });
 }
 function hoursDetails(id, total) {
   const values = config.hoursById?.[id];
@@ -770,8 +791,14 @@ function hoursDetails(id, total) {
       ? '<p class="hours-unavailable">Detalhamento da matriz anterior.</p>' : "");
 }
 let panelReturnTarget = null;
-function focusPanelHeading() {
+function focusPanelHeading(code) {
   const panel = document.querySelector("#panel"), heading = panel.querySelector("h3");
+  if (code) {
+    const label = document.createElement("div");
+    label.className = "subject-code";
+    label.textContent = code;
+    heading.before(label);
+  }
   panel.classList.add("open");
   panel.scrollTop = 0;
   if (heading) {
@@ -853,15 +880,18 @@ function open(c) {
     alternate = config.enrolmentAlternatives?.[c[0]];
   const moveSection = `<details class="move-course"><summary>Mover de semestre</summary><label class="semester-select" for="move-semester">Novo semestre</label><select id="move-semester">${semesterOptions(c[3], electiveSemesterMinimum(c[0]))}</select><button id="move-course">Mover disciplina</button></details>`;
   const guidanceSection = guidance ? `<p><strong>Regra da UFC:</strong> ${guidance[0]} <a href="${guidance[1]}" target="_blank" rel="noopener">${guidance[2] ?? "Manual oficial"}</a>.</p>` : "";
-  const hoursSection = minimum ? `<p><strong>Horas válidas:</strong> ${academicHoursBefore(c[0]).toLocaleString("pt-BR")} / ${minimum.toLocaleString("pt-BR")} h.</p>` : "";
+  const hoursSection = minimum ? `<p class="valid-hours"><strong>Horas válidas:</strong> ${academicHoursBefore(c[0]).toLocaleString("pt-BR")} / ${minimum.toLocaleString("pt-BR")} h.</p>` : "";
   const enrolmentSection = alternate && !validCompletion(alternate)
     ? `<p><label><input type="checkbox" id="stage-enrolled" ${enrolled.has(alternate) ? "checked" : ""}> Já estou matriculado em Estágio Supervisionado</label></p>` : "";
   const historical = isHistorical(c[0]);
   const inconsistent = state(c) === "inconsistent";
   const can = state(c) !== "locked";
+  const action = done.has(c[0]) ? "Marcar como não concluída"
+    : can ? "Marcar como concluída"
+    : pendingPrereqs(c).length ? "Destacar pré-requisitos" : "Ver horas válidas";
   document.querySelector("#detail").innerHTML =
-    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${requirementSections(c)}${electiveTrackLabel(c[0])}${electiveRequirementsUnknown(c[0]) ? `<p>${escapeHTML(electiveRequirementNotice(c[0]))}</p>` : ""}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa da matriz anterior. Só conta se a equivalência for confirmada.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">Conclusão salva, mas só conta e libera disciplinas após cumprir os pré-requisitos.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${done.has(c[0]) ? "Marcar como não concluída" : "Marcar como concluída"}</button>`;
-  focusPanelHeading();
+    `<h3>${displayCourseName(c[2])}</h3>${hoursDetails(c[0], c[5])}${moveSection}${c[7] ? `<p><strong>Regra:</strong> ${c[7]}</p>` : ""}${requirementSections(c)}${electiveTrackLabel(c[0])}${electiveRequirementsUnknown(c[0]) ? `<p>${escapeHTML(electiveRequirementNotice(c[0]))}</p>` : ""}${guidanceSection}${hoursSection}${enrolmentSection}${historical ? '<p class="free-hours-warning">Optativa da matriz anterior. Só conta se a equivalência for confirmada.</p>' : ""}${inconsistent ? '<p class="free-hours-warning">Conclusão salva, mas só conta e libera disciplinas após cumprir os pré-requisitos.</p>' : ""}<button id="toggle" class="${!can && !done.has(c[0]) ? "locked-action" : ""}">${action}</button>`;
+  focusPanelHeading(c[1]);
   document.querySelector("#move-course").onclick = () => {
     const target = Number(document.querySelector("#move-semester").value);
     savePlan(() => {
@@ -929,7 +959,8 @@ function placeOptative(choice, warning = "") {
     : "";
   document.querySelector("#detail").innerHTML =
     `<h3>${displayCourseName(choice.name)}</h3>${hoursDetails(choice.id, choice.hours)}${requirementSections(optativeCourse(choice))}${electiveTrackLabel(choice.id)}${electiveRequirementsUnknown(choice.id) ? `<p>${escapeHTML(electiveRequirementNotice(choice.id))}</p>` : ""}${groupNote}${manualForm}${warning ? `<p class="free-hours-warning" role="status">${warning}</p>` : ""}<label class="semester-select" for="optative-semester">Semestre</label><select id="optative-semester">${semesterOptions(0, minimum)}</select><button id="confirm-optative" ${variantWarning ? "disabled" : ""}>Adicionar à grade</button>`;
-  focusPanelHeading();
+  focusPanelHeading(choice.code);
+  addCatalogReturn();
   document.querySelector("#confirm-optative").onclick = () => {
     const values = manualGroups.map(({ id }) => [id, Number(document.getElementById(`elective-hours-${id}`).value)]);
     const invalid = values.some(([, n]) => !Number.isInteger(n) || n < 0)
@@ -978,6 +1009,7 @@ function openFreeOptative() {
   document.querySelector("#detail").innerHTML =
     `<h3>Optativa Livre</h3><p>${used} / ${config.freeHours} h utilizadas</p>${freeHoursWarning(used)}${form}`;
   focusPanelHeading();
+  addCatalogReturn();
   if (remaining <= 0) return;
   document.querySelector("#continue-free").onclick = () => {
     const name = document.querySelector("#free-name").value.trim(),
@@ -1030,6 +1062,14 @@ function electiveTrackLabel(id) {
     return '<p><strong>Grupo:</strong> Extensão</p>';
   return track ? `<p><strong>Ênfase:</strong> ${escapeHTML(track.name)}</p>` : "";
 }
+let catalogQuery = "";
+function addCatalogReturn() {
+  const back = document.createElement("button");
+  back.className = "catalog-return";
+  back.innerHTML = '<svg class="icon reverse" aria-hidden="true"><use href="#arrow-icon"/></svg>Voltar ao catálogo';
+  back.onclick = () => openOptatives(catalogQuery, panelReturnTarget);
+  document.querySelector("#detail").prepend(back);
+}
 function openOptatives(query = "", returnTarget = "#optatives") {
   panelReturnTarget = returnTarget;
   clearDependentPreview();
@@ -1057,7 +1097,11 @@ function openOptatives(query = "", returnTarget = "#optatives") {
   document.querySelector("#free-optative")?.addEventListener("click", openFreeOptative);
   const search = document.querySelector("#optative-search");
   search.value = query;
+  const empty = document.createElement("p");
+  empty.setAttribute("role", "status");
+  search.after(empty);
   const filter = () => {
+    catalogQuery = search.value;
     const text = normalizeSearch(search.value.trim());
     document.querySelectorAll(".optative-choice").forEach((button) => {
       const { name, id } = optatives[Number(button.dataset.index)];
@@ -1066,6 +1110,7 @@ function openOptatives(query = "", returnTarget = "#optatives") {
       button.hidden = !!text && !(extension && text === "extensao")
         && !normalizeSearch(name).includes(text) && !normalizeSearch(trackName).includes(text);
     });
+    empty.textContent = document.querySelector(".optative-choice:not([hidden])") ? "" : "Nenhuma optativa encontrada.";
   };
   search.oninput = filter;
   filter();
@@ -1159,6 +1204,107 @@ window.addEventListener("storage", (event) => {
   if (latest !== currentRaw)
     refreshFromStorage(latest, "Grade atualizada em outra aba.");
 });
+// A busca realça resultados na matriz completa, sem filtrar as dependências.
+function setupGridNavigation() {
+  const grid = document.querySelector("#grid");
+  const prev = document.querySelector("#prev-term");
+  const next = document.querySelector("#next-term");
+  const help = document.querySelector(".grid-help");
+  const behavior = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+
+  function updateArrows() {
+    prev.disabled = grid.scrollLeft < 1;
+    next.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 1;
+  }
+  function step(direction) {
+    const width = grid.children[1].offsetLeft - grid.children[0].offsetLeft;
+    const current = grid.scrollLeft / width;
+    const target = direction > 0 ? Math.floor(current + .01) + 1 : Math.ceil(current - .01) - 1;
+    grid.scrollTo({ left: target * width, behavior: behavior() });
+  }
+  prev.onclick = () => step(-1);
+  next.onclick = () => step(1);
+  grid.addEventListener("scroll", updateArrows, { passive: true });
+  new ResizeObserver(updateArrows).observe(grid);
+  document.addEventListener("click", event => {
+    if (!help.contains(event.target)) help.open = false;
+  });
+
+  const toggle = document.querySelector("#find-subject");
+  const search = document.querySelector("#subject-search");
+  const input = document.querySelector("#subject-query");
+  const count = document.querySelector("#match-count");
+  const previousMatch = document.querySelector("#prev-match");
+  const nextMatch = document.querySelector("#next-match");
+  let matches = [];
+  let index = 0;
+  function selectMatch(position, reveal) {
+    matches[index]?.classList.remove("match-active");
+    index = matches.length ? (position + matches.length) % matches.length : 0;
+    count.textContent = !input.value.trim() ? "" : matches.length ? `${index + 1} de ${matches.length}` : "Sem resultados";
+    previousMatch.disabled = nextMatch.disabled = matches.length < 2;
+    const card = matches[index];
+    if (!card) return;
+    card.classList.add("match-active");
+    if (reveal) card.scrollIntoView({ inline: "nearest", block: "nearest", behavior: behavior() });
+  }
+  function find(reveal = true) {
+    const tokens = normalizeSearch(input.value).split(/\s+/).filter(Boolean);
+    const selected = matches[index]?.dataset.courseId;
+    matches = [];
+    for (const card of document.querySelectorAll(".course")) {
+      const [, code, name] = byId[card.dataset.courseId];
+      const text = normalizeSearch(`${code} ${name}`);
+      const match = tokens.length > 0 && tokens.every(token => text.includes(token));
+      card.classList.remove("match-active");
+      card.classList.toggle("match", match);
+      if (match) matches.push(card);
+    }
+    selectMatch(reveal ? 0 : Math.max(0, matches.findIndex(card => card.dataset.courseId === selected)), reveal);
+  }
+  function showSearch(open) {
+    search.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (!open) input.value = "";
+    find(false);
+    (open ? input : toggle).focus();
+  }
+  toggle.onclick = () => showSearch(search.hidden);
+  document.querySelector("#close-search").onclick = () => showSearch(false);
+  previousMatch.onclick = () => selectMatch(index - 1, true);
+  nextMatch.onclick = () => selectMatch(index + 1, true);
+  input.oninput = () => find();
+  input.onkeydown = event => {
+    if (event.key === "Enter" && matches.length) {
+      event.preventDefault();
+      matches[index].click();
+    }
+  };
+  document.addEventListener("keydown", event => {
+    if (event.defaultPrevented || document.querySelector("dialog[open]")) return;
+    if (event.key === "Escape") {
+      if (help.open) {
+        help.open = false;
+        help.querySelector("summary").focus();
+      } else if (!search.hidden) {
+        event.preventDefault();
+        showSearch(false);
+      }
+    }
+    if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey &&
+        !event.target.matches("input, select, textarea") && !document.querySelector(".panel.open")) {
+      event.preventDefault();
+      showSearch(true);
+    }
+  });
+
+  return () => {
+    updateArrows();
+    if (!search.hidden) find(false);
+  };
+}
+
+const refreshNavigation = setupGridNavigation();
 render();
 if (storageUnavailable) storageMessage("O navegador não permite salvar a grade.");
 }
