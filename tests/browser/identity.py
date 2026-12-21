@@ -54,7 +54,7 @@ with sync_playwright() as p:
         expect(page.locator("[data-ui-theme], #theme-switch")).to_have_count(0)
         for course in courses:
             card = page.locator(f'.course-choice[data-theme="{course}"]')
-            assert card.evaluate("el => getComputedStyle(el).borderRadius") == "10.4px"
+            assert card.evaluate("el => getComputedStyle(el).borderRadius") == "16px"
             check_title_lines(card.locator("strong"), course)
             assert artwork[course] in card.evaluate("el => getComputedStyle(el).backgroundImage")
         for course in ("computacao", "producao", "mecanica"):
@@ -83,4 +83,4 @@ with sync_playwright() as p:
             asset = banner.evaluate("el => getComputedStyle(el).backgroundImage")
             assert artwork[course] in asset
         page.close()
-        print(f"{columns} coluna(s), artes e raio de 10,4 px confirmados em {width}px")
+        print(f"{columns} coluna(s), artes e raio de 16 px confirmados em {width}px")

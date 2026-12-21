@@ -28,7 +28,9 @@ Autor: Renan Lima
 
 ### Recursos da interface
 
-A fonte [Manrope](https://github.com/googlefonts/manrope) é servida localmente sob a [SIL Open Font License 1.1](assets/fonts/OFL.txt). A barra de progresso adapta o [Progress do SmoothUI](https://github.com/educlopez/smoothui/blob/c3f0c815a544cec5a99938a8e4d9931883ec9fe6/packages/smoothui/components/progress/progress.radix.tsx) para HTML, CSS e JavaScript nativos sob a [licença MIT](assets/SmoothUI-LICENSE.txt).
+As artes dos cursos (exceto Computação, Produção e Mecânica) e a fachada da Reitoria no topo são geradas por `tools/pranchas`: `python tools/pranchas/build.py` refaz as pranchas a partir das cores de `css/themes.css`, e `python tools/pranchas/reitoria.py assets/reitoria.svg` refaz a fachada.
+
+As fontes [Manrope](https://github.com/googlefonts/manrope) e [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) são servidas localmente sob a SIL Open Font License 1.1 ([Manrope](assets/fonts/OFL.txt), [Bricolage](assets/fonts/Bricolage-OFL.txt)). A barra de progresso adapta o [Progress do SmoothUI](https://github.com/educlopez/smoothui/blob/c3f0c815a544cec5a99938a8e4d9931883ec9fe6/packages/smoothui/components/progress/progress.radix.tsx) para HTML, CSS e JavaScript nativos sob a [licença MIT](assets/SmoothUI-LICENSE.txt).
 
 ### Testes
 

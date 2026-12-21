@@ -650,7 +650,7 @@ function render() {
     const col = document.createElement("section");
     col.className = "term";
     col.dataset.semester = t;
-    col.innerHTML = `<div class="term-title"><h2>${termName(t)}</h2><span>${hours} h</span></div>`;
+    col.innerHTML = `<div class="term-title"><h2><b>${t}<small>º</small></b> semestre</h2><span>${hours} h</span></div>`;
     if (list.some((c) => completionPathIds.has(c[0]))) {
       col.querySelector(".term-title span").title = "Carga prevista com apenas uma opção de conclusão.";
     }
