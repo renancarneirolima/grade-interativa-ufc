@@ -39,22 +39,24 @@ with sync_playwright() as p:
             localStorage.setItem("ufcPlanner:preferredCourse", "producao");""")
         page.goto(BASE + "/?tema=hibrido")
         expect(page.locator(".course-choice")).to_have_count(74)
+        page.get_by_role("button", name="Ver em grade").click()
         nearby_courses = page.locator("#explore-cards .course-choice")
         expect(nearby_courses).to_have_count(73)
-        row_sizes = nearby_courses.evaluate_all("""cards => {
-            const rows = new Map();
-            for (const card of cards) {
-                const top = card.getBoundingClientRect().top;
-                rows.set(top, (rows.get(top) ?? 0) + 1);
-            }
-            return [...rows.values()];
-        }""")
-        count = nearby_courses.count()
-        assert row_sizes == [min(columns, count - i) for i in range(0, count, columns)], row_sizes
+        for area in page.locator("#explore-cards .area-courses").all():
+            row_sizes = area.locator(".course-choice").evaluate_all("""cards => {
+                const rows = new Map();
+                for (const card of cards) {
+                    const top = card.getBoundingClientRect().top;
+                    rows.set(top, (rows.get(top) ?? 0) + 1);
+                }
+                return [...rows.values()];
+            }""")
+            count = area.locator(".course-choice").count()
+            assert row_sizes == [min(columns, count - i) for i in range(0, count, columns)], row_sizes
         expect(page.locator("[data-ui-theme], #theme-switch")).to_have_count(0)
         for course in courses:
             card = page.locator(f'.course-choice[data-theme="{course}"]')
-            assert card.evaluate("el => getComputedStyle(el).borderRadius") == "16px"
+            assert card.evaluate("el => getComputedStyle(el).borderRadius") == "6px"
             check_title_lines(card.locator("strong"), course)
             assert artwork[course] in card.evaluate("el => getComputedStyle(el).backgroundImage")
         for course in ("computacao", "producao", "mecanica"):
@@ -83,4 +85,4 @@ with sync_playwright() as p:
             asset = banner.evaluate("el => getComputedStyle(el).backgroundImage")
             assert artwork[course] in asset
         page.close()
-        print(f"{columns} coluna(s), artes e raio de 16 px confirmados em {width}px")
+        print(f"{columns} coluna(s), artes e raio de 6 px confirmados em {width}px")

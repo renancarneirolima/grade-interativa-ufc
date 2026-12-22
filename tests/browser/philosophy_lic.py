@@ -10,7 +10,6 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(BASE)
-        page.get_by_role("button", name="Pesquisar curso").click()
         page.get_by_role("searchbox", name="Nome do curso").fill("filosofia")
         results = page.locator("#explore-cards .course-choice:visible")
         expect(results).to_have_count(2)

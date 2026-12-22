@@ -16,7 +16,12 @@ with sync_playwright() as p:
 
         page.goto(BASE + "/")
         check(page.locator("#home-title"), "rgb(29, 36, 82)")
-        for title in page.locator(".course-choice strong").all():
+        check(page.locator("#current-card strong"))
+        # No índice o nome é texto corrido; nas capas volta a ser título sobre a arte.
+        for title in page.locator("#explore-cards strong").all():
+            expect(title).to_have_css("color", "rgb(23, 32, 54)")
+        page.get_by_role("button", name="Ver em grade").click()
+        for title in page.locator("#explore-cards strong").all():
             check(title)
         page.get_by_role("link", name="Engenharia de Alimentos", exact=True).click()
         check(page.locator("#planner-title"))

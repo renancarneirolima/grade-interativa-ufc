@@ -2046,6 +2046,25 @@
       sourceNoteLink: ["Projeto pedagógico", "https://si3.ufc.br/sigaa/verProducao?idProducao=3173104&key=9b8fcbe3d959e85a64704afdf5130c2e#page=78"],
     },
   ];
+  // Agrupamento só para facilitar a busca; não representa os centros e institutos da UFC.
+  const areas = [
+    ["Engenharias", ["computacao", "producao", "mecanica", "eletrica", "alimentos", "ambiental", "civil", "renovaveis",
+      "telecom", "metalurgica", "quimica", "pesca"]],
+    ["Exatas e computação", ["ciencia-computacao", "ciencia-dados", "estatistica", "fisica-bacharelado", "fisica-licenciatura",
+      "matematica-bacharelado", "matematica-licenciatura", "quimica-bacharelado", "quimica-licenciatura"]],
+    ["Saúde e biológicas", ["biotecnologia", "ciencias-biologicas-bacharelado", "ciencias-biologicas-licenciatura", "medicina",
+      "fisioterapia", "farmacia", "odontologia", "enfermagem", "educacao-fisica-abi"]],
+    ["Terra, mar e ambiente", ["agronomia", "zootecnia", "economia-ecologica", "ciencias-ambientais", "oceanografia",
+      "geologia", "geografia-bacharelado", "geografia-licenciatura"]],
+    ["Negócios e direito", ["administracao-diurno", "ciencias-atuariais", "ciencias-contabeis", "ciencias-economicas",
+      "financas", "secretariado-executivo", "direito-diurno", "direito-noturno"]],
+    ["Humanas e educação", ["biblioteconomia", "sociais-bacharelado", "sociais-licenciatura", "historia",
+      "filosofia-bacharelado", "filosofia-licenciatura", "pedagogia-diurno", "pedagogia-noturno"]],
+    ["Letras", ["letras-portugues", "letras-espanhol", "letras-ingles", "letras-portugues-alemao", "letras-portugues-espanhol",
+      "letras-portugues-frances", "letras-portugues-ingles", "letras-portugues-italiano", "letras-libras-licenciatura"]],
+    ["Artes, mídia e cultura", ["cinema-audiovisual", "danca-bacharelado", "danca-licenciatura", "design-moda", "gastronomia",
+      "jornalismo", "musica", "publicidade-propaganda", "smd-diurno", "smd-noturno", "teatro"]],
+  ];
   const showCourseLocation = new Set(catalog.map((course) => course.location).filter(Boolean)).size > 1;
   const preferenceKey = "ufcPlanner:preferredCourse";
   const promptKey = "ufcPlanner:coursePrompt";
@@ -2096,24 +2115,45 @@
     link.setAttribute("aria-label", course.name);
     footer.id = `info-${course.id}`;
     link.setAttribute("aria-describedby", footer.id);
-    footer.textContent = courseInfo(course);
-    const action = document.createElement("span");
-    action.className = "course-arrow";
-    action.setAttribute("aria-hidden", "true");
-    action.innerHTML = '<svg class="icon"><use href="#arrow-icon"/></svg>';
-    footer.append(action);
+    const semesters = document.createElement("span");
+    semesters.className = "course-semesters";
+    const [length, hours] = courseInfo(course).split(" · ");
+    semesters.textContent = `${length} · `;
+    footer.append(semesters, hours);
     link.append(title, footer);
+    return link;
+  }
+
+  function currentCard(course) {
+    const link = card(course);
+    let saved;
+    try { saved = JSON.parse(get(`ufcPlanner:progress:${course.id}`)); } catch {}
+    if (!saved || saved.total !== course.totalMinimum || !Number.isFinite(saved.percent)) return link;
+    const number = (value) => Number(value).toLocaleString("pt-BR");
+    const progress = document.createElement("span");
+    progress.className = "course-progress";
+    progress.id = "current-progress";
+    const value = document.createElement("b");
+    value.textContent = `${number(saved.percent)}%`;
+    const track = document.createElement("span");
+    track.className = "bar";
+    const fill = document.createElement("i");
+    fill.style.transform = `translateX(${saved.percent - 100}%)`;
+    track.append(fill);
+    const released = saved.available === 1 ? "1 disciplina liberada" : `${number(saved.available)} disciplinas liberadas`;
+    progress.append(value, `${number(saved.hours)} de ${number(saved.total)} h, ${released}`, track);
+    link.append(progress);
+    link.setAttribute("aria-describedby", `info-${course.id} current-progress`);
     return link;
   }
 
   if (!selected) {
     if (preferred) {
       document.querySelector("#current-course").hidden = false;
-      document.querySelector("#current-card").append(card(preferred));
+      document.querySelector("#current-card").append(currentCard(preferred));
+      document.querySelector("#explore-title").textContent = "Outros cursos";
     }
     const explore = document.querySelector("#explore-cards");
-    const toggle = document.querySelector("#course-search-toggle");
-    const search = document.querySelector("#course-search");
     const input = document.querySelector("#course-search-input");
     const clear = document.querySelector("#course-search-clear");
     const status = document.querySelector("#course-search-status");
@@ -2121,11 +2161,29 @@
     const normalize = (value) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
     const searchText = (course) => normalize([course.name, ...(course.searchAliases ?? [])].join(" "));
     const entries = catalog.filter((course) => course !== preferred).map((course) => ({
+      id: course.id,
+      name: course.name,
       link: card(course),
       text: searchText(course),
     }));
     const preferredText = preferred ? searchText(preferred) : "";
-    explore.append(...entries.map(({ link }) => link));
+    // Engenharia Civil entra em C, não em E.
+    const sortName = ({ name }) => name.replace(/^Engenharia (de )?/, "");
+    const grouped = new Set(areas.flatMap(([, ids]) => ids));
+    const others = entries.filter(({ id }) => !grouped.has(id)).map(({ id }) => id);
+    const sections = [...areas, ["Outros", others]].map(([name, ids]) => {
+      const members = entries.filter(({ id }) => ids.includes(id)).sort((a, b) => sortName(a).localeCompare(sortName(b), "pt-BR"));
+      const section = document.createElement("section");
+      section.className = "area";
+      const heading = document.createElement("h3");
+      heading.textContent = name;
+      const list = document.createElement("div");
+      list.className = "area-courses";
+      list.append(...members.map(({ link }) => link));
+      section.append(heading, list);
+      return { section, members };
+    }).filter(({ members }) => members.length);
+    explore.append(...sections.map(({ section }) => section));
     countLabel.textContent = entries.length;
 
     const views = document.querySelectorAll(".views button");
@@ -2145,6 +2203,7 @@
         link.hidden = !matches(text);
         if (!link.hidden) count++;
       }
+      for (const { section, members } of sections) section.hidden = members.every(({ link }) => link.hidden);
       countLabel.textContent = count;
       status.classList.toggle("no-results", !count);
       if (!tokens.length) {
@@ -2158,23 +2217,10 @@
       }
     }
 
-    function setSearchOpen(open) {
-      search.hidden = !open;
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Fechar busca" : "Pesquisar curso");
-      toggle.querySelector("use").setAttribute("href", open ? "#close-icon" : "#search-icon");
-      if (open) input.focus();
-      else {
-        input.value = "";
-        filterCourses();
-        toggle.focus();
-      }
-    }
-    toggle.addEventListener("click", () => setSearchOpen(search.hidden));
     document.addEventListener("keydown", (event) => {
       if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && event.target !== input) {
         event.preventDefault();
-        setSearchOpen(true);
+        input.focus();
       }
     });
     input.addEventListener("input", filterCourses);
@@ -2187,7 +2233,8 @@
     input.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setSearchOpen(false);
+        input.value = "";
+        filterCourses();
       }
     });
     home.hidden = false;

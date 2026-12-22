@@ -514,6 +514,13 @@ function updateBar(track, percent, description) {
   track.firstElementChild.style.transform = `translateX(${percent - 100}%)`;
 }
 
+// Liberada e bloqueada já se distinguem pelo contorno e pelo cadeado; o texto fica para leitores de tela.
+function courseTag(status, text, continuous) {
+  const icon = { locked: "lock", done: "check" }[status];
+  if (continuous || !["disponível", "bloqueada", "concluída"].includes(text)) return `<span class="tag">${text}</span>`;
+  const drawing = icon ? `<svg class="icon" aria-hidden="true"><use href="#${icon}-icon"/></svg>` : "";
+  return `<span class="tag" title="${text}">${drawing}<span class="sr-only">${text}</span></span>`;
+}
 function courseButton(c) {
   const continuous = c[3] === "continuous",
     s = state(c),
@@ -537,7 +544,7 @@ function courseButton(c) {
     (issue ? " invalid-plan" : "") +
     (pendingPrereqIds.has(c[0]) ? " pending-prereq" : "");
   b.dataset.courseId = c[0];
-  b.innerHTML = `<span class="name">${displayCourseName(c[2])}</span>${issue ? `<span class="order-warning">⚠ ${issue} fora de ordem</span>` : ""}<span class="meta"><span>${continuous ? "" : `${c[5]} h`}</span><span class="tag">${progress}</span></span>`;
+  b.innerHTML = `<span class="name">${displayCourseName(c[2])}</span>${issue ? `<span class="order-warning">⚠ ${issue} fora de ordem</span>` : ""}<span class="meta"><span>${continuous ? "" : `${c[5]} h`}</span>${courseTag(s, progress, continuous)}</span>`;
   if (continuous) {
     const track = document.createElement("span");
     track.className = "bar";
@@ -726,6 +733,11 @@ function render() {
   document.querySelector("#hours").textContent = `${completedHours} h`;
   document.querySelector("#percent").textContent = `${pct.toLocaleString("pt-BR")}%`;
   document.querySelector("#percent").title = `${countedHours} de ${config.totalMinimum} h curriculares`;
+  // Resumo lido pelo cartão "Seu curso" da página inicial.
+  try {
+    localStorage.setItem(`ufcPlanner:progress:${config.id}`,
+      JSON.stringify({ percent: pct, hours: countedHours, total: config.totalMinimum, available }));
+  } catch {}
   const trackStatus = document.querySelector("#track-status");
   const tracks = electiveTrackProgress();
   trackStatus.hidden = !tracks.length && !completionPaths.length;

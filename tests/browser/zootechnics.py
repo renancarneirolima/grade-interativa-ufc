@@ -9,7 +9,6 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(BASE + "/")
-        page.get_by_role("button", name="Pesquisar curso").click()
         page.get_by_role("searchbox", name="Nome do curso").fill("zootecnia")
         link = page.get_by_role("link", name="Zootecnia", exact=True)
         assert "zootecnia.svg" in link.evaluate("el=>getComputedStyle(el).backgroundImage")

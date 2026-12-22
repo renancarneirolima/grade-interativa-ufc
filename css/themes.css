@@ -3,7 +3,6 @@
   --drawing: url("../assets/engenharias.svg#computacao");
   --course-accent: #a9dcff;
   --banner-image: url("../assets/computacao-vetor.svg?v=vetor-1");
-  --banner-color: #0d192f;
   --cover: #0d192f;
 }
 
@@ -21,7 +20,6 @@ body[data-course-theme="producao"] {
   --drawing: url("../assets/engenharias.svg#producao");
   --course-accent: #c7e7ff;
   --banner-image: url("../assets/producao-vetor.svg?v=vetor-1");
-  --banner-color: #10234a;
   --cover: #10234a;
 }
 
@@ -40,7 +38,6 @@ body[data-course-theme="mecanica"] {
   --drawing: url("../assets/engenharias.svg#mecanica");
   --course-accent: #dbe8f0;
   --banner-image: url("../assets/mecanica-vetor.svg?v=vetor-1");
-  --banner-color: #111a25;
   --cover: #111a25;
 }
 
@@ -58,7 +55,6 @@ body[data-course-theme="eletrica"] {
   --drawing: url("../assets/engenharias.svg#eletrica");
   --course-accent: #ffdb98;
   --banner-image: url("../assets/eletrica.svg?v=prancha-5");
-  --banner-color: linear-gradient(116deg, #091425 0%, #14233f 56%, #32394b 100%);
   --cover: #091425;
 }
 
@@ -78,7 +74,6 @@ body[data-course-theme="alimentos"] {
   --drawing: url("../assets/engenharias.svg#alimentos");
   --course-accent: #f5f2e6;
   --banner-image: url("../assets/alimentos.svg?v=prancha-5");
-  --banner-color: linear-gradient(116deg, #5a1e1a 0%, #83251f 50%, #9e2a22 100%);
   --cover: #5a1e1a;
 }
 
@@ -96,7 +91,6 @@ body[data-course-theme="ambiental"] {
   --drawing: url("../assets/engenharias.svg#ambiental");
   --course-accent: #c5edce;
   --banner-image: url("../assets/ambiental.svg?v=prancha-5");
-  --banner-color: linear-gradient(110deg, #102b27 0%, #154438 64%, #216359 100%);
   --cover: #102b27;
 }
 
@@ -114,7 +108,6 @@ body[data-course-theme="civil"] {
   --drawing: url("../assets/engenharias.svg#civil");
   --course-accent: #f4d4a2;
   --banner-image: url("../assets/civil.svg?v=prancha-5");
-  --banner-color: linear-gradient(112deg, #29211e 0%, #503627 60%, #64462f 100%);
   --cover: #29211e;
 }
 
@@ -132,7 +125,6 @@ body[data-course-theme="metalurgica"] {
   --drawing: url("../assets/engenharias.svg#metalurgica");
   --course-accent: #ffd5ad;
   --banner-image: url("../assets/metalurgica.svg?v=prancha-5");
-  --banner-color: linear-gradient(109deg, #211e1b 3%, #342821 62%, #533523 100%);
   --cover: #211e1b;
 }
 
@@ -150,7 +142,6 @@ body[data-course-theme="telecom"] {
   --drawing: url("../assets/engenharias.svg#telecom");
   --course-accent: #ffd5ba;
   --banner-image: url("../assets/telecom.svg?v=prancha-5");
-  --banner-color: linear-gradient(112deg, #271627 0%, #3b1d31 58%, #57263d 100%);
   --cover: #271627;
 }
 
@@ -168,7 +159,6 @@ body[data-course-theme="renovaveis"] {
   --drawing: url("../assets/engenharias.svg#renovaveis");
   --course-accent: #f3cd8c;
   --banner-image: url("../assets/renovaveis.svg?v=prancha-5");
-  --banner-color: linear-gradient(112deg, #221e36 0%, #2d2846 58%, #3f415d 100%);
   --cover: #221e36;
 }
 
@@ -186,7 +176,6 @@ body[data-course-theme="quimica"] {
   --drawing: url("../assets/engenharias.svg#quimica");
   --course-accent: #aee7d3;
   --banner-image: url("../assets/quimica.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #172429, #21463f 68%, #40304b);
   --cover: #172429;
 }
 
@@ -203,7 +192,6 @@ body[data-course-theme="biotecnologia"] {
 [data-theme="biotecnologia"] {
   --course-accent: #ead7a9;
   --banner-image: url("../assets/biotecnologia.svg?v=prancha-5");
-  --banner-color: linear-gradient(110deg, #241f35, #3f3155 65%, #584167);
   --cover: #241f35;
 }
 
@@ -220,7 +208,6 @@ body[data-course-theme="ciencia-computacao"] {
 [data-theme="ciencia-computacao"] {
   --course-accent: #d2e899;
   --banner-image: url("../assets/ciencia-computacao.svg?v=prancha-5");
-  --banner-color: linear-gradient(110deg, #212822, #314031 65%, #424730);
   --cover: #212822;
 }
 
@@ -237,7 +224,6 @@ body[data-course-theme="ciencia-dados"] {
 [data-theme="ciencia-dados"] {
   --course-accent: #eec295;
   --banner-image: url("../assets/ciencia-dados.svg?v=prancha-5");
-  --banner-color: linear-gradient(110deg, #172b28, #1e4840 65%, #284b44);
   --cover: #172b28;
 }
 
@@ -254,7 +240,6 @@ body[data-course-theme="ciencias-biologicas-bacharelado"] {
 [data-theme="ciencias-biologicas-bacharelado"] {
   --course-accent: #eee0a8;
   --banner-image: url("../assets/ciencias-biologicas-bacharelado.svg?v=prancha-5");
-  --banner-color: linear-gradient(110deg, #222c23, #344535 66%, #515c38);
   --cover: #222c23;
 }
 
@@ -271,7 +256,6 @@ body[data-course-theme="ciencias-biologicas-licenciatura"] {
 [data-theme="ciencias-biologicas-licenciatura"] {
   --course-accent: #f5db9c;
   --banner-image: url("../assets/ciencias-biologicas-licenciatura.svg?v=prancha-5");
-  --banner-color: linear-gradient(110deg, #2e2b22, #463826 66%, #625135);
   --cover: #2e2b22;
 }
 
@@ -288,7 +272,6 @@ body[data-course-theme="estatistica"] {
 [data-theme="estatistica"] {
   --course-accent: #f2c497;
   --banner-image: url("../assets/estatistica.svg?v=prancha-5");
-  --banner-color: linear-gradient(110deg, #241f2b, #3e2c41 60%, #5a405b);
   --cover: #241f2b;
 }
 
@@ -305,7 +288,6 @@ body[data-course-theme="fisica-bacharelado"] {
 [data-theme="fisica-bacharelado"] {
   --course-accent: #ddcef9;
   --banner-image: url("../assets/fisica-bacharelado.svg?v=prancha-5");
-  --banner-color: linear-gradient(110deg, #202337, #292f4c 60%, #3b3658);
   --cover: #202337;
 }
 
@@ -322,7 +304,6 @@ body[data-course-theme="fisica-licenciatura"] {
 [data-theme="fisica-licenciatura"] {
   --course-accent: #ead3a3;
   --banner-image: url("../assets/fisica-licenciatura.svg?v=prancha-5");
-  --banner-color: linear-gradient(110deg, #25332e, #314841 62%, #455e50);
   --cover: #25332e;
 }
 
@@ -339,7 +320,6 @@ body[data-course-theme="geografia-bacharelado"] {
 [data-theme="geografia-bacharelado"] {
   --course-accent: #efe0af;
   --banner-image: url("../assets/geografia-bacharelado.svg?v=prancha-5");
-  --banner-color: linear-gradient(110deg, #2c3026, #434939 62%, #5f5d40);
   --cover: #2c3026;
 }
 
@@ -356,7 +336,6 @@ body[data-course-theme="geografia-licenciatura"] {
 [data-theme="geografia-licenciatura"] {
   --course-accent: #f3e5bb;
   --banner-image: url("../assets/geografia-licenciatura.svg?v=prancha-5");
-  --banner-color: linear-gradient(110deg, #172d2a, #244740 62%, #396556);
   --cover: #172d2a;
 }
 
@@ -373,7 +352,6 @@ body[data-course-theme="geologia"] {
 [data-theme="geologia"] {
   --course-accent: #f0dbb0;
   --banner-image: url("../assets/geologia.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #322a25, #4b382e 66%, #674637);
   --cover: #322a25;
 }
 
@@ -390,7 +368,6 @@ body[data-course-theme="matematica-bacharelado"] {
 [data-theme="matematica-bacharelado"] {
   --course-accent: #f5dda7;
   --banner-image: url("../assets/matematica-bacharelado.svg?v=prancha-5");
-  --banner-color: linear-gradient(106deg, #2b203d, #3e2d53 64%, #513c66);
   --cover: #2b203d;
 }
 
@@ -407,7 +384,6 @@ body[data-course-theme="matematica-licenciatura"] {
 [data-theme="matematica-licenciatura"] {
   --course-accent: #f5e3cb;
   --banner-image: url("../assets/matematica-licenciatura.svg?v=prancha-5");
-  --banner-color: linear-gradient(105deg, #26384b, #3b5a6c 73%, #4d6d79);
   --cover: #26384b;
 }
 
@@ -424,7 +400,6 @@ body[data-course-theme="quimica-bacharelado"] {
 [data-theme="quimica-bacharelado"] {
   --course-accent: #f4d2a4;
   --banner-image: url("../assets/quimica-bacharelado.svg?v=prancha-5");
-  --banner-color: linear-gradient(107deg, #252b42, #394763 69%, #475876);
   --cover: #252b42;
 }
 
@@ -441,7 +416,6 @@ body[data-course-theme="quimica-licenciatura"] {
 [data-theme="quimica-licenciatura"] {
   --course-accent: #f2dcab;
   --banner-image: url("../assets/quimica-licenciatura.svg?v=prancha-5");
-  --banner-color: linear-gradient(107deg, #203c34, #305847 69%, #45705c);
   --cover: #203c34;
 }
 
@@ -458,7 +432,6 @@ body[data-course-theme="agronomia"] {
 [data-theme="agronomia"] {
   --course-accent: #f3d9a5;
   --banner-image: url("../assets/agronomia.svg?v=prancha-5");
-  --banner-color: linear-gradient(107deg, #2e3826, #485936 69%, #5c6b42);
   --cover: #2e3826;
 }
 
@@ -475,7 +448,6 @@ body[data-course-theme="economia-ecologica"] {
 [data-theme="economia-ecologica"] {
   --course-accent: #efc694;
   --banner-image: url("../assets/economia-ecologica.svg?v=prancha-5");
-  --banner-color: linear-gradient(107deg, #283b38, #36534b 69%, #42655a);
   --cover: #283b38;
 }
 
@@ -493,7 +465,6 @@ body[data-course-theme="pesca"] {
   --drawing: url("../assets/engenharias.svg#pesca");
   --course-accent: #f2bb79;
   --banner-image: url("../assets/pesca.svg?v=prancha-5");
-  --banner-color: linear-gradient(107deg, #092737, #103a4c 67%, #105165);
   --cover: #092737;
 }
 
@@ -510,7 +481,6 @@ body[data-course-theme="zootecnia"] {
 [data-theme="zootecnia"] {
   --course-accent: #f1d196;
   --banner-image: url("../assets/zootecnia.svg?v=prancha-5");
-  --banner-color: linear-gradient(107deg, #30271c, #513e29 67%, #745637);
   --cover: #30271c;
 }
 
@@ -527,7 +497,6 @@ body[data-course-theme="biblioteconomia"] {
 [data-theme="biblioteconomia"] {
   --course-accent: #f5d6a8;
   --banner-image: url("../assets/biblioteconomia.svg?v=prancha-5");
-  --banner-color: linear-gradient(106deg, #27263c, #3c3656 68%, #514667);
   --cover: #27263c;
 }
 
@@ -544,7 +513,6 @@ body[data-course-theme="sociais-bacharelado"] {
 [data-theme="sociais-bacharelado"] {
   --course-accent: #f4d1a7;
   --banner-image: url("../assets/sociais-bacharelado.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #302526, #50352d 68%, #795341);
   --cover: #302526;
 }
 
@@ -561,7 +529,6 @@ body[data-course-theme="sociais-licenciatura"] {
 [data-theme="sociais-licenciatura"] {
   --course-accent: #efe2b4;
   --banner-image: url("../assets/sociais-licenciatura.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #1a2f2e, #28473c 68%, #467361);
   --cover: #1a2f2e;
 }
 
@@ -578,7 +545,6 @@ body[data-course-theme="historia"] {
 [data-theme="historia"] {
   --course-accent: #f5d8a0;
   --banner-image: url("../assets/historia.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #302423, #4c392f 68%, #755537);
   --cover: #302423;
 }
 
@@ -595,7 +561,6 @@ body[data-course-theme="letras-portugues"] {
 [data-theme="letras-portugues"] {
   --course-accent: #f3ccb3;
   --banner-image: url("../assets/letras-portugues.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #322332, #563250 66%, #7a4762);
   --cover: #322332;
 }
 
@@ -612,7 +577,6 @@ body[data-course-theme="letras-espanhol"] {
 [data-theme="letras-espanhol"] {
   --course-accent: #f4d193;
   --banner-image: url("../assets/letras-espanhol.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #362526, #70372f 66%, #9b573c);
   --cover: #362526;
 }
 
@@ -629,7 +593,6 @@ body[data-course-theme="letras-ingles"] {
 [data-theme="letras-ingles"] {
   --course-accent: #bedce1;
   --banner-image: url("../assets/letras-ingles.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #203041, #2e5163 66%, #447c87);
   --cover: #203041;
 }
 
@@ -646,7 +609,6 @@ body[data-course-theme="letras-portugues-alemao"] {
 [data-theme="letras-portugues-alemao"] {
   --course-accent: #eac88e;
   --banner-image: url("../assets/letras-portugues-alemao.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #252320, #483826 66%, #735428);
   --cover: #252320;
 }
 
@@ -663,7 +625,6 @@ body[data-course-theme="letras-portugues-espanhol"] {
 [data-theme="letras-portugues-espanhol"] {
   --course-accent: #f0c8b4;
   --banner-image: url("../assets/letras-portugues-espanhol.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #262136, #443451 66%, #74516c);
   --cover: #262136;
 }
 
@@ -680,7 +641,6 @@ body[data-course-theme="letras-portugues-frances"] {
 [data-theme="letras-portugues-frances"] {
   --course-accent: #f0d1a1;
   --banner-image: url("../assets/letras-portugues-frances.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #192e30, #315654 66%, #4f7164);
   --cover: #192e30;
 }
 
@@ -697,7 +657,6 @@ body[data-course-theme="letras-portugues-ingles"] {
 [data-theme="letras-portugues-ingles"] {
   --course-accent: #f2d1c5;
   --banner-image: url("../assets/letras-portugues-ingles.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #232629, #373638 66%, #5a4750);
   --cover: #232629;
 }
 
@@ -714,7 +673,6 @@ body[data-course-theme="letras-portugues-italiano"] {
 [data-theme="letras-portugues-italiano"] {
   --course-accent: #f4d8b2;
   --banner-image: url("../assets/letras-portugues-italiano.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #292525, #473232 66%, #6a4540);
   --cover: #292525;
 }
 
@@ -731,7 +689,6 @@ body[data-course-theme="letras-libras-licenciatura"] {
 [data-theme="letras-libras-licenciatura"] {
   --course-accent: #f3d9a9;
   --banner-image: url("../assets/letras-libras-licenciatura.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #142b39, #1b3e4d 66%, #285668);
   --cover: #142b39;
 }
 
@@ -748,7 +705,6 @@ body[data-course-theme="cinema-audiovisual"] {
 [data-theme="cinema-audiovisual"] {
   --course-accent: #f4c595;
   --banner-image: url("../assets/cinema-audiovisual.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #222025, #37292a 66%, #573532);
   --cover: #222025;
 }
 
@@ -765,7 +721,6 @@ body[data-course-theme="danca-bacharelado"] {
 [data-theme="danca-bacharelado"] {
   --course-accent: #ffc5ae;
   --banner-image: url("../assets/danca-bacharelado.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #29243a, #41334d 66%, #553c59);
   --cover: #29243a;
 }
 
@@ -782,7 +737,6 @@ body[data-course-theme="design-moda"] {
 [data-theme="design-moda"] {
   --course-accent: #f0caaa;
   --banner-image: url("../assets/design-moda.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #283637, #344e50 66%, #436062);
   --cover: #283637;
 }
 
@@ -799,7 +753,6 @@ body[data-course-theme="gastronomia"] {
 [data-theme="gastronomia"] {
   --course-accent: #edcb8d;
   --banner-image: url("../assets/gastronomia.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #252e23, #3a4833 66%, #516145);
   --cover: #252e23;
 }
 
@@ -816,7 +769,6 @@ body[data-course-theme="jornalismo"] {
 [data-theme="jornalismo"] {
   --course-accent: #f3cab8;
   --banner-image: url("../assets/jornalismo.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #33293a, #52384e 66%, #735067);
   --cover: #33293a;
 }
 
@@ -833,7 +785,6 @@ body[data-course-theme="musica"] {
 [data-theme="musica"] {
   --course-accent: #f2d99e;
   --banner-image: url("../assets/musica.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #242449, #383660 66%, #504d7a);
   --cover: #242449;
 }
 
@@ -850,7 +801,6 @@ body[data-course-theme="publicidade-propaganda"] {
 [data-theme="publicidade-propaganda"] {
   --course-accent: #f2dfa1;
   --banner-image: url("../assets/publicidade-propaganda.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #182e2c, #23453c 66%, #2c5448);
   --cover: #182e2c;
 }
 
@@ -867,7 +817,6 @@ body[data-course-theme="teatro"] {
 [data-theme="teatro"] {
   --course-accent: #f1cf96;
   --banner-image: url("../assets/teatro.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #2e2420, #443127 66%, #59412b);
   --cover: #2e2420;
 }
 
@@ -884,7 +833,6 @@ body[data-course-theme="filosofia-bacharelado"] {
 [data-theme="filosofia-bacharelado"] {
   --course-accent: #e8d6a4;
   --banner-image: url("../assets/filosofia-bacharelado.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #202a32, #2c3843 66%, #394653);
   --cover: #202a32;
 }
 
@@ -901,7 +849,6 @@ body[data-course-theme="filosofia-licenciatura"] {
 [data-theme="filosofia-licenciatura"] {
   --course-accent: #eadbad;
   --banner-image: url("../assets/filosofia-licenciatura.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #202c28, #2d4034 66%, #3d5343);
   --cover: #202c28;
 }
 
@@ -918,7 +865,6 @@ body[data-course-theme="administracao-diurno"] {
 [data-theme="administracao-diurno"] {
   --course-accent: #e6c487;
   --banner-image: url("../assets/administracao-diurno.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #292b24, #414234 64%, #62604a);
   --cover: #292b24;
 }
 
@@ -935,7 +881,6 @@ body[data-course-theme="ciencias-atuariais"] {
 [data-theme="ciencias-atuariais"] {
   --course-accent: #efd2a8;
   --banner-image: url("../assets/ciencias-atuariais.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #241a29, #43304b 66%, #694a68);
   --cover: #241a29;
 }
 
@@ -952,7 +897,6 @@ body[data-course-theme="ciencias-contabeis"] {
 [data-theme="ciencias-contabeis"] {
   --course-accent: #e8c69c;
   --banner-image: url("../assets/ciencias-contabeis.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #172827, #24433e 66%, #46685c);
   --cover: #172827;
 }
 
@@ -969,7 +913,6 @@ body[data-course-theme="ciencias-economicas"] {
 [data-theme="ciencias-economicas"] {
   --course-accent: #ecc988;
   --banner-image: url("../assets/ciencias-economicas.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #25251c, #50452d 66%, #786444);
   --cover: #25251c;
 }
 
@@ -986,7 +929,6 @@ body[data-course-theme="financas"] {
 [data-theme="financas"] {
   --course-accent: #e8c38a;
   --banner-image: url("../assets/financas.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #20262b, #34444b 66%, #50646b);
   --cover: #20262b;
 }
 
@@ -1003,7 +945,6 @@ body[data-course-theme="secretariado-executivo"] {
 [data-theme="secretariado-executivo"] {
   --course-accent: #f4c6a6;
   --banner-image: url("../assets/secretariado-executivo.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #24192e, #43324c 66%, #66506a);
   --cover: #24192e;
 }
 
@@ -1020,7 +961,6 @@ body[data-course-theme="medicina"] {
 [data-theme="medicina"] {
   --course-accent: #e9b9aa;
   --banner-image: url("../assets/medicina.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #172d33, #254a47 66%, #50786d);
   --cover: #172d33;
 }
 
@@ -1037,7 +977,6 @@ body[data-course-theme="fisioterapia"] {
 [data-theme="fisioterapia"] {
   --course-accent: #f0be93;
   --banner-image: url("../assets/fisioterapia.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #1d2a42, #344d62 66%, #58788d);
   --cover: #1d2a42;
 }
 
@@ -1054,7 +993,6 @@ body[data-course-theme="farmacia"] {
 [data-theme="farmacia"] {
   --course-accent: #efca9a;
   --banner-image: url("../assets/farmacia.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #282635, #4c3d46 66%, #745a56);
   --cover: #282635;
 }
 
@@ -1071,7 +1009,6 @@ body[data-course-theme="odontologia"] {
 [data-theme="odontologia"] {
   --course-accent: #f2b9ad;
   --banner-image: url("../assets/odontologia.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #26243c, #49415f 66%, #77647c);
   --cover: #26243c;
 }
 
@@ -1088,7 +1025,6 @@ body[data-course-theme="enfermagem"] {
 [data-theme="enfermagem"] {
   --course-accent: #f1dfa6;
   --banner-image: url("../assets/enfermagem.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #222348, #34366c 66%, #53569a);
   --cover: #222348;
 }
 
@@ -1105,7 +1041,6 @@ body[data-course-theme="ciencias-ambientais"] {
 [data-theme="ciencias-ambientais"] {
   --course-accent: #f0dfa4;
   --banner-image: url("../assets/ciencias-ambientais.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #272c22, #404939 66%, #656644);
   --cover: #272c22;
 }
 
@@ -1122,7 +1057,6 @@ body[data-course-theme="oceanografia"] {
 [data-theme="oceanografia"] {
   --course-accent: #f1be76;
   --banner-image: url("../assets/oceanografia.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #102a40, #164365 66%, #205a79);
   --cover: #102a40;
 }
 
@@ -1139,7 +1073,6 @@ body[data-course-theme="direito-diurno"] {
 [data-theme="direito-diurno"] {
   --course-accent: #efc891;
   --banner-image: url("../assets/direito-diurno.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #35242c, #55323d 66%, #754852);
   --cover: #35242c;
 }
 
@@ -1156,7 +1089,6 @@ body[data-course-theme="direito-noturno"] {
 [data-theme="direito-noturno"] {
   --course-accent: #c4d4ee;
   --banner-image: url("../assets/direito-noturno.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #191c33, #303653 66%, #414970);
   --cover: #191c33;
 }
 
@@ -1173,7 +1105,6 @@ body[data-course-theme="pedagogia-diurno"] {
 [data-theme="pedagogia-diurno"] {
   --course-accent: #f2d8a0;
   --banner-image: url("../assets/pedagogia-diurno.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #23382c, #365743 66%, #4f6e50);
   --cover: #23382c;
 }
 
@@ -1190,7 +1121,6 @@ body[data-course-theme="pedagogia-noturno"] {
 [data-theme="pedagogia-noturno"] {
   --course-accent: #f2d7a4;
   --banner-image: url("../assets/pedagogia-noturno.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #212f4b, #384f76 66%, #4f6489);
   --cover: #212f4b;
 }
 
@@ -1207,7 +1137,6 @@ body[data-course-theme="educacao-fisica-abi"] {
 [data-theme="educacao-fisica-abi"] {
   --course-accent: #f3d49c;
   --banner-image: url("../assets/educacao-fisica-abi.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #36271e, #5c3826 66%, #84563d);
   --cover: #36271e;
 }
 
@@ -1224,7 +1153,6 @@ body[data-course-theme="smd-diurno"] {
 [data-theme="smd-diurno"] {
   --course-accent: #f2bba5;
   --banner-image: url("../assets/smd-diurno.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #2b234a, #513b71 66%, #6f507e);
   --cover: #2b234a;
 }
 
@@ -1241,7 +1169,6 @@ body[data-course-theme="smd-noturno"] {
 [data-theme="smd-noturno"] {
   --course-accent: #b3e4d0;
   --banner-image: url("../assets/smd-noturno.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #1e2b40, #234850 66%, #345b62);
   --cover: #1e2b40;
 }
 
@@ -1258,6 +1185,5 @@ body[data-course-theme="danca-licenciatura"] {
 [data-theme="danca-licenciatura"] {
   --course-accent: #f3c59f;
   --banner-image: url("../assets/danca-licenciatura.svg?v=prancha-5");
-  --banner-color: linear-gradient(108deg, #392731, #66423f 66%, #8d5d50);
   --cover: #392731;
 }

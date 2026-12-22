@@ -15,8 +15,8 @@
     />
     <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/themes.css?v=prancha-5" />
-    <link rel="stylesheet" href="css/styles.css?v=benfica-2" />
+    <link rel="stylesheet" href="css/themes.css?v=guia-1" />
+    <link rel="stylesheet" href="css/styles.css?v=guia-1" />
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,48 +24,45 @@
       <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
       <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
       <symbol id="chevron-icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="lock-icon" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="check-icon" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
       <symbol id="bookmark-icon" viewBox="0 0 24 24"><path d="M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5Z"/></symbol>
     </svg>
     <section id="course-home" hidden aria-labelledby="home-title">
       <header class="home-banner">
         <div class="directory-width">
           <h1 id="home-title">Grade Interativa</h1>
+          <p class="home-lead">Monte seus semestres na UFC e veja quais disciplinas você já pode cursar.</p>
+          <div class="course-search" role="search" aria-label="Busca de cursos">
+            <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
+            <input id="course-search-input" aria-label="Nome do curso" type="search" placeholder="Pesquisar curso" autocomplete="off" spellcheck="false" aria-controls="explore-cards" aria-keyshortcuts="/" />
+            <kbd aria-hidden="true">/</kbd>
+            <button id="course-search-clear" aria-label="Limpar busca" hidden>Limpar</button>
+          </div>
         </div>
       </header>
       <div class="course-picker directory-width" role="main">
         <section id="current-course" hidden aria-labelledby="current-title">
-          <h2 id="current-title"><svg class="icon" aria-hidden="true"><use href="#bookmark-icon"/></svg>Seu curso</h2>
+          <h2 id="current-title">Seu curso</h2>
           <div id="current-card" class="course-choices"></div>
         </section>
         <section aria-labelledby="explore-title">
           <div class="explore-heading">
             <div class="catalog-title">
-              <h2 id="explore-title">Explore mais cursos</h2>
+              <h2 id="explore-title">Cursos por área</h2>
               <span id="course-count" aria-hidden="true"></span>
             </div>
-            <div class="directory-tools">
-              <div class="course-search" role="search" aria-label="Busca de cursos">
-                <button type="button" id="course-search-toggle" aria-expanded="false" aria-controls="course-search" aria-keyshortcuts="/">
-                  <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
-                  <span>Pesquisar curso</span><kbd aria-hidden="true">/</kbd>
-                </button>
-                <div id="course-search" hidden>
-                  <input id="course-search-input" aria-label="Nome do curso" type="search" placeholder="Pesquisar curso" autocomplete="off" spellcheck="false" aria-controls="explore-cards" />
-                  <button id="course-search-clear" aria-label="Limpar busca" hidden>Limpar</button>
-                </div>
-              </div>
-              <div class="views" role="group" aria-label="Visualização dos cursos">
-                <button aria-label="Ver em grade" title="Ver em grade" aria-pressed="true" data-view="grid">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                </button>
-                <button aria-label="Ver em lista" title="Ver em lista" aria-pressed="false" data-view="list">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>
-                </button>
-              </div>
+            <div class="views" role="group" aria-label="Visualização dos cursos">
+              <button aria-label="Ver em lista" title="Ver em lista" aria-pressed="true" data-view="list">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>
+              </button>
+              <button aria-label="Ver em grade" title="Ver em grade" aria-pressed="false" data-view="grid">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </button>
             </div>
           </div>
           <p id="course-search-status" role="status"></p>
-          <div id="explore-cards" class="course-choices"></div>
+          <div id="explore-cards" class="course-choices list"></div>
         </section>
       </div>
     </section>
@@ -173,7 +170,7 @@
     <script src="js/cargas-horarias.js?v=catalog-1" defer></script>
     <script src="js/mecanica.js?v=mecanica-audit-1" defer></script>
     <script src="js/eletrica.js?v=eletrica-audit-1" defer></script>
-    <script src="js/app.js?v=terra-1" defer></script>
+    <script src="js/app.js?v=guia-1" defer></script>
     <script src="js/alimentos.js?v=2" defer></script>
     <script src="js/ambiental.js?v=1" defer></script>
     <script src="js/civil.js?v=1" defer></script>
@@ -244,6 +241,6 @@
     <script src="js/smd-diurno.js?v=2" defer></script>
     <script src="js/smd-noturno.js?v=1" defer></script>
     <script src="js/danca-licenciatura.js?v=1" defer></script>
-    <script src="js/courses.js?v=redesign-1" defer></script>
+    <script src="js/courses.js?v=guia-1" defer></script>
   </body>
 </html>

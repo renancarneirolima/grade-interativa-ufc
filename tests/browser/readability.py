@@ -10,7 +10,7 @@ with sync_playwright() as p:
         # No redundant city or link label when every course is in the same city.
         expect(page.locator(".course-choice small")).to_have_count(0)
         card = page.get_by_role("link", name="Engenharia de Alimentos", exact=True)
-        expect(card.locator(".course-arrow")).to_have_attribute("aria-hidden", "true")
+        expect(card).to_have_accessible_description("10 semestres · 3.868 h")
         card.click()
         page.get_by_role("button", name="Sim", exact=True).click()
         expect(page.locator("#planner-title")).to_have_text("Engenharia de Alimentos")

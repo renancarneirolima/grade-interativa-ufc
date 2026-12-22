@@ -10,7 +10,6 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda err: errors.append(str(err)))
         page.goto(BASE)
-        page.get_by_role("button", name="Pesquisar curso").click()
         page.get_by_role("searchbox", name="Nome do curso").fill("smd diurno")
         link = page.get_by_role("link", name="Sistemas e Mídias Digitais (Diurno)", exact=True)
         expect(link).to_be_visible()

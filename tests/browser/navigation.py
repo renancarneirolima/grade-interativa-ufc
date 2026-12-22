@@ -10,11 +10,10 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(BASE + "/")
-        page.get_by_role("button", name="Ver em lista").click()
+        expect(page.get_by_role("button", name="Ver em lista")).to_have_attribute("aria-pressed", "true")
         page.keyboard.press("/")
         search = page.get_by_role("searchbox", name="Nome do curso")
         expect(search).to_be_focused()
-        expect(page.get_by_role("button", name="Fechar busca")).to_be_visible()
         search.fill("PRODUCAO")
         expect(page.locator("#course-count")).to_have_text("1")
         page.get_by_role("button", name="Ver em grade").click()

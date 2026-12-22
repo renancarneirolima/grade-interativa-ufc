@@ -18,7 +18,7 @@ with sync_playwright() as p:
             expect(page.locator("body")).to_have_attribute("data-course-theme", course)
             expect(page.locator(".term-title").first).to_have_css("border-bottom-color", ink)
             expect(page.locator("#optatives")).to_have_css("color", ink)
-            expect(page.locator(".dot-available")).to_have_css("background-color", ink)
+            expect(page.locator(".dot-available")).to_have_css("border-top-color", ink)
             card = page.locator(f'[data-course-id="{available}"]')
             expect(card).to_have_css("border-left-color", ink)
             card.click()
@@ -31,6 +31,6 @@ with sync_playwright() as p:
                 expect(page.locator('[data-course-id=calc2]')).to_have_css("background-color", "rgb(254, 226, 226)")
             page.goto(BASE + "/")
             assert page.locator("body").get_attribute("data-course-theme") is None
-            expect(page.locator("#course-search-toggle")).to_have_css("color", "rgb(23, 70, 177)")
+            expect(page.locator(".course-search")).to_have_css("border-top-color", "rgb(29, 36, 82)")
             page.close()
         print(f"Cinco paletas, estados e início neutro confirmados em {width}px")

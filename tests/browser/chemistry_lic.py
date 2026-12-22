@@ -9,7 +9,6 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(BASE + "/")
-        page.get_by_role("button", name="Pesquisar curso").click()
         search = page.get_by_role("searchbox", name="Nome do curso")
         search.fill("quimica licenciatura")
         link = page.get_by_role("link", name="Química (Licenciatura)", exact=True)

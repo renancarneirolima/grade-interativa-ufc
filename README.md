@@ -4,7 +4,7 @@ Planejador de disciplinas com 74 matrizes da Universidade Federal do Ceará. Cad
 
 Abra `index.html` no navegador ou sirva a pasta com `python -m http.server`. Não requer instalação de dependências.
 
-- No catálogo, alterne entre cartões e lista. Use **Pesquisar curso** para buscar pelo nome, com ou sem acentos. Para fixar um curso, abra a grade e selecione **Definir como meu curso**.
+- O catálogo abre como índice por área; alterne para cartões se preferir ver as artes. Use **Pesquisar curso** para buscar pelo nome, com ou sem acentos. Para fixar um curso, abra a grade e selecione **Definir como meu curso**.
 - Pressione `/` para pesquisar na tela atual. Na grade, busque pelo nome ou código da disciplina, use as setas da busca para percorrer os resultados e pressione `Enter` no campo para abrir a ficha. Use `Esc` para voltar.
 - Em **Optativas**, use **Voltar ao catálogo** para retornar à lista com a busca preservada.
 

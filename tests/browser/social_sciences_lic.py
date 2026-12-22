@@ -9,7 +9,6 @@ with sync_playwright() as p:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(BASE + "/")
-        page.get_by_role("button", name="Pesquisar curso").click()
         page.get_by_role("searchbox", name="Nome do curso").fill("ciencias sociais")
         expect(page.locator("#explore-cards .course-choice:visible")).to_have_count(2)
         link = page.get_by_role("link", name="Ciências Sociais (Licenciatura)", exact=True)

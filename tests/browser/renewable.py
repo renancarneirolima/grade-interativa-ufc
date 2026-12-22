@@ -7,7 +7,6 @@ with sync_playwright() as p:
     for width in (320, 390, 1440):
         page = browser.new_page(viewport={"width": width, "height": 850})
         page.goto(BASE + "/")
-        page.get_by_role("button", name="Pesquisar curso").click()
         page.get_by_role("searchbox", name="Nome do curso").fill("energias renovaveis")
         page.get_by_role("link", name="Engenharia de Energias Renováveis", exact=True).click()
         page.get_by_role("button", name="Não", exact=True).click()
